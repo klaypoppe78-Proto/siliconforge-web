@@ -411,7 +411,7 @@
   <!-- STICKY TOP NAVIGATION BAR                                             -->
   <!-- ===================================================================== -->
   <header id="top-nav" class="sticky top-0 inset-x-0 z-50 bg-sf-deep/95 backdrop-blur-md border-b border-sf-border transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
 
       <!-- Left: Silicon Forge Brand Mark -->
       <a href="#home" onclick="event.preventDefault(); navigate('home')" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
@@ -426,20 +426,26 @@
 
       <!-- Center: Desktop Navigation Links -->
       <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 bg-sf-bg border border-sf-border rounded-xl p-1">
-        <button data-route="home" onclick="navigate('home')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 whitespace-nowrap">
+        <button data-route="home" onclick="navigate('home')" class="nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap">
           Overview
         </button>
-        <button data-route="billet" onclick="navigate('billet')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap">
+        <button data-route="billet" onclick="navigate('billet')" class="nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#logo-billet-hex"></use></svg>
           Billet
         </button>
-        <button data-route="timber" onclick="navigate('timber')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap">
+        <button data-route="timber" onclick="navigate('timber')" class="nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#logo-timber-pentagon"></use></svg>
           Timber
         </button>
-        <button data-route="manifold" onclick="navigate('manifold')" class="nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap">
+        <button data-route="manifold" onclick="navigate('manifold')" class="nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap">
           <svg class="w-4 h-4 shrink-0" aria-hidden="true"><use href="#logo-manifold-octagon"></use></svg>
           Manifold
+        </button>
+        <button data-route="about" onclick="navigate('about')" class="nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap">
+          About
+        </button>
+        <button data-route="policies" onclick="navigate('policies')" class="nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 whitespace-nowrap">
+          Policies
         </button>
       </nav>
 
@@ -470,7 +476,7 @@
       </button>
       <button onclick="navigate('billet'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-billet-ice flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0"><use href="#logo-billet-hex"></use></svg>
-        Billet — 3D Mechanical CAD &amp; CAM
+        Billet — 3D Mechanical CAD &amp; CAM (Active)
       </button>
       <button onclick="navigate('timber'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-timber-cedar flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
@@ -480,8 +486,14 @@
         <svg class="w-5 h-5 shrink-0"><use href="#logo-manifold-octagon"></use></svg>
         Manifold — 1-Year &amp; Permanent Pre-Order (25% Off)
       </button>
+      <button onclick="navigate('about'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-forge-gold">
+        About — Mission &amp; Midwest Roots
+      </button>
+      <button onclick="navigate('policies'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-forge-gold">
+        Policies — 14-Day Return, Support &amp; Privacy
+      </button>
       <button onclick="openDownloadModal(); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-billet-ice/50 text-sm font-semibold text-billet-ice">
-        Download Installers (Windows &amp; Android)
+        Download Installers &amp; SHA-256 Checksums
       </button>
       <button onclick="navigate('checkout'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-forge-gold/50 text-sm font-semibold text-forge-goldHover">
         Cart &amp; Checkout
@@ -514,7 +526,7 @@
           <div class="mb-7 flex justify-center">
             <div class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-forge-gold/10 border border-forge-gold/30 text-forge-gold font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] max-w-full">
               <span class="w-1.5 h-1.5 rounded-full bg-forge-gold shrink-0"></span>
-              <span>WINDOWS &amp; ANDROID &bull; BILLET LIVE &bull; TIMBER &amp; MANIFOLD 25% OFF PRE-ORDER</span>
+              <span>WINDOWS &amp; ANDROID &bull; BILLET v4.2.0 LIVE &bull; TIMBER &amp; MANIFOLD 25% OFF PRE-ORDER</span>
             </div>
           </div>
 
@@ -524,13 +536,13 @@
           </h1>
 
           <p class="mt-6 text-sf-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Offline-first CAD and engineering tools for Windows Desktop and Android. Download Billet today or reserve a 1-Year or Permanent license for Timber and Manifold at 25% off.
+            Offline-first CAD and engineering tools built in the American Midwest for Windows Desktop and Android. Download Billet v4.2.0 today with verified SHA-256 checksums, or reserve a 1-Year or Permanent license for Timber and Manifold at 25% off.
           </p>
 
           <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
             <button onclick="openDownloadModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs sm:text-sm bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all shadow-lg shadow-billet-ice/20 flex items-center justify-center gap-2.5 whitespace-nowrap">
               <svg class="w-5 h-5 shrink-0"><use href="#logo-billet-hex"></use></svg>
-              Download Billet
+              Download Billet <span data-billet-version>v4.2.0</span>
             </button>
             <button onclick="navigate('timber')" class="w-full sm:w-auto px-7 py-3.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs sm:text-sm bg-sf-card text-sf-text border border-timber-cedar/70 hover:bg-timber-forest hover:border-timber-cedar transition-all shadow-lg flex items-center justify-center gap-2.5 whitespace-nowrap">
               <svg class="w-5 h-5 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
@@ -545,7 +557,7 @@
       </div>
 
       <!-- 3-App Overview Cards -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
           <!-- BILLET -->
@@ -559,7 +571,7 @@
                     <div class="font-mono text-[10px] text-billet-ice uppercase mt-1.5">3D CAD &amp; Milling CAM</div>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 font-mono text-[10px] font-semibold text-emerald-400 uppercase whitespace-nowrap">ACTIVE</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 font-mono text-[10px] font-semibold text-emerald-400 uppercase whitespace-nowrap">SHIPPING NOW</span>
               </div>
               <p class="text-sm text-sf-muted leading-relaxed mb-5">
                 Parametric 3D solids, involute gears, mass &amp; inertia props, STEP &amp; GD&amp;T shop drawings, milling G-code simulation, and built-in offline Gemma 4 AI.
@@ -634,6 +646,34 @@
 
         </div>
       </div>
+
+      <!-- Buyer Trust & Verification Strip -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="rounded-2xl bg-sf-card border border-sf-border p-6 sm:p-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">14-Day Return Policy</div>
+            <p class="text-xs text-sf-muted mt-1.5 leading-relaxed">Full refund within 14 days on Billet licenses, plus anytime 100% cancellation refunds on unreleased pre-orders.</p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-billet-ice font-semibold">SHA-256 Verified Binaries</div>
+            <p class="text-xs text-sf-muted mt-1.5 leading-relaxed">Every Windows <code class="text-sf-text">.exe</code> and Android <code class="text-sf-text">.apk</code> release ships with published SHA-256 hashes.</p>
+          </div>
+          <div>
+            <div class="font-mono text-[11px] uppercase tracking-wider text-forge-goldHover font-semibold">Offline Ed25519 Keys</div>
+            <p class="text-xs text-sf-muted mt-1.5 leading-relaxed">Activate locally in Settings with zero license-server check-ins or cloud kill-switches.</p>
+          </div>
+          <div class="flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-sf-text font-semibold">Midwest Engineering Roots</div>
+              <p class="text-xs text-sf-muted mt-1.5 leading-relaxed">Built in Minnesota &amp; South Dakota by Silicon Forge LLC.</p>
+            </div>
+            <div class="mt-3 flex items-center gap-4 font-mono text-xs">
+              <button onclick="navigate('about')" class="text-forge-goldHover hover:underline">About Us &rarr;</button>
+              <button onclick="navigate('policies')" class="text-billet-ice hover:underline">Policies &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- =================================================================== -->
@@ -675,7 +715,7 @@
 
               <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                 <button onclick="openDownloadModal()" class="px-7 py-3.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs sm:text-sm bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all shadow-lg shadow-billet-ice/20 text-center whitespace-nowrap">
-                  Download Billet (.exe / .apk)
+                  Download Billet <span data-billet-version>v4.2.0</span> (.exe / .apk)
                 </button>
                 <button onclick="scrollToElement('billet-pricing-section')" class="px-7 py-3.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs sm:text-sm bg-sf-card text-sf-text border border-billet-steel/50 hover:border-billet-ice transition-all text-center whitespace-nowrap">
                   View Billet Licenses &rarr;
@@ -692,7 +732,7 @@
             <div class="lg:col-span-4">
               <div class="rounded-2xl bg-sf-card/95 border border-sf-border p-5 sm:p-6 shadow-2xl space-y-4">
                 <div class="flex items-center justify-between gap-2 border-b border-sf-border pb-3 font-mono text-xs">
-                  <span class="text-billet-ice font-semibold truncate">KERNEL // BILLET SOLID</span>
+                  <span class="text-billet-ice font-semibold truncate">RELEASE // BILLET <span data-billet-version>v4.2.0</span></span>
                   <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-semibold whitespace-nowrap shrink-0">64-BIT B-REP</span>
                 </div>
                 <div class="grid grid-cols-2 gap-3 font-mono text-xs">
@@ -719,11 +759,11 @@
         </div>
       </div>
 
-      <!-- INTERACTIVE 4-TAB BILLET CAD WORKBENCH -->
+      <!-- INTERACTIVE 4-TAB BILLET CAD WORKBENCH PREVIEW -->
       <div id="billet-workbench-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-billet-ice mb-2">// Interactive 4-Tab CAD Workbench</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-billet-ice mb-2">// Interactive Web Preview — Solver &amp; G-Code Output</p>
             <h2 class="font-display font-bold text-2xl sm:text-4xl text-sf-text">Inspect Parametric Solids, Gears, CAM &amp; Shop PDFs.</h2>
           </div>
 
@@ -755,7 +795,7 @@
             </div>
             <div class="flex items-center gap-4 text-[11px] text-sf-muted">
               <span class="hidden sm:inline">TOLERANCE: <strong class="text-emerald-400">&plusmn;0.01mm</strong></span>
-              <span id="wb-badge" class="px-2.5 py-0.5 rounded bg-billet-ice/15 text-billet-ice font-semibold whitespace-nowrap">SOLID B-REP</span>
+              <span id="wb-badge" class="px-2.5 py-0.5 rounded bg-billet-ice/15 text-billet-ice font-semibold whitespace-nowrap">WEB PREVIEW</span>
             </div>
           </div>
 
@@ -953,6 +993,9 @@
           <div class="mb-10">
             <p class="font-mono text-xs uppercase tracking-widest text-billet-ice mb-2">// Billet Licensing</p>
             <h2 class="font-display font-bold text-2xl sm:text-4xl text-sf-text">Plus, Pro, or Ultimate — Monthly, 1-Year, or Permanent.</h2>
+            <p class="mt-2.5 text-sm text-sf-muted max-w-3xl">
+              Permanent licenses never expire, activate 100% offline via an Ed25519 key in Settings, and include all v4.x updates. Every purchase is backed by our <button onclick="navigate('policies')" class="text-billet-ice hover:underline">14-day return policy</button>.
+            </p>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
@@ -1006,10 +1049,11 @@
                 <div class="font-mono text-xs text-sf-muted mt-1">$450 / 1-Year &bull; $900 Permanent</div>
                 <ul class="mt-6 space-y-2.5 text-sm text-sf-muted">
                   <li>&#10003; Everything in Billet Pro</li>
-                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook</li>
+                  <li>&#10003; Workstation Local AI (26B / 31B)* + Deep Cook multi-pass reasoning</li>
                   <li>&#10003; Auto Reverse Engineering (STEP/STL &rarr; Sketches)</li>
                   <li>&#10003; Custom CNC Post-Processors &amp; Interference Checks</li>
                 </ul>
+                <p class="mt-3 font-mono text-[11px] text-sf-muted/80">*26B/31B local weights require 24–32 GB+ VRAM/unified memory.</p>
               </div>
               <button onclick="addToCart('billet-ultimate'); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs border border-billet-ice/60 text-sf-text hover:bg-billet-ice hover:text-billet-navy transition-all">
                 Add Billet Ultimate to Cart
@@ -1051,14 +1095,14 @@
               </div>
 
               <span class="inline-block px-3 py-1 rounded-full bg-timber-forest border border-timber-cedar/55 font-mono text-xs font-semibold text-timber-brass uppercase tracking-wider mb-4">
-                Coming Soon &bull; 25% Off Founding Pre-Order (1-Year &amp; Permanent)
+                In Active Development &bull; 25% Off Founding Pre-Order (1-Year &amp; Permanent)
               </span>
 
               <h1 class="font-display font-bold text-3xl sm:text-5xl text-sf-text leading-[1.12] tracking-tight">
                 2D/3D Architectural, Structural &amp; <span class="text-timber-brass">Construction Studio</span>
               </h1>
               <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed">
-                Complete architectural, post-frame, residential, and commercial building design for Windows Desktop and Android. Lock in a <strong class="text-sf-text">25% Founding Pre-Order discount</strong> on a 1-Year or Permanent license before public release.
+                Complete architectural, post-frame, residential, and commercial building design for Windows Desktop and Android. Lock in a <strong class="text-sf-text">25% Founding Pre-Order discount</strong> on a 1-Year or Permanent license before public release—backed by a <button onclick="navigate('policies')" class="text-timber-brass underline">100% anytime pre-order refund guarantee</button>.
               </p>
             </div>
           </div>
@@ -1069,7 +1113,7 @@
         <!-- Full Unconstrained Timber Capabilities -->
         <div class="rounded-2xl bg-sf-card border border-timber-cedar/45 p-7 sm:p-9 shadow-xl">
           <div class="mb-6">
-            <p class="font-mono text-xs uppercase tracking-widest text-timber-brass mb-1.5">// Full Feature Architecture</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-timber-brass mb-1.5">// Planned Release Architecture</p>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text">Everything Built Into Timber</h2>
           </div>
 
@@ -1203,7 +1247,7 @@
                 <div class="font-mono text-xs text-sf-muted mt-1.5">1-Year License: <strong class="text-sf-text">$337.50</strong> <span class="line-through">$450</span></div>
                 <ul class="mt-5 space-y-2 text-xs text-sf-muted">
                   <li>&#10003; Everything in Timber Pro</li>
-                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook</li>
+                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook multi-pass reasoning</li>
                   <li>&#10003; Instant client quoting &amp; live BOM costing</li>
                   <li>&#10003; Structural span/load checks &amp; sun studies</li>
                 </ul>
@@ -1253,14 +1297,14 @@
               </div>
 
               <span class="inline-block px-3 py-1 rounded-full bg-manifold-cyan/15 border border-manifold-cyan/50 font-mono text-xs font-semibold text-manifold-cyan uppercase tracking-wider mb-4">
-                Coming Soon &bull; 25% Off Founding Pre-Order (1-Year &amp; Permanent)
+                In Active Development &bull; 25% Off Founding Pre-Order (1-Year &amp; Permanent)
               </span>
 
               <h1 class="font-display font-bold text-3xl sm:text-5xl text-sf-text leading-[1.12] tracking-tight">
                 Industrial Piping, Hydraulics <span class="text-manifold-cyan">&amp; Facility Layout</span>
               </h1>
               <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed">
-                Complete process piping, hydraulic flow engineering, stationary bulk handling, and plant MEP design for Windows Desktop and Android tablets. Reserve a <strong class="text-sf-text">25% Founding Pre-Order discount</strong> on a 1-Year or Permanent license before public release.
+                Complete process piping, hydraulic flow engineering, stationary bulk handling, and plant MEP design for Windows Desktop and Android tablets. Reserve a <strong class="text-sf-text">25% Founding Pre-Order discount</strong> on a 1-Year or Permanent license before public release—backed by a <button onclick="navigate('policies')" class="text-manifold-cyan underline">100% anytime pre-order refund guarantee</button>.
               </p>
             </div>
           </div>
@@ -1271,7 +1315,7 @@
         <!-- Full Unconstrained Manifold Capabilities -->
         <div class="rounded-2xl bg-sf-card border border-manifold-cyan/45 p-7 sm:p-9 shadow-xl">
           <div class="mb-6">
-            <p class="font-mono text-xs uppercase tracking-widest text-manifold-cyan mb-1.5">// Full Feature Architecture</p>
+            <p class="font-mono text-xs uppercase tracking-widest text-manifold-cyan mb-1.5">// Planned Release Architecture</p>
             <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text">Everything Built Into Manifold</h2>
           </div>
 
@@ -1405,7 +1449,7 @@
                 <div class="font-mono text-xs text-sf-muted mt-1.5">1-Year License: <strong class="text-sf-text">$337.50</strong> <span class="line-through">$450</span></div>
                 <ul class="mt-5 space-y-2 text-xs text-sf-muted">
                   <li>&#10003; Everything in Manifold Pro</li>
-                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook</li>
+                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook multi-pass reasoning</li>
                   <li>&#10003; Hydraulic pressure-drop/rise &amp; NPSH flow solver</li>
                   <li>&#10003; Live P&amp;ID &harr; 3D sync, PLC I/O &amp; clash detection</li>
                 </ul>
@@ -1425,7 +1469,179 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAGE 5: DEDICATED CART & CHECKOUT PAGE (#checkout)                  -->
+    <!-- PAGE 5: ABOUT SILICON FORGE (#about)                                -->
+    <!-- =================================================================== -->
+    <section id="view-about" class="route-view">
+      <div class="relative overflow-hidden grid-forge bg-sf-deep border-b border-sf-border pt-14 pb-16 sm:pt-20 sm:pb-20">
+        <div class="pointer-events-none absolute -top-24 right-1/4 w-[38rem] h-[24rem] rounded-full bg-forge-gold/15 blur-[130px]"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 font-mono text-xs text-sf-muted mb-6">
+            <button onclick="navigate('home')" class="hover:text-sf-text transition-colors">Silicon Forge</button>
+            <span class="text-sf-border">/</span>
+            <span class="text-forge-goldHover font-semibold">About</span>
+          </div>
+
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-forge-gold/15 border border-forge-gold/40 font-mono text-xs font-semibold text-forge-goldHover uppercase tracking-wider mb-4">
+              Independent Engineering Software &bull; Midwest Built
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl text-sf-text leading-[1.12] tracking-tight">
+              Built for Shops, Builders &amp; Plants That <span class="text-forge-gold">Actually Make Things.</span>
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-sf-muted leading-relaxed">
+              Silicon Forge LLC is an independent engineering software studio based in <strong class="text-sf-text">Montevideo, Minnesota</strong> and <strong class="text-sf-text">Brookings, South Dakota</strong>—building offline-first CAD, structural framing, and process plant tools without enterprise seat pricing or mandatory cloud lock-in.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
+        <!-- Mission Statement -->
+        <div class="rounded-2xl bg-sf-card border border-forge-gold/45 p-7 sm:p-10 shadow-xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-forge-goldHover mb-2">// Our Mission</p>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text mb-4">
+            Give Independent Fabricators, Contractors &amp; Engineers Deterministic Tools They Truly Own.
+          </h2>
+          <p class="text-sm sm:text-base text-sf-muted leading-relaxed max-w-4xl">
+            Modern CAD and engineering suites have drifted toward multi-thousand-dollar annual subscriptions, browser-only bottlenecks, and bloated enterprise licensing. Silicon Forge exists to reverse that trend: fast native software on Windows Desktop and Android tablets, permanent licensing options alongside low-barrier monthly and annual plans, standard file interchange (STEP, DXF, IGES, STL, PDF, G-code), and offline-capable AI co-design that keeps proprietary shop and plant drawings on your own hardware.
+          </p>
+        </div>
+
+        <!-- Roots, Architecture & Contact Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div class="rounded-2xl bg-sf-card border border-sf-border p-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-forge-goldHover font-semibold">Where We Are Based</div>
+            <h3 class="font-display font-bold text-xl text-sf-text">Minnesota &amp; South Dakota</h3>
+            <p class="text-sm text-sf-muted leading-relaxed">
+              Founded by an Agricultural &amp; Biosystems Engineering builder operating between <strong class="text-sf-text">Montevideo, Minnesota</strong> and <strong class="text-sf-text">Brookings, South Dakota</strong>. Every workflow in Billet, Timber, and Manifold comes directly from hands-on machine fabrication, agricultural equipment repair, post-frame construction, and ethanol/process plant layouts.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-sf-card border border-sf-border p-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-billet-ice font-semibold">Desktop + Tablet Parity</div>
+            <h3 class="font-display font-bold text-xl text-sf-text">Office Desk to Shop Floor</h3>
+            <p class="text-sm text-sf-muted leading-relaxed">
+              Engineer assemblies, building plans, or piping runs on a Windows workstation, then open the exact project file on an Android tablet beside the CNC mill, jobsite framing crew, or plant catwalk—even when Wi-Fi or cell service is dead.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-sf-card border border-sf-border p-7 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold">Direct Builder Support</div>
+            <h3 class="font-display font-bold text-xl text-sf-text">Releases &amp; Contact</h3>
+            <p class="text-sm text-sf-muted leading-relaxed">
+              Official installers and release artifacts are published directly through our verified GitHub release channel (<a href="https://github.com/klaypoppe78-Proto/siliconforge-releases" target="_blank" rel="noopener noreferrer" class="text-billet-ice hover:underline">siliconforge-releases</a>). For licensing, refunds, or bug reports, reach us directly at <a href="mailto:support@siliconforge.net" class="text-forge-goldHover hover:underline">support@siliconforge.net</a>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Ecosystem Summary -->
+        <div class="rounded-2xl bg-sf-deep border border-sf-border p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <div class="font-display font-bold text-lg text-sf-text">Review Our 14-Day Return, Support &amp; Privacy Policies</div>
+            <p class="text-sm text-sf-muted mt-1">Clear terms on refunds, pre-orders, permanent license updates, and offline activation.</p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <button onclick="navigate('policies')" class="px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs bg-forge-gold text-sf-deep hover:bg-forge-goldHover transition-all">
+              Read Policies
+            </button>
+            <button onclick="openDownloadModal()" class="px-5 py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs bg-sf-card border border-billet-ice/50 text-billet-ice hover:bg-billet-ice hover:text-billet-navy transition-all">
+              Download Billet
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: POLICIES PAGE (#policies)                                   -->
+    <!-- =================================================================== -->
+    <section id="view-policies" class="route-view">
+      <div class="relative overflow-hidden grid-forge bg-sf-deep border-b border-sf-border pt-14 pb-16 sm:pt-20 sm:pb-20">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 font-mono text-xs text-sf-muted mb-6">
+            <button onclick="navigate('home')" class="hover:text-sf-text transition-colors">Silicon Forge</button>
+            <span class="text-sf-border">/</span>
+            <span class="text-forge-goldHover font-semibold">Policies &amp; Terms</span>
+          </div>
+
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 font-mono text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-4">
+              Buyer Protection &bull; Clear Terms
+            </span>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl text-sf-text leading-[1.12] tracking-tight">
+              Return Policy, Support Commitment <span class="text-forge-gold">&amp; Privacy</span>
+            </h1>
+            <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed">
+              Plain-language terms for Silicon Forge LLC software licenses, founding pre-orders, ongoing support, binary verification, and privacy.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-6">
+
+        <!-- 1. 14-Day Return Policy -->
+        <div class="rounded-2xl bg-sf-card border border-emerald-500/40 p-7 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-sf-text">1. 14-Day Return &amp; Refund Policy</h2>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 font-mono text-xs font-semibold text-emerald-400">14-DAY GUARANTEE</span>
+          </div>
+          <p class="text-sm sm:text-base text-sf-muted leading-relaxed">
+            Every active software license purchase (Monthly, 1-Year, or Permanent) includes a <strong class="text-sf-text">14-day return window</strong> from the date of purchase. If Billet does not fit your machine, shop workflow, or expectations for any reason within 14 days, email <a href="mailto:support@siliconforge.net" class="text-forge-goldHover hover:underline">support@siliconforge.net</a> with your purchase email and receipt ID for a full refund.
+          </p>
+        </div>
+
+        <!-- 2. Founding Pre-Order Policy -->
+        <div class="rounded-2xl bg-sf-card border border-sf-border p-7 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-sf-text">2. Founding Pre-Order Guarantee (Timber &amp; Manifold)</h2>
+            <span class="px-3 py-1 rounded-full bg-forge-gold/15 border border-forge-gold/35 font-mono text-xs font-semibold text-forge-goldHover">100% CANCELABLE PRIOR TO RELEASE</span>
+          </div>
+          <p class="text-sm sm:text-base text-sf-muted leading-relaxed">
+            Timber and Manifold are currently in active development and offered at a <strong class="text-sf-text">25% Founding Pre-Order discount</strong> on 1-Year and Permanent licenses. Because release timelines can shift during active engineering, you may request a <strong class="text-sf-text">100% full refund at any time before public v1.0 delivery</strong> if a release is delayed beyond your schedule or if you change your mind. Once delivered, your 14-day post-release return window still applies.
+          </p>
+        </div>
+
+        <!-- 3. Support & Maintenance Commitment -->
+        <div class="rounded-2xl bg-sf-card border border-sf-border p-7 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-sf-text">3. Long-Term Support &amp; Offline Longevity</h2>
+            <span class="px-3 py-1 rounded-full bg-billet-ice/15 border border-billet-ice/35 font-mono text-xs font-semibold text-billet-ice">FOUNDER-LED SUPPORT</span>
+          </div>
+          <p class="text-sm sm:text-base text-sf-muted leading-relaxed">
+            Silicon Forge LLC is committed to actively maintaining, patching, and supporting our software for <strong class="text-sf-text">as long as we possibly can</strong>. Every bug report and workflow request goes directly to the developer building the tools. Furthermore, because licenses unlock locally via offline Ed25519 cryptographic keys with no mandatory cloud license check-in, your installed software and permanent license will never be remotely bricked or disabled by a server shutdown.
+          </p>
+        </div>
+
+        <!-- 4. License Scope & Updates -->
+        <div class="rounded-2xl bg-sf-card border border-sf-border p-7 sm:p-8">
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-sf-text mb-3">4. Permanent, 1-Year &amp; Monthly License Terms</h2>
+          <ul class="space-y-2.5 text-sm sm:text-base text-sf-muted leading-relaxed">
+            <li><strong class="text-sf-text">Permanent Licenses:</strong> One-time payment with perpetual usage rights and all minor and point updates within the purchased major version line (for example, all v4.x releases of Billet). Optional future major-version upgrades are never forced.</li>
+            <li><strong class="text-sf-text">1-Year &amp; Monthly Licenses:</strong> Include continuous updates and version upgrades throughout the active subscription period.</li>
+            <li><strong class="text-sf-text">Offline Activation:</strong> Enter your Ed25519 license key in <code class="text-billet-ice">Settings &rarr; License</code> on Windows Desktop or Android. Bring-Your-Own-Key (BYOK) cloud AI features use your own Google AI Studio API key directly from your device.</li>
+          </ul>
+        </div>
+
+        <!-- 5. Privacy Policy -->
+        <div class="rounded-2xl bg-sf-card border border-billet-ice/45 p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-sf-text mb-2">5. Privacy Policy</h2>
+            <p class="text-sm sm:text-base text-sf-muted leading-relaxed">
+              Your CAD models, blueprints, plant layouts, and local AI prompts stay on your device. Read our full Privacy Policy covering data handling, local storage, and optional BYOK API usage.
+            </p>
+          </div>
+          <a href="https://sites.google.com/view/privacypolicyforbillet/home" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all whitespace-nowrap shrink-0">
+            Open Privacy Policy &nearr;
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: DEDICATED CART & CHECKOUT PAGE (#checkout)                  -->
     <!-- =================================================================== -->
     <section id="view-checkout" class="route-view">
       <div class="relative overflow-hidden grid-forge bg-sf-deep border-b border-sf-border pt-14 pb-14 sm:pt-20 sm:pb-16">
@@ -1473,7 +1689,7 @@
                     <div class="font-display font-bold text-xs text-sf-text">Timber Plus</div>
                     <div class="font-mono text-[11px] text-timber-brass mt-1">$112.50 / 1-Yr &bull; $225 Perm</div>
                   </button>
-                  <button onclick="addToCart('timber-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-sf-border hover:border-timber-cedar/45 hover:border-timber-cedar text-left transition-colors">
+                  <button onclick="addToCart('timber-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-timber-cedar/45 hover:border-timber-cedar text-left transition-colors">
                     <div class="font-display font-bold text-xs text-sf-text">Timber Pro</div>
                     <div class="font-mono text-[11px] text-timber-brass mt-1">$225 / 1-Yr &bull; $450 Perm</div>
                   </button>
@@ -1491,7 +1707,7 @@
                     <div class="font-display font-bold text-xs text-sf-text">Manifold Plus</div>
                     <div class="font-mono text-[11px] text-manifold-cyan mt-1">$112.50 / 1-Yr &bull; $225 Perm</div>
                   </button>
-                  <button onclick="addToCart('manifold-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-sf-border hover:border-manifold-cyan/45 hover:border-manifold-cyan text-left transition-colors">
+                  <button onclick="addToCart('manifold-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-manifold-cyan/45 hover:border-manifold-cyan text-left transition-colors">
                     <div class="font-display font-bold text-xs text-sf-text">Manifold Pro</div>
                     <div class="font-mono text-[11px] text-manifold-cyan mt-1">$225 / 1-Yr &bull; $450 Perm</div>
                   </button>
@@ -1548,13 +1764,18 @@
                 <input id="chk-email" type="email" required placeholder="you@domain.com" class="w-full px-4 py-2.5 rounded-xl bg-sf-deep border border-sf-border text-sf-text text-sm focus:outline-none focus:border-forge-gold" />
               </div>
 
+              <div class="rounded-xl bg-sf-deep border border-sf-border p-3.5 font-mono text-[11px] text-sf-muted leading-relaxed space-y-1">
+                <div>&bull; Processed via <strong class="text-sf-text">Stripe</strong> (Card &amp; Google Pay)</div>
+                <div>&bull; <strong class="text-emerald-400">14-day return policy</strong> &amp; anytime pre-order refunds (<button type="button" onclick="navigate('policies')" class="text-billet-ice underline">Policies</button> &bull; <a href="https://sites.google.com/view/privacypolicyforbillet/home" target="_blank" rel="noopener noreferrer" class="text-billet-ice underline">Privacy</a>)</div>
+              </div>
+
               <div class="pt-4 border-t border-sf-border flex items-baseline justify-between font-mono">
                 <span class="text-xs uppercase text-sf-muted">Total</span>
                 <span id="chk-total-readout" class="text-2xl font-bold text-forge-goldHover">$0.00</span>
               </div>
 
               <button type="submit" class="w-full py-3.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs sm:text-sm bg-forge-gold text-sf-deep hover:bg-forge-goldHover transition-all shadow-lg shadow-forge-gold/20">
-                Continue to Payment (Google Pay / Card)
+                Continue to Stripe Payment (Google Pay / Card)
               </button>
 
               <div id="chk-status-box" class="hidden rounded-xl bg-sf-deep border border-emerald-500/40 p-4 font-mono text-xs text-emerald-400 leading-relaxed"></div>
@@ -1579,39 +1800,42 @@
           </svg>
           <div>
             <div class="font-display font-bold text-base sm:text-lg tracking-[0.12em] text-sf-text leading-none">SILICON FORGE LLC</div>
-            <div class="font-mono text-xs text-sf-muted mt-1">Windows Desktop &amp; Android &bull; Billet Active &bull; Timber &amp; Manifold 25% Off Pre-Order</div>
+            <div class="font-mono text-xs text-sf-muted mt-1">Montevideo, MN &amp; Brookings, SD &bull; Windows Desktop &amp; Android</div>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-sf-muted">
+        <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-sf-muted">
           <button onclick="navigate('home')" class="hover:text-forge-gold transition-colors">Overview</button>
           <button onclick="navigate('billet')" class="hover:text-billet-ice transition-colors">Billet</button>
           <button onclick="navigate('timber')" class="hover:text-timber-brass transition-colors">Timber</button>
           <button onclick="navigate('manifold')" class="hover:text-manifold-cyan transition-colors">Manifold</button>
+          <button onclick="navigate('about')" class="hover:text-forge-gold transition-colors">About</button>
+          <button onclick="navigate('policies')" class="hover:text-forge-gold transition-colors">Policies</button>
+          <a href="https://sites.google.com/view/privacypolicyforbillet/home" target="_blank" rel="noopener noreferrer" class="hover:text-billet-ice transition-colors">Privacy Policy</a>
           <button onclick="openDownloadModal()" class="hover:text-billet-ice transition-colors">Downloads</button>
-          <button onclick="navigate('checkout')" class="hover:text-forge-gold transition-colors">Cart &amp; Checkout</button>
+          <button onclick="navigate('checkout')" class="hover:text-forge-gold transition-colors">Cart</button>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-sf-muted">
-        <div>&copy; 2026 Silicon Forge LLC. All rights reserved.</div>
+        <div>&copy; 2026 Silicon Forge LLC. All rights reserved. &bull; <a href="mailto:support@siliconforge.net" class="hover:text-sf-text">support@siliconforge.net</a></div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded bg-sf-card border border-sf-border text-sf-text">Windows Desktop</span>
-          <span class="px-2.5 py-0.5 rounded bg-sf-card border border-sf-border text-sf-text">Android</span>
+          <span class="px-2.5 py-0.5 rounded bg-sf-card border border-sf-border text-sf-text">14-Day Return Policy</span>
+          <span class="px-2.5 py-0.5 rounded bg-sf-card border border-sf-border text-sf-text">Windows &amp; Android</span>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- DIRECT INSTALLER DOWNLOAD MODAL (WINDOWS .EXE & ANDROID .APK)         -->
+  <!-- DIRECT INSTALLER DOWNLOAD MODAL (WINDOWS .EXE & ANDROID .APK + SHA256)-->
   <!-- ===================================================================== -->
-  <div id="download-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
-    <div class="relative w-full max-w-lg rounded-2xl bg-sf-card border border-sf-border shadow-2xl overflow-hidden">
+  <div id="download-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-sf-card border border-sf-border shadow-2xl overflow-hidden my-auto">
       <div class="flex items-center justify-between px-6 py-4 bg-sf-deep border-b border-sf-border">
         <div class="flex items-center gap-2.5">
           <svg class="w-6 h-6 shrink-0"><use href="#logo-billet-hex"></use></svg>
-          <h3 id="dl-modal-title" class="font-display font-bold text-base text-sf-text uppercase tracking-wider">Download Billet Installers</h3>
+          <h3 id="dl-modal-title" class="font-display font-bold text-base text-sf-text uppercase tracking-wider">Download Billet <span data-billet-version>v4.2.0</span></h3>
         </div>
         <button onclick="closeDownloadModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-sf-muted hover:text-sf-text hover:bg-sf-card transition-colors">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -1620,25 +1844,62 @@
 
       <div class="p-6 space-y-4">
         <p class="text-sm text-sf-muted leading-relaxed">
-          Install Billet on Windows Desktop or Android. Enter your Ed25519 license key in Settings after installation to unlock Plus, Pro, or Ultimate features offline.
+          Install Billet on Windows Desktop or Android. Enter your Ed25519 license key in <strong class="text-sf-text">Settings</strong> after installation to unlock Plus, Pro, or Ultimate features offline.
         </p>
 
         <div class="space-y-3">
-          <button onclick="triggerProgramDownload('billet-windows')" class="w-full p-4 rounded-xl bg-sf-deep border border-billet-ice/50 hover:border-billet-ice flex items-center justify-between text-left transition-all">
-            <div>
-              <div class="font-display font-bold text-sm text-sf-text">Billet for Windows Desktop (x64)</div>
-              <div class="font-mono text-xs text-billet-ice mt-0.5">Billet-Setup-Windows-x64.exe &bull; Windows 10/11</div>
+          <!-- Windows Download + SHA-256 -->
+          <div class="p-4 rounded-xl bg-sf-deep border border-billet-ice/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-display font-bold text-sm text-sf-text">Billet for Windows Desktop (x64)</div>
+                <div class="font-mono text-xs text-billet-ice mt-0.5">Billet-4.2.0.exe &bull; Windows 10/11</div>
+              </div>
+              <button onclick="triggerProgramDownload('billet-windows')" class="px-4 py-2 rounded-lg bg-billet-ice text-billet-navy hover:bg-billet-iceHover font-display font-bold text-xs uppercase transition-colors">
+                Download .EXE
+              </button>
             </div>
-            <span class="px-3 py-1.5 rounded-lg bg-billet-ice text-billet-navy font-display font-bold text-xs uppercase">.EXE</span>
-          </button>
+            <div class="pt-2 border-t border-sf-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px]">
+              <div class="text-sf-muted break-all">
+                <span class="text-emerald-400 font-semibold">SHA-256:</span>
+                <span id="sha256-win-val" data-billet-sha256-win class="text-sf-text select-all">D3F3463DD1F20D3E301B4825060C201A9AF9EFCC46734F3B5D00304466EA0E38</span>
+              </div>
+              <button type="button" onclick="copyChecksum('sha256-win-val', this)" class="px-2.5 py-1 rounded bg-sf-card border border-sf-border text-billet-iceHover hover:border-billet-ice text-[10px] uppercase shrink-0 self-start sm:self-auto">
+                Copy Hash
+              </button>
+            </div>
+          </div>
 
-          <button onclick="triggerProgramDownload('billet-android')" class="w-full p-4 rounded-xl bg-sf-deep border border-billet-ice/50 hover:border-billet-ice flex items-center justify-between text-left transition-all">
-            <div>
-              <div class="font-display font-bold text-sm text-sf-text">Billet for Android (Tablets &amp; Phones)</div>
-              <div class="font-mono text-xs text-billet-ice mt-0.5">Billet-Android-arm64.apk &bull; Android 11+</div>
+          <!-- Android Download + SHA-256 -->
+          <div class="p-4 rounded-xl bg-sf-deep border border-billet-ice/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-display font-bold text-sm text-sf-text">Billet for Android (Tablets &amp; Phones)</div>
+                <div class="font-mono text-xs text-billet-ice mt-0.5">Billet-4.2.0-app-release.apk &bull; Android 11+</div>
+              </div>
+              <button onclick="triggerProgramDownload('billet-android')" class="px-4 py-2 rounded-lg bg-billet-ice text-billet-navy hover:bg-billet-iceHover font-display font-bold text-xs uppercase transition-colors">
+                Download .APK
+              </button>
             </div>
-            <span class="px-3 py-1.5 rounded-lg bg-billet-ice text-billet-navy font-display font-bold text-xs uppercase">.APK</span>
-          </button>
+            <div class="pt-2 border-t border-sf-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[11px]">
+              <div class="text-sf-muted break-all">
+                <span class="text-emerald-400 font-semibold">SHA-256:</span>
+                <span id="sha256-android-val" data-billet-sha256-android class="text-sf-text select-all">6483FFD4937EBC69AE4D240F40A7A20133E3B1CA4FCE388E703E3516915AE384</span>
+              </div>
+              <button type="button" onclick="copyChecksum('sha256-android-val', this)" class="px-2.5 py-1 rounded bg-sf-card border border-sf-border text-billet-iceHover hover:border-billet-ice text-[10px] uppercase shrink-0 self-start sm:self-auto">
+                Copy Hash
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification & SmartScreen Transparency Note -->
+        <div class="rounded-xl bg-sf-deep/90 border border-sf-border p-3.5 font-mono text-[11px] text-sf-muted space-y-1.5 leading-relaxed">
+          <div class="text-sf-text font-semibold">// Verify File Integrity Before Installing</div>
+          <div>Windows PowerShell: <code class="text-billet-ice select-all">Get-FileHash .\Billet-4.2.0.exe -Algorithm SHA256</code></div>
+          <div>
+            New independent builds may trigger a standard Windows SmartScreen or Android unknown-source prompt until download reputation builds. Confirm the SHA-256 hash matches above before running, or inspect releases on <a href="https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/tag/v4.2.0" target="_blank" rel="noopener noreferrer" class="text-billet-ice underline">GitHub Releases</a>.
+          </div>
         </div>
 
         <div id="dl-status-box" class="hidden rounded-xl bg-sf-deep border border-forge-gold/50 p-3.5 font-mono text-xs text-forge-goldHover leading-relaxed"></div>
@@ -1652,11 +1913,11 @@
   <script>
     // 1. Paste your GitHub Releases / Cloudflare R2 / Google Play URLs here:
     const DOWNLOAD_LINKS = {
-      // 'billet-windows': 'https://github.com/siliconforge/releases/latest/download/Billet-Setup-Windows-x64.exe',
-      // 'billet-android': 'https://github.com/siliconforge/releases/latest/download/Billet-Android-arm64.apk',
+      // 'billet-windows': 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe',
+      // 'billet-android': 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk',
     };
 
-    // 2. Paste your Stripe / Paddle Payment Links (with Google Pay enabled) here:
+    // 2. Paste your Stripe Payment Links (with Google Pay enabled) here:
     const CHECKOUT_LINKS = {
       // 'billet-plus_monthly': 'https://buy.stripe.com/...',
       // 'billet-pro_lifetime': 'https://buy.stripe.com/...',
@@ -1723,7 +1984,7 @@
       cart: []
     };
 
-    const ROUTES = ['home', 'billet', 'timber', 'manifold', 'checkout'];
+    const ROUTES = ['home', 'billet', 'timber', 'manifold', 'about', 'policies', 'checkout'];
 
     function navigate(route, pushHash = true) {
       const target = ROUTES.includes(route) ? route : 'home';
@@ -1752,7 +2013,7 @@
       const pills = document.querySelectorAll('.nav-pill');
       pills.forEach((btn) => {
         const r = btn.getAttribute('data-route');
-        btn.className = 'nav-pill px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 border whitespace-nowrap';
+        btn.className = 'nav-pill px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 flex items-center gap-1.5 border whitespace-nowrap';
         if (r === route) {
           if (route === 'billet') {
             btn.classList.add('bg-billet-ice/15', 'text-billet-ice', 'border-billet-ice/45');
@@ -1782,537 +2043,4 @@
 
     function toggleMobileNav(force) {
       const drawer = document.getElementById('mobile-drawer');
-      const openIcon = document.getElementById('icon-menu-open');
-      const closeIcon = document.getElementById('icon-menu-close');
-      const show = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
-      drawer.classList.toggle('hidden', !show);
-      openIcon.classList.toggle('hidden', show);
-      closeIcon.classList.toggle('hidden', !show);
-    }
-
-    // Download Modal
-    function openDownloadModal() {
-      const modal = document.getElementById('download-modal');
-      const statusBox = document.getElementById('dl-status-box');
-      if (statusBox) statusBox.classList.add('hidden');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-    }
-
-    function closeDownloadModal() {
-      const modal = document.getElementById('download-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function triggerProgramDownload(targetKey) {
-      const url = DOWNLOAD_LINKS[targetKey];
-      if (url) {
-        window.open(url, '_blank', 'noopener,noreferrer');
-        return;
-      }
-      const statusBox = document.getElementById('dl-status-box');
-      if (statusBox) {
-        statusBox.classList.remove('hidden');
-        statusBox.textContent = `Installer link staged (${targetKey}). Paste your GitHub Releases or Cloudflare R2 URL into DOWNLOAD_LINKS['${targetKey}'] in the embed script to activate direct downloads.`;
-      }
-    }
-
-    // Cart & Checkout
-    function cartHasPreorder() {
-      return state.cart.some((item) => PRODUCTS[item.id]?.preorderOnly);
-    }
-
-    function addToCart(productId, preferredBilling) {
-      const prod = PRODUCTS[productId];
-      if (!prod) return;
-
-      const existing = state.cart.find((item) => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        state.cart.push({ id: productId, qty: 1 });
-      }
-
-      if (preferredBilling && (preferredBilling !== 'monthly' || !cartHasPreorder())) {
-        state.checkoutBilling = preferredBilling;
-      } else if (cartHasPreorder() && state.checkoutBilling === 'monthly') {
-        state.checkoutBilling = 'annual';
-      }
-
-      setCheckoutBilling(state.checkoutBilling);
-    }
-
-    function updateCartQty(productId, delta) {
-      const existing = state.cart.find((item) => item.id === productId);
-      if (!existing) return;
-      existing.qty += delta;
-      if (existing.qty <= 0) {
-        state.cart = state.cart.filter((item) => item.id !== productId);
-      }
-      setCheckoutBilling(state.checkoutBilling);
-    }
-
-    function removeFromCart(productId) {
-      state.cart = state.cart.filter((item) => item.id !== productId);
-      setCheckoutBilling(state.checkoutBilling);
-    }
-
-    function clearCart() {
-      state.cart = [];
-      setCheckoutBilling(state.checkoutBilling);
-    }
-
-    function setCheckoutBilling(mode) {
-      const hasPreorder = cartHasPreorder();
-      if (hasPreorder && mode === 'monthly') {
-        mode = 'annual';
-      }
-      state.checkoutBilling = mode;
-
-      const monthlyBtn = document.getElementById('chk-bill-monthly');
-      const preorderNote = document.getElementById('chk-preorder-note');
-      if (preorderNote) {
-        preorderNote.classList.toggle('hidden', !hasPreorder);
-      }
-
-      ['monthly', 'annual', 'lifetime'].forEach((m) => {
-        const btn = document.getElementById(`chk-bill-${m}`);
-        if (!btn) return;
-        if (m === 'monthly' && hasPreorder) {
-          btn.disabled = true;
-          btn.className = 'py-2 px-2 rounded-xl border font-mono text-xs font-semibold bg-sf-deep/50 border-sf-border/50 text-sf-muted/40 cursor-not-allowed';
-          return;
-        }
-        btn.disabled = false;
-        btn.className = m === mode
-          ? 'py-2 px-2 rounded-xl border font-mono text-xs font-semibold bg-forge-gold/15 border-forge-gold text-forge-goldHover'
-          : 'py-2 px-2 rounded-xl border font-mono text-xs font-semibold bg-sf-deep border-sf-border text-sf-muted hover:text-sf-text';
-      });
-
-      if (monthlyBtn) {
-        monthlyBtn.title = hasPreorder ? 'Monthly subscriptions are not available for pre-orders' : '';
-      }
-
-      renderCart();
-    }
-
-    function renderCart() {
-      const badge = document.getElementById('nav-cart-badge');
-      const container = document.getElementById('cart-items-container');
-      const totalReadout = document.getElementById('chk-total-readout');
-
-      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      if (badge) badge.textContent = String(totalCount);
-
-      if (!container || !totalReadout) return;
-
-      if (state.cart.length === 0) {
-        container.innerHTML = '<div class="p-4 rounded-xl bg-sf-deep border border-sf-border font-mono text-xs text-sf-muted">Your cart is empty. Add a Billet license or a 25% Off Timber/Manifold Pre-Order above.</div>';
-        totalReadout.textContent = '$0.00';
-        return;
-      }
-
-      let total = 0;
-      const suffix = state.checkoutBilling === 'monthly' ? '/mo' : state.checkoutBilling === 'annual' ? ' (1-Year)' : ' (Permanent)';
-
-      container.innerHTML = state.cart.map((item) => {
-        const prod = PRODUCTS[item.id];
-        const unitPrice = prod.prices[state.checkoutBilling] ?? prod.prices.annual;
-        const lineTotal = unitPrice * item.qty;
-        total += lineTotal;
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-sf-deep border border-sf-border">
-            <div>
-              <div class="font-display font-bold text-sm text-sf-text">${prod.name}</div>
-              <div class="font-mono text-xs text-forge-goldHover mt-0.5">$${lineTotal.toFixed(2)}${suffix} (${item.qty} ${item.qty === 1 ? 'seat' : 'seats'})</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-sf-card border border-sf-border font-mono text-xs text-sf-text hover:border-forge-gold transition-colors">-</button>
-              <span class="font-mono text-xs text-sf-text w-5 text-center">${item.qty}</span>
-              <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-sf-card border border-sf-border font-mono text-xs text-sf-text hover:border-forge-gold transition-colors">+</button>
-              <button type="button" onclick="removeFromCart('${item.id}')" class="ml-1 px-3 py-1.5 rounded-lg bg-sf-card border border-sf-border font-mono text-xs text-sf-muted hover:text-rose-400 transition-colors">
-                Remove
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      totalReadout.textContent = `$${total.toFixed(2)}${suffix}`;
-    }
-
-    function handleCheckoutSubmit(e) {
-      e.preventDefault();
-      const statusBox = document.getElementById('chk-status-box');
-      if (state.cart.length === 0) {
-        if (statusBox) {
-          statusBox.classList.remove('hidden');
-          statusBox.textContent = 'Add at least one item to your cart first.';
-        }
-        return;
-      }
-
-      const firstItem = state.cart[0];
-      const firstKey = `${firstItem.id}_${state.checkoutBilling}`;
-      if (state.cart.length === 1 && firstItem.qty === 1 && CHECKOUT_LINKS[firstKey]) {
-        window.open(CHECKOUT_LINKS[firstKey], '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      const email = document.getElementById('chk-email')?.value.trim() || '';
-      const platform = document.querySelector('input[name="chk-platform"]:checked')?.value || 'Windows Desktop';
-      const termLabel = state.checkoutBilling === 'monthly' ? 'Monthly' : state.checkoutBilling === 'annual' ? '1-Year' : 'Permanent';
-      const summary = state.cart.map((i) => `${PRODUCTS[i.id].name} x${i.qty}`).join(', ');
-      if (statusBox) {
-        statusBox.classList.remove('hidden');
-        statusBox.textContent = `Order staged (${summary}) for ${email} (${platform}, ${termLabel}). Add your Stripe / Paddle payment URLs in CHECKOUT_LINKS to complete payment.`;
-      }
-    }
-
-    // Billet Workbench Data & Controls
-    const MATERIALS = {
-      al6061:    { name: '6061-T6 Aluminum', volume: 312.4, massKg: 0.844, ixx: 1184.2, izz: 1962.8 },
-      steel4140: { name: '4140 Chromoly Steel', volume: 312.4, massKg: 2.452, ixx: 3442.9, izz: 5706.5 },
-      ti64:      { name: 'Grade 5 Titanium', volume: 312.4, massKg: 1.384, ixx: 1942.9, izz: 3220.4 },
-    };
-
-    const GCODE_POSTS = {
-      haas: {
-        meta: 'HAAS NGC // T02 12mm 3FL',
-        lines: [
-          { code: 'O01042 (MOUNTING BRACKET OP1)', note: 'Prog ID', cls: 'text-sf-muted' },
-          { code: 'G90 G94 G17 G49 G40 G80', note: 'Safe Init', cls: 'text-sf-muted' },
-          { code: 'T02 M06 (12MM CARBIDE EM)', note: 'Tool Change', cls: 'text-forge-gold' },
-          { code: 'S9200 M03 G54', note: 'Spindle CW', cls: 'text-emerald-400' },
-          { code: 'G00 X24.50 Y18.00 M08', note: 'Rapid + Flood', cls: 'text-rose-400' },
-          { code: 'G01 Z-6.000 F480.0', note: 'Helix Entry', cls: 'text-billet-ice' },
-          { code: 'G02 X82.00 R18.5 F1650.', note: 'Adaptive Cut', cls: 'text-billet-ice' },
-        ]
-      },
-      fanuc: {
-        meta: 'FANUC 0i-MF // T02 12mm',
-        lines: [
-          { code: '%', note: 'Tape Start', cls: 'text-sf-muted' },
-          { code: 'O4020 (BILLET POCKET)', note: 'Fanuc Header', cls: 'text-sf-muted' },
-          { code: 'G21 G17 G40 G49 G80 G90', note: 'Metric Modal', cls: 'text-sf-muted' },
-          { code: 'T02 M06', note: 'Select Tool 2', cls: 'text-forge-gold' },
-          { code: 'G54 G00 X24.5 Y18.0 S8800 M03', note: 'Position WCS', cls: 'text-emerald-400' },
-          { code: 'G43 H02 Z15.0 M08', note: 'Height Offset', cls: 'text-rose-400' },
-          { code: 'G01 Z-6.0 F420.0', note: 'Plunge Feed', cls: 'text-billet-ice' },
-        ]
-      },
-      grbl: {
-        meta: 'GRBL 1.1 // DESKTOP CNC',
-        lines: [
-          { code: '; Billet CAM -> GRBL 1.1', note: 'Comment', cls: 'text-sf-muted' },
-          { code: 'G21 G90 G17', note: 'MM / Abs', cls: 'text-sf-muted' },
-          { code: 'G54', note: 'Work Zero', cls: 'text-forge-gold' },
-          { code: 'M03 S16000', note: 'Router RPM', cls: 'text-emerald-400' },
-          { code: 'G0 X24.500 Y18.000 Z5.000', note: 'Safe Rapid', cls: 'text-rose-400' },
-          { code: 'G1 Z-2.500 F320', note: 'Stepdown 1', cls: 'text-billet-ice' },
-          { code: 'G2 X82.000 I28.75 F1100', note: 'Pocket Arc', cls: 'text-billet-ice' },
-        ]
-      }
-    };
-
-    function setBilletWorkbench(tab) {
-      state.billetTab = tab;
-
-      document.querySelectorAll('.btab-btn').forEach((btn) => {
-        const key = btn.getAttribute('data-btab');
-        btn.className = key === tab
-          ? 'btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap bg-billet-ice text-billet-navy border-billet-ice shadow-md shadow-billet-ice/20'
-          : 'btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap bg-sf-card text-sf-muted border-sf-border hover:border-billet-ice/60 hover:text-sf-text';
-      });
-
-      document.querySelectorAll('.wb-stage').forEach((st) => st.classList.add('hidden'));
-      const activeStage = document.getElementById(`stage-${tab}`);
-      if (activeStage) activeStage.classList.remove('hidden');
-
-      if (tab === 'parametric') renderParametricSidebar();
-      if (tab === 'gears') updateLiveGear();
-      if (tab === 'cam') renderCamSidebar();
-      if (tab === 'exports') renderExportsSidebar();
-    }
-
-    function setParametricMaterial(matKey) {
-      state.material = matKey;
-      document.querySelectorAll('.mat-btn').forEach((btn) => {
-        const key = btn.getAttribute('data-mat');
-        btn.className = key === matKey
-          ? 'mat-btn px-3 py-1 rounded-md border bg-billet-ice/20 border-billet-ice text-billet-iceHover font-semibold'
-          : 'mat-btn px-3 py-1 rounded-md border bg-sf-card border-sf-border text-sf-muted hover:text-sf-text';
-      });
-      if (state.billetTab === 'parametric') renderParametricSidebar();
-    }
-
-    function renderParametricSidebar() {
-      const mat = MATERIALS[state.material];
-      document.getElementById('wb-filename').textContent = 'machined_mounting_bracket.billet';
-      document.getElementById('wb-badge').textContent = 'SOLID B-REP';
-      document.getElementById('wb-sidebar-title').textContent = 'Feature Tree & Mass Props';
-      document.getElementById('wb-sidebar-meta').textContent = '6 Features';
-
-      const items = [
-        { k: 'Sketch 1 (Base Flange)', v: 'Constrained', c: 'text-emerald-400' },
-        { k: 'Boss-Extrude 1 (22.0mm)', v: 'Solid Body', c: 'text-billet-ice' },
-        { k: 'Boss-Gusset 2 (86.0mm)', v: 'Merged', c: 'text-billet-iceHover' },
-        { k: 'Cut-Bore Ø42.00 H7', v: 'Thru All', c: 'text-billet-ice' },
-        { k: 'Pattern (4× M10 C-Bore)', v: 'Solved', c: 'text-sf-muted' },
-        { k: 'Chamfer 1.5mm × 45°', v: 'Solved', c: 'text-emerald-400' },
-      ];
-      document.getElementById('wb-sidebar-list').innerHTML = items.map((i) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-sf-deep border border-sf-border">
-          <span class="text-sf-text truncate">${i.k}</span>
-          <span class="${i.c} text-[11px] shrink-0">${i.v}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('wb-metrics-panel').innerHTML = `
-        <div class="text-[10px] uppercase tracking-wider text-forge-gold mb-2">// Mass &amp; Inertia (${mat.name})</div>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <div><span class="text-sf-muted">Mass:</span> <strong class="text-sf-text">${mat.massKg.toFixed(3)} kg</strong></div>
-          <div><span class="text-sf-muted">Volume:</span> <strong class="text-sf-text">${mat.volume} cm³</strong></div>
-          <div><span class="text-sf-muted">CoM:</span> <strong class="text-billet-ice">(0.0, 28.4, 0.0)</strong></div>
-          <div><span class="text-sf-muted">Ixx/Izz:</span> <strong class="text-billet-iceHover">${mat.ixx} / ${mat.izz}</strong></div>
-        </div>
-      `;
-    }
-
-    function updateLiveGear() {
-      const z = parseInt(document.getElementById('gear-teeth-slider')?.value || '24', 10);
-      const m = parseFloat(document.getElementById('gear-module-select')?.value || '2.0');
-
-      const pitchDia = z * m;
-      const outerDia = (z + 2) * m;
-      const rootDia = (z - 2.5) * m;
-      const boreDia = Math.max(10, Math.round(rootDia * 0.34));
-
-      const teethLabel = document.getElementById('gear-teeth-val');
-      const pdInline = document.getElementById('gear-pd-inline');
-      if (teethLabel) teethLabel.textContent = `${z}T`;
-      if (pdInline) pdInline.textContent = `PD ${pitchDia.toFixed(1)}mm`;
-
-      const rPitch = 96;
-      const addendumRatio = 1 / (z / 2);
-      const dedendumRatio = 1.25 / (z / 2);
-      const rOuter = Math.min(126, rPitch * (1 + Math.min(0.24, addendumRatio * 1.15)));
-      const rRoot = Math.max(66, rPitch * (1 - Math.min(0.26, dedendumRatio * 1.15)));
-      const rBore = 24;
-
-      const points = [];
-      const step = (Math.PI * 2) / z;
-      for (let i = 0; i < z; i++) {
-        const a0 = i * step;
-        const a1 = a0 + step * 0.16;
-        const a2 = a0 + step * 0.28;
-        const a3 = a0 + step * 0.52;
-        const a4 = a0 + step * 0.64;
-        const a5 = a0 + step * 0.88;
-
-        points.push(`${(Math.cos(a0) * rRoot).toFixed(2)},${(Math.sin(a0) * rRoot).toFixed(2)}`);
-        points.push(`${(Math.cos(a1) * rRoot).toFixed(2)},${(Math.sin(a1) * rRoot).toFixed(2)}`);
-        points.push(`${(Math.cos(a2) * rOuter).toFixed(2)},${(Math.sin(a2) * rOuter).toFixed(2)}`);
-        points.push(`${(Math.cos(a3) * rOuter).toFixed(2)},${(Math.sin(a3) * rOuter).toFixed(2)}`);
-        points.push(`${(Math.cos(a4) * rRoot).toFixed(2)},${(Math.sin(a4) * rRoot).toFixed(2)}`);
-        points.push(`${(Math.cos(a5) * rRoot).toFixed(2)},${(Math.sin(a5) * rRoot).toFixed(2)}`);
-      }
-
-      const holeCount = z >= 18 ? 6 : 4;
-      const holeRadius = z >= 18 ? 13 : 11;
-      const holeOrbit = (rRoot + rBore) * 0.52;
-      let holesSvg = '';
-      for (let h = 0; h < holeCount; h++) {
-        const ang = (h * Math.PI * 2) / holeCount;
-        const hx = (Math.cos(ang) * holeOrbit).toFixed(1);
-        const hy = (Math.sin(ang) * holeOrbit).toFixed(1);
-        holesSvg += `<circle cx="${hx}" cy="${hy}" r="${holeRadius}" fill="#14181F" stroke="#8FA8C8" stroke-width="1.3" />`;
-      }
-
-      const svgEl = document.getElementById('live-gear-svg');
-      if (svgEl) {
-        svgEl.innerHTML = `
-          <g transform="translate(270, 155)">
-            <circle cx="0" cy="0" r="${rOuter.toFixed(1)}" fill="none" stroke="#323946" stroke-width="1" stroke-dasharray="3 3" />
-            <polygon points="${points.join(' ')}" fill="#22344D" stroke="#7CC4FA" stroke-width="1.6" stroke-linejoin="round" />
-            <circle cx="0" cy="0" r="${rPitch}" fill="none" stroke="#D98A2B" stroke-width="1.3" stroke-dasharray="7 4" opacity="0.9" />
-            ${holesSvg}
-            <circle cx="0" cy="0" r="${rBore + 11}" fill="#2A405E" stroke="#8FA8C8" stroke-width="1.3" />
-            <path d="M -5,-${rBore} L -5,-${rBore + 6} L 5,-${rBore + 6} L 5,-${rBore} A ${rBore},${rBore} 0 1 1 -5,-${rBore} Z" fill="#14181F" stroke="#A3D8FF" stroke-width="1.5" />
-            <line x1="-145" y1="0" x2="145" y2="0" stroke="#7CC4FA" stroke-width="0.7" stroke-dasharray="10 4 2 4" opacity="0.45" />
-            <line x1="0" y1="-138" x2="0" y2="138" stroke="#7CC4FA" stroke-width="0.7" stroke-dasharray="10 4 2 4" opacity="0.45" />
-            <line x1="${(rPitch * 0.72).toFixed(1)}" y1="${(-rPitch * 0.72).toFixed(1)}" x2="138" y2="-106" stroke="#D98A2B" stroke-width="1.2" />
-            <rect x="138" y="-122" width="118" height="24" rx="4" fill="#14181F" stroke="#D98A2B" stroke-width="1" />
-            <text x="197" y="-106" fill="#E89E3C" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle">PD &Oslash;${pitchDia.toFixed(1)}mm</text>
-          </g>
-        `;
-      }
-
-      if (state.billetTab === 'gears') {
-        document.getElementById('wb-filename').textContent = `spur_gear_${z}T_mod${m.toFixed(1)}.billet`;
-        document.getElementById('wb-badge').textContent = 'INVOLUTE GEAR';
-        document.getElementById('wb-sidebar-title').textContent = 'Parametric Gear Specs';
-        document.getElementById('wb-sidebar-meta').textContent = `Z=${z} / M=${m.toFixed(1)}`;
-
-        const specs = [
-          { k: 'Tooth Count (Z)', v: `${z}T`, c: 'text-billet-ice' },
-          { k: 'Module (m)', v: `${m.toFixed(1)} mm`, c: 'text-sf-text' },
-          { k: 'Pitch Diameter', v: `${pitchDia.toFixed(2)} mm`, c: 'text-forge-goldHover' },
-          { k: 'Outer Diameter', v: `${outerDia.toFixed(2)} mm`, c: 'text-sf-text' },
-          { k: 'Root Diameter', v: `${rootDia.toFixed(2)} mm`, c: 'text-sf-muted' },
-          { k: 'DIN Bore + Keyway', v: `Ø${boreDia}mm`, c: 'text-emerald-400' },
-        ];
-        document.getElementById('wb-sidebar-list').innerHTML = specs.map((s) => `
-          <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-sf-deep border border-sf-border">
-            <span class="text-sf-text">${s.k}</span>
-            <span class="${s.c} text-[11px]">${s.v}</span>
-          </div>
-        `).join('');
-
-        document.getElementById('wb-metrics-panel').innerHTML = `
-          <div class="text-[10px] uppercase tracking-wider text-billet-ice mb-1.5">// Real-Time Involute Solver</div>
-          <p class="text-[11px] text-sf-muted leading-relaxed">Drag Tooth Count (12T–48T) or switch Module (1.5mm–4.0mm) to regenerate involute gear geometry ready for STEP export or CNC milling.</p>
-        `;
-      }
-    }
-
-    function setCamController(ctrl) {
-      state.camController = ctrl;
-      document.querySelectorAll('.ctrl-btn').forEach((btn) => {
-        const key = btn.getAttribute('data-ctrl');
-        btn.className = key === ctrl
-          ? 'ctrl-btn px-3 py-1 rounded-md border bg-billet-ice/20 border-billet-ice text-billet-iceHover font-semibold'
-          : 'ctrl-btn px-3 py-1 rounded-md border bg-sf-card border-sf-border text-sf-muted hover:text-sf-text';
-      });
-      if (state.billetTab === 'cam') renderCamSidebar();
-    }
-
-    function renderCamSidebar() {
-      const post = GCODE_POSTS[state.camController];
-      document.getElementById('wb-filename').textContent = `op1_pocket_${state.camController}.nc`;
-      document.getElementById('wb-badge').textContent = '3-AXIS CAM SIM';
-      document.getElementById('wb-sidebar-title').textContent = 'Post-Processed G-Code';
-      document.getElementById('wb-sidebar-meta').textContent = post.meta;
-
-      document.getElementById('wb-sidebar-list').innerHTML = post.lines.map((ln) => `
-        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-sf-deep border border-sf-border">
-          <span class="${ln.cls} truncate">${ln.code}</span>
-          <span class="text-[10px] text-sf-muted shrink-0">${ln.note}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('wb-metrics-panel').innerHTML = `
-        <div class="text-[10px] uppercase tracking-wider text-emerald-400 mb-1.5">// Subtractive Stock Verification</div>
-        <div class="grid grid-cols-2 gap-2 text-[11px]">
-          <div><span class="text-sf-muted">Cycle Time:</span> <strong class="text-sf-text">04m 18s</strong></div>
-          <div><span class="text-sf-muted">Stepover:</span> <strong class="text-billet-ice">35% (4.2mm)</strong></div>
-          <div><span class="text-sf-muted">MRR:</span> <strong class="text-sf-text">41.6 cm³/min</strong></div>
-          <div><span class="text-sf-muted">Collisions:</span> <strong class="text-emerald-400">0 Gouges</strong></div>
-        </div>
-      `;
-    }
-
-    function renderExportsSidebar() {
-      document.getElementById('wb-filename').textContent = 'mounting_bracket_rev04.pdf';
-      document.getElementById('wb-badge').textContent = 'GD&T + STEP';
-      document.getElementById('wb-sidebar-title').textContent = 'Manufacturing Handoff';
-      document.getElementById('wb-sidebar-meta').textContent = 'ISO / ANSI B';
-
-      const outs = [
-        { k: 'STEP AP214 / AP242', v: 'Watertight B-Rep', c: 'text-emerald-400' },
-        { k: '3-View Orthographic PDF', v: '1:1 Shop Sheet', c: 'text-billet-ice' },
-        { k: 'GD&T Control Frames', v: 'Flatness / Pos', c: 'text-forge-goldHover' },
-        { k: '2D Laser / Plasma DXF', v: 'Clean Polylines', c: 'text-sf-text' },
-        { k: 'IGES & Mesh STL', v: '0.01mm Chord', c: 'text-sf-muted' },
-      ];
-      document.getElementById('wb-sidebar-list').innerHTML = outs.map((o) => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-sf-deep border border-sf-border">
-          <span class="text-sf-text">${o.k}</span>
-          <span class="${o.c} text-[11px]">${o.v}</span>
-        </div>
-      `).join('');
-
-      document.getElementById('wb-metrics-panel').innerHTML = `
-        <div class="text-[10px] uppercase tracking-wider text-billet-ice mb-1.5">// Shop-Ready Deliverables</div>
-        <p class="text-[11px] text-sf-muted leading-relaxed">Export exact STEP AP214/AP242 solids and print-ready GD&amp;T shop drawings directly from Windows or Android with zero watermarks.</p>
-      `;
-    }
-
-    document.getElementById('download-modal')?.addEventListener('click', (e) => {
-      if (e.target.id === 'download-modal') closeDownloadModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDownloadModal();
-    });
-
-    window.addEventListener('hashchange', () => {
-      const hashRoute = window.location.hash.replace('#', '').toLowerCase();
-      if (ROUTES.includes(hashRoute) && hashRoute !== state.route) {
-        navigate(hashRoute, false);
-      }
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      setParametricMaterial('al6061');
-      setCamController('haas');
-      setBilletWorkbench('parametric');
-      setCheckoutBilling('monthly');
-
-      const initialHash = window.location.hash.replace('#', '').toLowerCase();
-      navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
-    });
-  </script>
-  <script>
-    let liveBilletDownloads = {
-      windows_x64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe',
-      android_arm64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk',
-    };
-
-    const originalTriggerProgramDownload = triggerProgramDownload;
-    triggerProgramDownload = function(targetKey) {
-      const dynamicUrl =
-        targetKey === 'billet-windows' ? liveBilletDownloads.windows_x64 :
-        targetKey === 'billet-android' ? liveBilletDownloads.android_arm64 :
-        DOWNLOAD_LINKS[targetKey];
-
-      if (dynamicUrl) {
-        window.open(dynamicUrl, '_blank', 'noopener,noreferrer');
-        return;
-      }
-      originalTriggerProgramDownload(targetKey);
-    };
-
-    (async function syncBilletRelease() {
-      try {
-        const res = await fetch('/updates/billet.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-
-        if (data.downloads?.windows_x64) {
-          liveBilletDownloads.windows_x64 = data.downloads.windows_x64;
-        }
-        if (data.downloads?.android_arm64) {
-          liveBilletDownloads.android_arm64 = data.downloads.android_arm64;
-        }
-
-        document.querySelectorAll('[data-billet-version]').forEach((el) => {
-          el.textContent = `v${data.latest_version}`;
-        });
-        document.querySelectorAll('[data-billet-windows]').forEach((el) => {
-          if (liveBilletDownloads.windows_x64) el.setAttribute('href', liveBilletDownloads.windows_x64);
-        });
-        document.querySelectorAll('[data-billet-android]').forEach((el) => {
-          if (liveBilletDownloads.android_arm64) el.setAttribute('href', liveBilletDownloads.android_arm64);
-        });
-      } catch (err) {
-        console.error('Failed to load /updates/billet.json:', err);
-      }
-    })();
-  </script>
-</body>
-</html>
+      const openIcon = document.getElementById('icon-menu-open
