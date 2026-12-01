@@ -2266,6 +2266,26 @@
       const initialHash = window.location.hash.replace('#', '').toLowerCase();
       navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
     });
-  </script>
+  <script>
+  (async function syncBilletRelease() {
+    try {
+      const res = await fetch('/updates/billet.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+
+      document.querySelectorAll('[data-billet-version]').forEach((el) => {
+        el.textContent = `v${data.latest_version}`;
+      });
+      document.querySelectorAll('[data-billet-windows]').forEach((el) => {
+        if (data.downloads?.windows_x64) el.setAttribute('href', data.downloads.windows_x64);
+      });
+      document.querySelectorAll('[data-billet-android]').forEach((el) => {
+        if (data.downloads?.android_arm64) el.setAttribute('href', data.downloads.android_arm64);
+      });
+    } catch (err) {
+      console.error('Failed to load /updates/billet.json:', err);
+    }
+  })();
+</script>
 </body>
 </html>
