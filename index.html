@@ -408,19 +408,19 @@
   </svg>
 
   <!-- ===================================================================== -->
-  <!-- STICKY TOP NAVIGATION BAR                                             -->
+  <!-- STICKY TOP NAVIGATION BAR (MOBILE-SAFE WIDTHS)                        -->
   <!-- ===================================================================== -->
-  <header id="top-nav" class="sticky top-0 inset-x-0 z-50 bg-sf-deep/95 backdrop-blur-md border-b border-sf-border transition-colors duration-300">
-    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+  <header id="top-nav" class="sticky top-0 inset-x-0 z-50 w-full max-w-full bg-sf-deep/95 backdrop-blur-md border-b border-sf-border transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
 
       <!-- Left: Silicon Forge Brand Mark -->
-      <a href="#home" onclick="event.preventDefault(); navigate('home')" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0">
-        <svg class="w-8 h-7 sm:w-9 sm:h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
+      <a href="#home" onclick="event.preventDefault(); navigate('home')" class="flex items-center gap-2 sm:gap-3 group focus:outline-none min-w-0 shrink">
+        <svg class="w-7 h-6 sm:w-9 sm:h-8 shrink-0 transition-transform duration-200 group-hover:scale-105" aria-hidden="true">
           <use href="#logo-sf-anvil"></use>
         </svg>
-        <div class="leading-none">
-          <span class="block font-display font-bold text-xs sm:text-sm tracking-[0.12em] text-sf-text">SILICON</span>
-          <span class="block font-display font-bold text-xs sm:text-sm tracking-[0.18em] text-sf-text -mt-0.5">FORGE</span>
+        <div class="leading-none truncate">
+          <span class="block font-display font-bold text-[11px] sm:text-sm tracking-[0.08em] sm:tracking-[0.12em] text-sf-text">SILICON</span>
+          <span class="block font-display font-bold text-[11px] sm:text-sm tracking-[0.13em] sm:tracking-[0.18em] text-sf-text -mt-0.5">FORGE</span>
         </div>
       </a>
 
@@ -449,16 +449,16 @@
         </button>
       </nav>
 
-      <!-- Right: Download Button + Cart Button + Mobile Menu Toggle -->
-      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-        <button onclick="openDownloadModal()" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all whitespace-nowrap bg-sf-card border border-billet-ice/50 text-billet-ice hover:bg-billet-ice hover:text-billet-navy">
+      <!-- Right: Download Button (sm+) + Cart Button + Mobile Menu Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button onclick="openDownloadModal()" class="hidden sm:inline-flex px-3 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all whitespace-nowrap bg-sf-card border border-billet-ice/50 text-billet-ice hover:bg-billet-ice hover:text-billet-navy">
           Download
         </button>
-        <button id="nav-cart-btn" data-route="checkout" onclick="navigate('checkout')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all shadow-lg whitespace-nowrap bg-forge-gold text-sf-deep hover:bg-forge-goldHover shadow-forge-gold/20 flex items-center gap-2">
+        <button id="nav-cart-btn" data-route="checkout" onclick="navigate('checkout')" class="px-2.5 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-sm font-display font-bold uppercase tracking-wider transition-all shadow-lg whitespace-nowrap bg-forge-gold text-sf-deep hover:bg-forge-goldHover shadow-forge-gold/20 flex items-center gap-1.5 sm:gap-2">
           <span>Cart</span>
-          <span id="nav-cart-badge" class="px-1.5 py-0.5 rounded bg-sf-deep text-forge-goldHover font-mono text-[11px]">0</span>
+          <span id="nav-cart-badge" class="px-1.5 py-0.5 rounded bg-sf-deep text-forge-goldHover font-mono text-[10px] sm:text-[11px]">0</span>
         </button>
-        <button id="hamburger-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-sf-bg border border-sf-border text-sf-text hover:border-forge-gold/70 transition-colors shrink-0">
+        <button id="hamburger-btn" onclick="toggleMobileNav()" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg bg-sf-bg border border-sf-border text-sf-text hover:border-forge-gold/70 transition-colors shrink-0">
           <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -470,7 +470,7 @@
     </div>
 
     <!-- Responsive Mobile Navigation Drawer -->
-    <div id="mobile-drawer" class="hidden md:hidden bg-sf-card border-t border-sf-border px-4 py-4 space-y-2.5 shadow-2xl">
+    <div id="mobile-drawer" class="hidden md:hidden bg-sf-card border-t border-sf-border px-4 py-4 space-y-2.5 shadow-2xl max-h-[82vh] overflow-y-auto">
       <button onclick="navigate('home'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-forge-gold">
         Overview — Silicon Forge
       </button>
@@ -574,7 +574,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 font-mono text-[10px] font-semibold text-emerald-400 uppercase whitespace-nowrap">SHIPPING NOW</span>
               </div>
               <p class="text-sm text-sf-muted leading-relaxed mb-5">
-                Parametric 3D solids, involute gears, mass &amp; inertia props, STEP &amp; GD&amp;T shop drawings, milling G-code simulation, and built-in offline Gemma 4 AI.
+                Parametric 3D solids, involute gears, mass &amp; inertia props, STEP &amp; GD&amp;T shop drawings, milling G-code simulation, BYOK Gemini AI today, and offline Gemma 4 AI arriving in v4.5.0.
               </p>
               <div class="font-mono text-xs text-billet-iceHover mb-5">From $15/mo &bull; $150/yr &bull; $300 Permanent</div>
             </div>
@@ -602,7 +602,7 @@
                 <span class="px-2.5 py-1 rounded-full bg-timber-forest border border-timber-cedar/50 font-mono text-[10px] font-semibold text-timber-brass uppercase whitespace-nowrap">25% OFF PRE-ORDER</span>
               </div>
               <p class="text-sm text-sf-muted leading-relaxed mb-5">
-                Full 2D/3D architectural &amp; post-frame modeling, structural framing, electrical &amp; plumbing routing, multi-sheet PDF blueprints, cut lists, BOM quotes, and offline Gemma 4 AI.
+                Full 2D/3D architectural &amp; post-frame modeling, structural framing, electrical &amp; plumbing routing, multi-sheet PDF blueprints, cut lists, BOM quotes, and planned offline Gemma 4 AI.
               </p>
               <div class="font-mono text-xs text-timber-brass mb-5">1-Year from $112.50 &bull; Permanent from $225</div>
             </div>
@@ -750,7 +750,7 @@
                   </div>
                   <div class="p-3 rounded-lg bg-sf-deep border border-sf-border">
                     <div class="text-[10px] text-sf-muted uppercase">AI Assistant</div>
-                    <div class="text-forge-goldHover font-semibold mt-0.5">BYOK + Local AI</div>
+                    <div class="text-forge-goldHover font-semibold mt-0.5">BYOK (Gemma 4 v4.5)</div>
                   </div>
                 </div>
               </div>
@@ -994,7 +994,7 @@
             <p class="font-mono text-xs uppercase tracking-widest text-billet-ice mb-2">// Billet Licensing</p>
             <h2 class="font-display font-bold text-2xl sm:text-4xl text-sf-text">Plus, Pro, or Ultimate — Monthly, 1-Year, or Permanent.</h2>
             <p class="mt-2.5 text-sm text-sf-muted max-w-3xl">
-              Permanent licenses never expire, activate 100% offline via an Ed25519 key in Settings, and include all v4.x updates. Every purchase is backed by our <button onclick="navigate('policies')" class="text-billet-ice hover:underline">14-day return policy</button>.
+              Permanent licenses never expire, activate 100% offline via an Ed25519 key in Settings, and include all v4.x updates—including the upcoming <strong class="text-sf-text">v4.5.0 offline Gemma 4 AI release</strong> at no extra cost. Every purchase is backed by our <button onclick="navigate('policies')" class="text-billet-ice hover:underline">14-day return policy</button>.
             </p>
           </div>
 
@@ -1025,12 +1025,12 @@
                   <div class="font-display font-bold text-xl text-sf-text">Billet Pro</div>
                   <span class="px-2.5 py-0.5 rounded-full bg-billet-ice text-billet-navy font-mono text-[10px] font-bold uppercase">POPULAR</span>
                 </div>
-                <div class="font-mono text-xs text-billet-ice mt-1">Offline Gemma 4 + CAM + 2D Drawings</div>
+                <div class="font-mono text-xs text-billet-ice mt-1">BYOK AI + CAM + 2D Drawings (Gemma 4 in v4.5)</div>
                 <div class="mt-5 font-display font-bold text-3xl text-billet-ice">$30<span class="font-mono text-xs text-sf-muted font-normal">/mo</span></div>
                 <div class="font-mono text-xs text-billet-iceHover mt-1">$300 / 1-Year &bull; $600 Permanent</div>
                 <ul class="mt-6 space-y-2.5 text-sm text-sf-text/95">
                   <li>&#10003; Everything in Billet Plus</li>
-                  <li>&#10003; Built-in Local Gemma 4 AI (100% offline)</li>
+                  <li>&#10003; Built-in Local Gemma 4 AI (included free in v4.5.0 update)</li>
                   <li>&#10003; 2.5D &amp; 3-Axis Milling CAM + G-Code</li>
                   <li>&#10003; Multi-Sheet 2D Shop Drawings &amp; GD&amp;T</li>
                 </ul>
@@ -1044,16 +1044,16 @@
             <div class="rounded-2xl bg-sf-deep border border-sf-border p-7 flex flex-col justify-between">
               <div>
                 <div class="font-display font-bold text-xl text-sf-text">Billet Ultimate</div>
-                <div class="font-mono text-xs text-forge-goldHover mt-1">Workstation AI + Auto Reverse Engineering</div>
+                <div class="font-mono text-xs text-forge-goldHover mt-1">Auto Reverse Engineering + Workstation AI (v4.5)</div>
                 <div class="mt-5 font-display font-bold text-3xl text-sf-text">$45<span class="font-mono text-xs text-sf-muted font-normal">/mo</span></div>
                 <div class="font-mono text-xs text-sf-muted mt-1">$450 / 1-Year &bull; $900 Permanent</div>
                 <ul class="mt-6 space-y-2.5 text-sm text-sf-muted">
                   <li>&#10003; Everything in Billet Pro</li>
-                  <li>&#10003; Workstation Local AI (26B / 31B)* + Deep Cook multi-pass reasoning</li>
+                  <li>&#10003; Workstation Local Gemma 4 (26B / 31B)* + Deep Cook (v4.5.0)</li>
                   <li>&#10003; Auto Reverse Engineering (STEP/STL &rarr; Sketches)</li>
                   <li>&#10003; Custom CNC Post-Processors &amp; Interference Checks</li>
                 </ul>
-                <p class="mt-3 font-mono text-[11px] text-sf-muted/80">*26B/31B local weights require 24–32 GB+ VRAM/unified memory.</p>
+                <p class="mt-3 font-mono text-[11px] text-sf-muted/80">*Offline Gemma 4 &amp; Deep Cook arrive in v4.5.0 (26B/31B weights require 24–32 GB+ VRAM/unified memory).</p>
               </div>
               <button onclick="addToCart('billet-ultimate'); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs border border-billet-ice/60 text-sf-text hover:bg-billet-ice hover:text-billet-navy transition-all">
                 Add Billet Ultimate to Cart
@@ -1114,7 +1114,7 @@
         <div class="rounded-2xl bg-sf-card border border-timber-cedar/45 p-7 sm:p-9 shadow-xl">
           <div class="mb-6">
             <p class="font-mono text-xs uppercase tracking-widest text-timber-brass mb-1.5">// Planned Release Architecture</p>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text">Everything Built Into Timber</h2>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text">Everything Planned for Timber</h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-sf-text/95">
@@ -1151,8 +1151,8 @@
               Toggle any discipline layer independently, run real-time sun/shadow studies, and present interactive 3D walkthroughs on desktop or tablet.
             </div>
             <div class="p-4 rounded-xl bg-sf-deep border border-sf-border">
-              <strong class="text-timber-brass block mb-1">Offline Local Gemma 4 AI + BYOK Gemini Co-Designer</strong>
-              Built-in local Gemma 4 AI for 100% offline layout, framing, and code assistance plus optional Bring-Your-Own-Key cloud Gemini models.
+              <strong class="text-timber-brass block mb-1">Planned Offline Local Gemma 4 AI + BYOK Gemini</strong>
+              Planned built-in local Gemma 4 AI for 100% offline layout, framing, and code assistance alongside Bring-Your-Own-Key cloud Gemini models.
             </div>
             <div class="p-4 rounded-xl bg-sf-deep border border-sf-border">
               <strong class="text-timber-brass block mb-1">Universal CAD Exchange &amp; Reverse Engineering</strong>
@@ -1207,7 +1207,7 @@
                   <div class="font-display font-bold text-xl text-sf-text">Timber Pro</div>
                   <span class="px-2 py-0.5 rounded bg-timber-cedar text-sf-deep font-mono text-[10px] font-bold">25% OFF</span>
                 </div>
-                <div class="font-mono text-xs text-timber-brass mt-1">Offline Gemma 4 + Blueprints + MEP + Cut Lists</div>
+                <div class="font-mono text-xs text-timber-brass mt-1">Blueprints + MEP + Cut Lists + Local AI</div>
                 <div class="mt-5 flex items-baseline gap-2">
                   <span class="font-display font-bold text-3xl text-timber-brass">$450</span>
                   <span class="font-mono text-xs text-sf-muted line-through">$600</span>
@@ -1216,7 +1216,7 @@
                 <div class="font-mono text-xs text-sf-muted mt-1.5">1-Year License: <strong class="text-sf-text">$225</strong> <span class="line-through">$300</span></div>
                 <ul class="mt-5 space-y-2 text-xs text-sf-text/95">
                   <li>&#10003; Everything in Timber Plus</li>
-                  <li>&#10003; Built-in Local Gemma 4 AI (100% offline)</li>
+                  <li>&#10003; Planned built-in Local Gemma 4 AI (100% offline)</li>
                   <li>&#10003; One-click multi-sheet permit PDF blueprints</li>
                   <li>&#10003; Auto electrical/plumbing routing &amp; cut lists</li>
                 </ul>
@@ -1247,7 +1247,7 @@
                 <div class="font-mono text-xs text-sf-muted mt-1.5">1-Year License: <strong class="text-sf-text">$337.50</strong> <span class="line-through">$450</span></div>
                 <ul class="mt-5 space-y-2 text-xs text-sf-muted">
                   <li>&#10003; Everything in Timber Pro</li>
-                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook multi-pass reasoning</li>
+                  <li>&#10003; Planned Workstation Local AI (26B / 31B) + Deep Cook</li>
                   <li>&#10003; Instant client quoting &amp; live BOM costing</li>
                   <li>&#10003; Structural span/load checks &amp; sun studies</li>
                 </ul>
@@ -1316,7 +1316,7 @@
         <div class="rounded-2xl bg-sf-card border border-manifold-cyan/45 p-7 sm:p-9 shadow-xl">
           <div class="mb-6">
             <p class="font-mono text-xs uppercase tracking-widest text-manifold-cyan mb-1.5">// Planned Release Architecture</p>
-            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text">Everything Built Into Manifold</h2>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-sf-text">Everything Planned for Manifold</h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-sf-text/95">
@@ -1357,8 +1357,8 @@
               Walk catwalks and plant floors with an Android tablet to sketch, measure, photo/voice-log existing runs, and sync directly with desktop Manifold.
             </div>
             <div class="p-4 rounded-xl bg-sf-deep border border-sf-border">
-              <strong class="text-manifold-cyan block mb-1">Offline Local Gemma 4 AI + Universal CAD I/O</strong>
-              Built-in local Gemma 4 AI + BYOK Gemini co-designer, STEP/STL reverse engineering, and full STEP, DXF, PDF &amp; CSV export—100% offline.
+              <strong class="text-manifold-cyan block mb-1">Planned Offline Local Gemma 4 AI + Universal CAD I/O</strong>
+              Planned built-in local Gemma 4 AI + BYOK Gemini co-designer, STEP/STL reverse engineering, and full STEP, DXF, PDF &amp; CSV export—100% offline.
             </div>
           </div>
         </div>
@@ -1409,7 +1409,7 @@
                   <div class="font-display font-bold text-xl text-sf-text">Manifold Pro</div>
                   <span class="px-2 py-0.5 rounded bg-manifold-cyan text-sf-deep font-mono text-[10px] font-bold">25% OFF</span>
                 </div>
-                <div class="font-mono text-xs text-manifold-cyan mt-1">Offline Gemma 4 + Walkdown + Bulk + Spools</div>
+                <div class="font-mono text-xs text-manifold-cyan mt-1">Walkdown + Bulk + Spools + Local AI</div>
                 <div class="mt-5 flex items-baseline gap-2">
                   <span class="font-display font-bold text-3xl text-manifold-cyan">$450</span>
                   <span class="font-mono text-xs text-sf-muted line-through">$600</span>
@@ -1418,7 +1418,7 @@
                 <div class="font-mono text-xs text-sf-muted mt-1.5">1-Year License: <strong class="text-sf-text">$225</strong> <span class="line-through">$300</span></div>
                 <ul class="mt-5 space-y-2 text-xs text-sf-text/95">
                   <li>&#10003; Everything in Manifold Plus</li>
-                  <li>&#10003; Built-in Local Gemma 4 AI + Tablet Walkdown Mode</li>
+                  <li>&#10003; Tablet Walkdown Mode + planned Local Gemma 4 AI</li>
                   <li>&#10003; Stationary bulk handling &amp; plant conduit routing</li>
                   <li>&#10003; Isometric spool drawings, weld maps &amp; cut lists</li>
                 </ul>
@@ -1449,7 +1449,7 @@
                 <div class="font-mono text-xs text-sf-muted mt-1.5">1-Year License: <strong class="text-sf-text">$337.50</strong> <span class="line-through">$450</span></div>
                 <ul class="mt-5 space-y-2 text-xs text-sf-muted">
                   <li>&#10003; Everything in Manifold Pro</li>
-                  <li>&#10003; Workstation Local AI (26B / 31B) + Deep Cook multi-pass reasoning</li>
+                  <li>&#10003; Planned Workstation Local AI (26B / 31B) + Deep Cook</li>
                   <li>&#10003; Hydraulic pressure-drop/rise &amp; NPSH flow solver</li>
                   <li>&#10003; Live P&amp;ID &harr; 3D sync, PLC I/O &amp; clash detection</li>
                 </ul>
@@ -1618,7 +1618,7 @@
         <div class="rounded-2xl bg-sf-card border border-sf-border p-7 sm:p-8">
           <h2 class="font-display font-bold text-xl sm:text-2xl text-sf-text mb-3">4. Permanent, 1-Year &amp; Monthly License Terms</h2>
           <ul class="space-y-2.5 text-sm sm:text-base text-sf-muted leading-relaxed">
-            <li><strong class="text-sf-text">Permanent Licenses:</strong> One-time payment with perpetual usage rights and all minor and point updates within the purchased major version line (for example, all v4.x releases of Billet). Optional future major-version upgrades are never forced.</li>
+            <li><strong class="text-sf-text">Permanent Licenses:</strong> One-time payment with perpetual usage rights and all minor and point updates within the purchased major version line (for example, all v4.x releases of Billet, including the planned v4.5.0 offline Gemma 4 AI release). Optional future major-version upgrades are never forced.</li>
             <li><strong class="text-sf-text">1-Year &amp; Monthly Licenses:</strong> Include continuous updates and version upgrades throughout the active subscription period.</li>
             <li><strong class="text-sf-text">Offline Activation:</strong> Enter your Ed25519 license key in <code class="text-billet-ice">Settings &rarr; License</code> on Windows Desktop or Android. Bring-Your-Own-Key (BYOK) cloud AI features use your own Google AI Studio API key directly from your device.</li>
           </ul>
