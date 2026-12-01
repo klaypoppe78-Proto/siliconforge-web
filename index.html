@@ -2043,4 +2043,559 @@
 
     function toggleMobileNav(force) {
       const drawer = document.getElementById('mobile-drawer');
-      const openIcon = document.getElementById('icon-menu-open
+      const openIcon = document.getElementById('icon-menu-open');
+      const closeIcon = document.getElementById('icon-menu-close');
+      const show = typeof force === 'boolean' ? force : drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !show);
+      openIcon.classList.toggle('hidden', show);
+      closeIcon.classList.toggle('hidden', !show);
+    }
+
+    // Download Modal & Checksum Copy
+    function openDownloadModal() {
+      const modal = document.getElementById('download-modal');
+      const statusBox = document.getElementById('dl-status-box');
+      if (statusBox) statusBox.classList.add('hidden');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeDownloadModal() {
+      const modal = document.getElementById('download-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function copyChecksum(elementId, btnEl) {
+      const text = document.getElementById(elementId)?.textContent?.trim();
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          const orig = btnEl.textContent;
+          btnEl.textContent = 'Copied!';
+          setTimeout(() => { btnEl.textContent = orig; }, 1600);
+        }).catch(() => {});
+      }
+    }
+
+    function triggerProgramDownload(targetKey) {
+      const url = DOWNLOAD_LINKS[targetKey];
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const statusBox = document.getElementById('dl-status-box');
+      if (statusBox) {
+        statusBox.classList.remove('hidden');
+        statusBox.textContent = `Installer link staged (${targetKey}). Paste your GitHub Releases or Cloudflare R2 URL into DOWNLOAD_LINKS['${targetKey}'] in the embed script to activate direct downloads.`;
+      }
+    }
+
+    // Cart & Checkout
+    function cartHasPreorder() {
+      return state.cart.some((item) => PRODUCTS[item.id]?.preorderOnly);
+    }
+
+    function addToCart(productId, preferredBilling) {
+      const prod = PRODUCTS[productId];
+      if (!prod) return;
+
+      const existing = state.cart.find((item) => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: productId, qty: 1 });
+      }
+
+      if (preferredBilling && (preferredBilling !== 'monthly' || !cartHasPreorder())) {
+        state.checkoutBilling = preferredBilling;
+      } else if (cartHasPreorder() && state.checkoutBilling === 'monthly') {
+        state.checkoutBilling = 'annual';
+      }
+
+      setCheckoutBilling(state.checkoutBilling);
+    }
+
+    function updateCartQty(productId, delta) {
+      const existing = state.cart.find((item) => item.id === productId);
+      if (!existing) return;
+      existing.qty += delta;
+      if (existing.qty <= 0) {
+        state.cart = state.cart.filter((item) => item.id !== productId);
+      }
+      setCheckoutBilling(state.checkoutBilling);
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter((item) => item.id !== productId);
+      setCheckoutBilling(state.checkoutBilling);
+    }
+
+    function clearCart() {
+      state.cart = [];
+      setCheckoutBilling(state.checkoutBilling);
+    }
+
+    function setCheckoutBilling(mode) {
+      const hasPreorder = cartHasPreorder();
+      if (hasPreorder && mode === 'monthly') {
+        mode = 'annual';
+      }
+      state.checkoutBilling = mode;
+
+      const monthlyBtn = document.getElementById('chk-bill-monthly');
+      const preorderNote = document.getElementById('chk-preorder-note');
+      if (preorderNote) {
+        preorderNote.classList.toggle('hidden', !hasPreorder);
+      }
+
+      ['monthly', 'annual', 'lifetime'].forEach((m) => {
+        const btn = document.getElementById(`chk-bill-${m}`);
+        if (!btn) return;
+        if (m === 'monthly' && hasPreorder) {
+          btn.disabled = true;
+          btn.className = 'py-2 px-2 rounded-xl border font-mono text-xs font-semibold bg-sf-deep/50 border-sf-border/50 text-sf-muted/40 cursor-not-allowed';
+          return;
+        }
+        btn.disabled = false;
+        btn.className = m === mode
+          ? 'py-2 px-2 rounded-xl border font-mono text-xs font-semibold bg-forge-gold/15 border-forge-gold text-forge-goldHover'
+          : 'py-2 px-2 rounded-xl border font-mono text-xs font-semibold bg-sf-deep border-sf-border text-sf-muted hover:text-sf-text';
+      });
+
+      if (monthlyBtn) {
+        monthlyBtn.title = hasPreorder ? 'Monthly subscriptions are not available for pre-orders' : '';
+      }
+
+      renderCart();
+    }
+
+    function renderCart() {
+      const badge = document.getElementById('nav-cart-badge');
+      const container = document.getElementById('cart-items-container');
+      const totalReadout = document.getElementById('chk-total-readout');
+
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      if (badge) badge.textContent = String(totalCount);
+
+      if (!container || !totalReadout) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = '<div class="p-4 rounded-xl bg-sf-deep border border-sf-border font-mono text-xs text-sf-muted">Your cart is empty. Add a Billet license or a 25% Off Timber/Manifold Pre-Order above.</div>';
+        totalReadout.textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      const suffix = state.checkoutBilling === 'monthly' ? '/mo' : state.checkoutBilling === 'annual' ? ' (1-Year)' : ' (Permanent)';
+
+      container.innerHTML = state.cart.map((item) => {
+        const prod = PRODUCTS[item.id];
+        const unitPrice = prod.prices[state.checkoutBilling] ?? prod.prices.annual;
+        const lineTotal = unitPrice * item.qty;
+        total += lineTotal;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-4 p-4 rounded-xl bg-sf-deep border border-sf-border">
+            <div>
+              <div class="font-display font-bold text-sm text-sf-text">${prod.name}</div>
+              <div class="font-mono text-xs text-forge-goldHover mt-0.5">$${lineTotal.toFixed(2)}${suffix} (${item.qty} ${item.qty === 1 ? 'seat' : 'seats'})</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-sf-card border border-sf-border font-mono text-xs text-sf-text hover:border-forge-gold transition-colors">-</button>
+              <span class="font-mono text-xs text-sf-text w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-sf-card border border-sf-border font-mono text-xs text-sf-text hover:border-forge-gold transition-colors">+</button>
+              <button type="button" onclick="removeFromCart('${item.id}')" class="ml-1 px-3 py-1.5 rounded-lg bg-sf-card border border-sf-border font-mono text-xs text-sf-muted hover:text-rose-400 transition-colors">
+                Remove
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalReadout.textContent = `$${total.toFixed(2)}${suffix}`;
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      const statusBox = document.getElementById('chk-status-box');
+      if (state.cart.length === 0) {
+        if (statusBox) {
+          statusBox.classList.remove('hidden');
+          statusBox.textContent = 'Add at least one item to your cart first.';
+        }
+        return;
+      }
+
+      const firstItem = state.cart[0];
+      const firstKey = `${firstItem.id}_${state.checkoutBilling}`;
+      if (state.cart.length === 1 && firstItem.qty === 1 && CHECKOUT_LINKS[firstKey]) {
+        window.open(CHECKOUT_LINKS[firstKey], '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      const email = document.getElementById('chk-email')?.value.trim() || '';
+      const platform = document.querySelector('input[name="chk-platform"]:checked')?.value || 'Windows Desktop';
+      const termLabel = state.checkoutBilling === 'monthly' ? 'Monthly' : state.checkoutBilling === 'annual' ? '1-Year' : 'Permanent';
+      const summary = state.cart.map((i) => `${PRODUCTS[i.id].name} x${i.qty}`).join(', ');
+      if (statusBox) {
+        statusBox.classList.remove('hidden');
+        statusBox.textContent = `Order staged (${summary}) for ${email} (${platform}, ${termLabel}). Add your Stripe payment URLs in CHECKOUT_LINKS to complete payment.`;
+      }
+    }
+
+    // Billet Workbench Data & Controls
+    const MATERIALS = {
+      al6061:    { name: '6061-T6 Aluminum', volume: 312.4, massKg: 0.844, ixx: 1184.2, izz: 1962.8 },
+      steel4140: { name: '4140 Chromoly Steel', volume: 312.4, massKg: 2.452, ixx: 3442.9, izz: 5706.5 },
+      ti64:      { name: 'Grade 5 Titanium', volume: 312.4, massKg: 1.384, ixx: 1942.9, izz: 3220.4 },
+    };
+
+    const GCODE_POSTS = {
+      haas: {
+        meta: 'HAAS NGC // T02 12mm 3FL',
+        lines: [
+          { code: 'O01042 (MOUNTING BRACKET OP1)', note: 'Prog ID', cls: 'text-sf-muted' },
+          { code: 'G90 G94 G17 G49 G40 G80', note: 'Safe Init', cls: 'text-sf-muted' },
+          { code: 'T02 M06 (12MM CARBIDE EM)', note: 'Tool Change', cls: 'text-forge-gold' },
+          { code: 'S9200 M03 G54', note: 'Spindle CW', cls: 'text-emerald-400' },
+          { code: 'G00 X24.50 Y18.00 M08', note: 'Rapid + Flood', cls: 'text-rose-400' },
+          { code: 'G01 Z-6.000 F480.0', note: 'Helix Entry', cls: 'text-billet-ice' },
+          { code: 'G02 X82.00 R18.5 F1650.', note: 'Adaptive Cut', cls: 'text-billet-ice' },
+        ]
+      },
+      fanuc: {
+        meta: 'FANUC 0i-MF // T02 12mm',
+        lines: [
+          { code: '%', note: 'Tape Start', cls: 'text-sf-muted' },
+          { code: 'O4020 (BILLET POCKET)', note: 'Fanuc Header', cls: 'text-sf-muted' },
+          { code: 'G21 G17 G40 G49 G80 G90', note: 'Metric Modal', cls: 'text-sf-muted' },
+          { code: 'T02 M06', note: 'Select Tool 2', cls: 'text-forge-gold' },
+          { code: 'G54 G00 X24.5 Y18.0 S8800 M03', note: 'Position WCS', cls: 'text-emerald-400' },
+          { code: 'G43 H02 Z15.0 M08', note: 'Height Offset', cls: 'text-rose-400' },
+          { code: 'G01 Z-6.0 F420.0', note: 'Plunge Feed', cls: 'text-billet-ice' },
+        ]
+      },
+      grbl: {
+        meta: 'GRBL 1.1 // DESKTOP CNC',
+        lines: [
+          { code: '; Billet CAM -> GRBL 1.1', note: 'Comment', cls: 'text-sf-muted' },
+          { code: 'G21 G90 G17', note: 'MM / Abs', cls: 'text-sf-muted' },
+          { code: 'G54', note: 'Work Zero', cls: 'text-forge-gold' },
+          { code: 'M03 S16000', note: 'Router RPM', cls: 'text-emerald-400' },
+          { code: 'G0 X24.500 Y18.000 Z5.000', note: 'Safe Rapid', cls: 'text-rose-400' },
+          { code: 'G1 Z-2.500 F320', note: 'Stepdown 1', cls: 'text-billet-ice' },
+          { code: 'G2 X82.000 I28.75 F1100', note: 'Pocket Arc', cls: 'text-billet-ice' },
+        ]
+      }
+    };
+
+    function setBilletWorkbench(tab) {
+      state.billetTab = tab;
+
+      document.querySelectorAll('.btab-btn').forEach((btn) => {
+        const key = btn.getAttribute('data-btab');
+        btn.className = key === tab
+          ? 'btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap bg-billet-ice text-billet-navy border-billet-ice shadow-md shadow-billet-ice/20'
+          : 'btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap bg-sf-card text-sf-muted border-sf-border hover:border-billet-ice/60 hover:text-sf-text';
+      });
+
+      document.querySelectorAll('.wb-stage').forEach((st) => st.classList.add('hidden'));
+      const activeStage = document.getElementById(`stage-${tab}`);
+      if (activeStage) activeStage.classList.remove('hidden');
+
+      if (tab === 'parametric') renderParametricSidebar();
+      if (tab === 'gears') updateLiveGear();
+      if (tab === 'cam') renderCamSidebar();
+      if (tab === 'exports') renderExportsSidebar();
+    }
+
+    function setParametricMaterial(matKey) {
+      state.material = matKey;
+      document.querySelectorAll('.mat-btn').forEach((btn) => {
+        const key = btn.getAttribute('data-mat');
+        btn.className = key === matKey
+          ? 'mat-btn px-3 py-1 rounded-md border bg-billet-ice/20 border-billet-ice text-billet-iceHover font-semibold'
+          : 'mat-btn px-3 py-1 rounded-md border bg-sf-card border-sf-border text-sf-muted hover:text-sf-text';
+      });
+      if (state.billetTab === 'parametric') renderParametricSidebar();
+    }
+
+    function renderParametricSidebar() {
+      const mat = MATERIALS[state.material];
+      document.getElementById('wb-filename').textContent = 'machined_mounting_bracket.billet';
+      document.getElementById('wb-badge').textContent = 'WEB PREVIEW';
+      document.getElementById('wb-sidebar-title').textContent = 'Feature Tree & Mass Props';
+      document.getElementById('wb-sidebar-meta').textContent = '6 Features';
+
+      const items = [
+        { k: 'Sketch 1 (Base Flange)', v: 'Constrained', c: 'text-emerald-400' },
+        { k: 'Boss-Extrude 1 (22.0mm)', v: 'Solid Body', c: 'text-billet-ice' },
+        { k: 'Boss-Gusset 2 (86.0mm)', v: 'Merged', c: 'text-billet-iceHover' },
+        { k: 'Cut-Bore Ø42.00 H7', v: 'Thru All', c: 'text-billet-ice' },
+        { k: 'Pattern (4× M10 C-Bore)', v: 'Solved', c: 'text-sf-muted' },
+        { k: 'Chamfer 1.5mm × 45°', v: 'Solved', c: 'text-emerald-400' },
+      ];
+      document.getElementById('wb-sidebar-list').innerHTML = items.map((i) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-sf-deep border border-sf-border">
+          <span class="text-sf-text truncate">${i.k}</span>
+          <span class="${i.c} text-[11px] shrink-0">${i.v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('wb-metrics-panel').innerHTML = `
+        <div class="text-[10px] uppercase tracking-wider text-forge-gold mb-2">// Mass &amp; Inertia (${mat.name})</div>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div><span class="text-sf-muted">Mass:</span> <strong class="text-sf-text">${mat.massKg.toFixed(3)} kg</strong></div>
+          <div><span class="text-sf-muted">Volume:</span> <strong class="text-sf-text">${mat.volume} cm³</strong></div>
+          <div><span class="text-sf-muted">CoM:</span> <strong class="text-billet-ice">(0.0, 28.4, 0.0)</strong></div>
+          <div><span class="text-sf-muted">Ixx/Izz:</span> <strong class="text-billet-iceHover">${mat.ixx} / ${mat.izz}</strong></div>
+        </div>
+      `;
+    }
+
+    function updateLiveGear() {
+      const z = parseInt(document.getElementById('gear-teeth-slider')?.value || '24', 10);
+      const m = parseFloat(document.getElementById('gear-module-select')?.value || '2.0');
+
+      const pitchDia = z * m;
+      const outerDia = (z + 2) * m;
+      const rootDia = (z - 2.5) * m;
+      const boreDia = Math.max(10, Math.round(rootDia * 0.34));
+
+      const teethLabel = document.getElementById('gear-teeth-val');
+      const pdInline = document.getElementById('gear-pd-inline');
+      if (teethLabel) teethLabel.textContent = `${z}T`;
+      if (pdInline) pdInline.textContent = `PD ${pitchDia.toFixed(1)}mm`;
+
+      const rPitch = 96;
+      const addendumRatio = 1 / (z / 2);
+      const dedendumRatio = 1.25 / (z / 2);
+      const rOuter = Math.min(126, rPitch * (1 + Math.min(0.24, addendumRatio * 1.15)));
+      const rRoot = Math.max(66, rPitch * (1 - Math.min(0.26, dedendumRatio * 1.15)));
+      const rBore = 24;
+
+      const points = [];
+      const step = (Math.PI * 2) / z;
+      for (let i = 0; i < z; i++) {
+        const a0 = i * step;
+        const a1 = a0 + step * 0.16;
+        const a2 = a0 + step * 0.28;
+        const a3 = a0 + step * 0.52;
+        const a4 = a0 + step * 0.64;
+        const a5 = a0 + step * 0.88;
+
+        points.push(`${(Math.cos(a0) * rRoot).toFixed(2)},${(Math.sin(a0) * rRoot).toFixed(2)}`);
+        points.push(`${(Math.cos(a1) * rRoot).toFixed(2)},${(Math.sin(a1) * rRoot).toFixed(2)}`);
+        points.push(`${(Math.cos(a2) * rOuter).toFixed(2)},${(Math.sin(a2) * rOuter).toFixed(2)}`);
+        points.push(`${(Math.cos(a3) * rOuter).toFixed(2)},${(Math.sin(a3) * rOuter).toFixed(2)}`);
+        points.push(`${(Math.cos(a4) * rRoot).toFixed(2)},${(Math.sin(a4) * rRoot).toFixed(2)}`);
+        points.push(`${(Math.cos(a5) * rRoot).toFixed(2)},${(Math.sin(a5) * rRoot).toFixed(2)}`);
+      }
+
+      const holeCount = z >= 18 ? 6 : 4;
+      const holeRadius = z >= 18 ? 13 : 11;
+      const holeOrbit = (rRoot + rBore) * 0.52;
+      let holesSvg = '';
+      for (let h = 0; h < holeCount; h++) {
+        const ang = (h * Math.PI * 2) / holeCount;
+        const hx = (Math.cos(ang) * holeOrbit).toFixed(1);
+        const hy = (Math.sin(ang) * holeOrbit).toFixed(1);
+        holesSvg += `<circle cx="${hx}" cy="${hy}" r="${holeRadius}" fill="#14181F" stroke="#8FA8C8" stroke-width="1.3" />`;
+      }
+
+      const svgEl = document.getElementById('live-gear-svg');
+      if (svgEl) {
+        svgEl.innerHTML = `
+          <g transform="translate(270, 155)">
+            <circle cx="0" cy="0" r="${rOuter.toFixed(1)}" fill="none" stroke="#323946" stroke-width="1" stroke-dasharray="3 3" />
+            <polygon points="${points.join(' ')}" fill="#22344D" stroke="#7CC4FA" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="0" cy="0" r="${rPitch}" fill="none" stroke="#D98A2B" stroke-width="1.3" stroke-dasharray="7 4" opacity="0.9" />
+            ${holesSvg}
+            <circle cx="0" cy="0" r="${rBore + 11}" fill="#2A405E" stroke="#8FA8C8" stroke-width="1.3" />
+            <path d="M -5,-${rBore} L -5,-${rBore + 6} L 5,-${rBore + 6} L 5,-${rBore} A ${rBore},${rBore} 0 1 1 -5,-${rBore} Z" fill="#14181F" stroke="#A3D8FF" stroke-width="1.5" />
+            <line x1="-145" y1="0" x2="145" y2="0" stroke="#7CC4FA" stroke-width="0.7" stroke-dasharray="10 4 2 4" opacity="0.45" />
+            <line x1="0" y1="-138" x2="0" y2="138" stroke="#7CC4FA" stroke-width="0.7" stroke-dasharray="10 4 2 4" opacity="0.45" />
+            <line x1="${(rPitch * 0.72).toFixed(1)}" y1="${(-rPitch * 0.72).toFixed(1)}" x2="138" y2="-106" stroke="#D98A2B" stroke-width="1.2" />
+            <rect x="138" y="-122" width="118" height="24" rx="4" fill="#14181F" stroke="#D98A2B" stroke-width="1" />
+            <text x="197" y="-106" fill="#E89E3C" font-size="10.5" font-family="JetBrains Mono" text-anchor="middle">PD &Oslash;${pitchDia.toFixed(1)}mm</text>
+          </g>
+        `;
+      }
+
+      if (state.billetTab === 'gears') {
+        document.getElementById('wb-filename').textContent = `spur_gear_${z}T_mod${m.toFixed(1)}.billet`;
+        document.getElementById('wb-badge').textContent = 'INVOLUTE GEAR';
+        document.getElementById('wb-sidebar-title').textContent = 'Parametric Gear Specs';
+        document.getElementById('wb-sidebar-meta').textContent = `Z=${z} / M=${m.toFixed(1)}`;
+
+        const specs = [
+          { k: 'Tooth Count (Z)', v: `${z}T`, c: 'text-billet-ice' },
+          { k: 'Module (m)', v: `${m.toFixed(1)} mm`, c: 'text-sf-text' },
+          { k: 'Pitch Diameter', v: `${pitchDia.toFixed(2)} mm`, c: 'text-forge-goldHover' },
+          { k: 'Outer Diameter', v: `${outerDia.toFixed(2)} mm`, c: 'text-sf-text' },
+          { k: 'Root Diameter', v: `${rootDia.toFixed(2)} mm`, c: 'text-sf-muted' },
+          { k: 'DIN Bore + Keyway', v: `Ø${boreDia}mm`, c: 'text-emerald-400' },
+        ];
+        document.getElementById('wb-sidebar-list').innerHTML = specs.map((s) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-sf-deep border border-sf-border">
+            <span class="text-sf-text">${s.k}</span>
+            <span class="${s.c} text-[11px]">${s.v}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('wb-metrics-panel').innerHTML = `
+          <div class="text-[10px] uppercase tracking-wider text-billet-ice mb-1.5">// Real-Time Involute Solver</div>
+          <p class="text-[11px] text-sf-muted leading-relaxed">Drag Tooth Count (12T–48T) or switch Module (1.5mm–4.0mm) to calculate pitch, root, and outer diameters.</p>
+        `;
+      }
+    }
+
+    function setCamController(ctrl) {
+      state.camController = ctrl;
+      document.querySelectorAll('.ctrl-btn').forEach((btn) => {
+        const key = btn.getAttribute('data-ctrl');
+        btn.className = key === ctrl
+          ? 'ctrl-btn px-3 py-1 rounded-md border bg-billet-ice/20 border-billet-ice text-billet-iceHover font-semibold'
+          : 'ctrl-btn px-3 py-1 rounded-md border bg-sf-card border-sf-border text-sf-muted hover:text-sf-text';
+      });
+      if (state.billetTab === 'cam') renderCamSidebar();
+    }
+
+    function renderCamSidebar() {
+      const post = GCODE_POSTS[state.camController];
+      document.getElementById('wb-filename').textContent = `op1_pocket_${state.camController}.nc`;
+      document.getElementById('wb-badge').textContent = 'G-CODE SAMPLE';
+      document.getElementById('wb-sidebar-title').textContent = 'Post-Processed G-Code';
+      document.getElementById('wb-sidebar-meta').textContent = post.meta;
+
+      document.getElementById('wb-sidebar-list').innerHTML = post.lines.map((ln) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-sf-deep border border-sf-border">
+          <span class="${ln.cls} truncate">${ln.code}</span>
+          <span class="text-[10px] text-sf-muted shrink-0">${ln.note}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('wb-metrics-panel').innerHTML = `
+        <div class="text-[10px] uppercase tracking-wider text-emerald-400 mb-1.5">// Subtractive Stock Verification</div>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div><span class="text-sf-muted">Cycle Time:</span> <strong class="text-sf-text">04m 18s</strong></div>
+          <div><span class="text-sf-muted">Stepover:</span> <strong class="text-billet-ice">35% (4.2mm)</strong></div>
+          <div><span class="text-sf-muted">MRR:</span> <strong class="text-sf-text">41.6 cm³/min</strong></div>
+          <div><span class="text-sf-muted">Collisions:</span> <strong class="text-emerald-400">0 Gouges</strong></div>
+        </div>
+      `;
+    }
+
+    function renderExportsSidebar() {
+      document.getElementById('wb-filename').textContent = 'mounting_bracket_rev04.pdf';
+      document.getElementById('wb-badge').textContent = 'GD&T + STEP';
+      document.getElementById('wb-sidebar-title').textContent = 'Manufacturing Handoff';
+      document.getElementById('wb-sidebar-meta').textContent = 'ISO / ANSI B';
+
+      const outs = [
+        { k: 'STEP AP214 / AP242', v: 'Watertight B-Rep', c: 'text-emerald-400' },
+        { k: '3-View Orthographic PDF', v: '1:1 Shop Sheet', c: 'text-billet-ice' },
+        { k: 'GD&T Control Frames', v: 'Flatness / Pos', c: 'text-forge-goldHover' },
+        { k: '2D Laser / Plasma DXF', v: 'Clean Polylines', c: 'text-sf-text' },
+        { k: 'IGES & Mesh STL', v: '0.01mm Chord', c: 'text-sf-muted' },
+      ];
+      document.getElementById('wb-sidebar-list').innerHTML = outs.map((o) => `
+        <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-sf-deep border border-sf-border">
+          <span class="text-sf-text">${o.k}</span>
+          <span class="${o.c} text-[11px]">${o.v}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('wb-metrics-panel').innerHTML = `
+        <div class="text-[10px] uppercase tracking-wider text-billet-ice mb-1.5">// Shop-Ready Deliverables</div>
+        <p class="text-[11px] text-sf-muted leading-relaxed">Export exact STEP AP214/AP242 solids and print-ready GD&amp;T shop drawings directly from Windows or Android with zero watermarks.</p>
+      `;
+    }
+
+    document.getElementById('download-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'download-modal') closeDownloadModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDownloadModal();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const hashRoute = window.location.hash.replace('#', '').toLowerCase();
+      if (ROUTES.includes(hashRoute) && hashRoute !== state.route) {
+        navigate(hashRoute, false);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setParametricMaterial('al6061');
+      setCamController('haas');
+      setBilletWorkbench('parametric');
+      setCheckoutBilling('monthly');
+
+      const initialHash = window.location.hash.replace('#', '').toLowerCase();
+      navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
+    });
+  </script>
+  <script>
+    let liveBilletDownloads = {
+      windows_x64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe',
+      android_arm64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk',
+    };
+
+    const originalTriggerProgramDownload = triggerProgramDownload;
+    triggerProgramDownload = function(targetKey) {
+      const dynamicUrl =
+        targetKey === 'billet-windows' ? liveBilletDownloads.windows_x64 :
+        targetKey === 'billet-android' ? liveBilletDownloads.android_arm64 :
+        DOWNLOAD_LINKS[targetKey];
+
+      if (dynamicUrl) {
+        window.open(dynamicUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      originalTriggerProgramDownload(targetKey);
+    };
+
+    (async function syncBilletRelease() {
+      try {
+        const res = await fetch('/updates/billet.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (data.downloads?.windows_x64) {
+          liveBilletDownloads.windows_x64 = data.downloads.windows_x64;
+        }
+        if (data.downloads?.android_arm64) {
+          liveBilletDownloads.android_arm64 = data.downloads.android_arm64;
+        }
+        if (data.sha256?.windows_x64) {
+          document.querySelectorAll('[data-billet-sha256-win]').forEach((el) => {
+            el.textContent = data.sha256.windows_x64;
+          });
+        }
+        if (data.sha256?.android_arm64) {
+          document.querySelectorAll('[data-billet-sha256-android]').forEach((el) => {
+            el.textContent = data.sha256.android_arm64;
+          });
+        }
+
+        document.querySelectorAll('[data-billet-version]').forEach((el) => {
+          el.textContent = `v${data.latest_version}`;
+        });
+        document.querySelectorAll('[data-billet-windows]').forEach((el) => {
+          if (liveBilletDownloads.windows_x64) el.setAttribute('href', liveBilletDownloads.windows_x64);
+        });
+        document.querySelectorAll('[data-billet-android]').forEach((el) => {
+          if (liveBilletDownloads.android_arm64) el.setAttribute('href', liveBilletDownloads.android_arm64);
+        });
+      } catch (err) {
+        console.error('Failed to load /updates/billet.json:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
