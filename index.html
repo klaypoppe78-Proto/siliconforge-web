@@ -1919,12 +1919,27 @@
 
     // 2. Paste your Stripe Payment Links (with Google Pay enabled) here:
     const CHECKOUT_LINKS = {
-      // 'billet-plus_monthly': 'https://buy.stripe.com/...',
-      // 'billet-pro_lifetime': 'https://buy.stripe.com/...',
-      // 'timber-pro-preorder_annual': 'https://buy.stripe.com/...',
-      // 'timber-pro-preorder_lifetime': 'https://buy.stripe.com/...',
-      // 'manifold-pro-preorder_annual': 'https://buy.stripe.com/...',
-      // 'manifold-pro-preorder_lifetime': 'https://buy.stripe.com/...',
+      'billet-plus_monthly': 'https://buy.stripe.com/test_fZufZjecKblkeK23Dq0Jq00',
+      'billet-plus_annual': 'https://buy.stripe.com/test_7sYbJ3gkS61031k7TG0Jq01',
+      'billet-plus_lifetime': 'https://buy.stripe.com/test_cNi7sNfgOcpo9pIgqc0Jq02',
+      'billet-pro_monthly': 'https://buy.stripe.com/test_bJe4gB6Ki9dc7hAgqc0Jq03',
+      'billet-pro_annual': 'https://buy.stripe.com/test_bJe00ld8G4WW31kfm80Jq04',
+      'billet-pro_lifetime': 'https://buy.stripe.com/test_cNi4gB8Sqdts59s5Ly0Jq05',
+      'billet-ultimate_monthly': 'https://buy.stripe.com/test_bJe00l7OmfBAcBU4Hu0Jq06',
+      'billet-ultimate_annual': 'https://buy.stripe.com/test_28E4gB5Ge1KKcBU7TG0Jq07',
+      'billet-ultimate_lifetime': 'https://buy.stripe.com/test_14A4gBgkScpo6dwei40Jq08',
+      'timber-plus-preorder_annual': 'https://buy.stripe.com/test_00w9AVb0ygFE0Tc2zm0Jq09',
+      'timber-plus-preorder_lifetime': 'https://buy.stripe.com/test_00w3cx4Ca1KK9pI0re0Jq0a',
+      'timber-pro-preorder_annual': 'https://buy.stripe.com/test_6oUcN70lUdtsatMgqc0Jq0b',
+      'timber-pro-preorder_lifetime': 'https://buy.stripe.com/test_cNi14p2u2610fO6ei40Jq0c',
+      'timber-studio-preorder_annual': 'https://buy.stripe.com/test_9B6eVf6Ki3SSfO6fm80Jq0d',
+      'timber-studio-preorder_lifetime': 'https://buy.stripe.com/test_cNiaEZ4Ca9dccBU8XK0Jq0e',
+      'manifold-plus-preorder_annual': 'https://buy.stripe.com/test_eVq4gBgkS7546dw7TG0Jq0f',
+      'manifold-plus-preorder_lifetime': 'https://buy.stripe.com/test_dRm6oJgkSdts9pI1vi0Jq0g',
+      'manifold-pro-preorder_annual': 'https://buy.stripe.com/test_cNicN78SqblkbxQde00Jq0h',
+      'manifold-pro-preorder_lifetime': 'https://buy.stripe.com/test_9B66oJb0yahg59sc9W0Jq0i',
+      'manifold-plant-preorder_annual': 'https://buy.stripe.com/test_dRm3cxc4C0GGgSac9W0Jq0j',
+      'manifold-plant-preorder_lifetime': 'https://buy.stripe.com/test_14AbJ3ecKcpobxQb5S0Jq0k',
     };
 
     const PRODUCTS = {
@@ -2230,14 +2245,17 @@
         return;
       }
 
+      const email = document.getElementById('chk-email')?.value.trim() || '';
       const firstItem = state.cart[0];
       const firstKey = `${firstItem.id}_${state.checkoutBilling}`;
-      if (state.cart.length === 1 && firstItem.qty === 1 && CHECKOUT_LINKS[firstKey]) {
-        window.open(CHECKOUT_LINKS[firstKey], '_blank', 'noopener,noreferrer');
+      if (state.cart.length === 1 && CHECKOUT_LINKS[firstKey]) {
+        const checkoutUrl = email
+          ? `${CHECKOUT_LINKS[firstKey]}?prefilled_email=${encodeURIComponent(email)}`
+          : CHECKOUT_LINKS[firstKey];
+        window.location.href = checkoutUrl;
         return;
       }
 
-      const email = document.getElementById('chk-email')?.value.trim() || '';
       const platform = document.querySelector('input[name="chk-platform"]:checked')?.value || 'Windows Desktop';
       const termLabel = state.checkoutBilling === 'monthly' ? 'Monthly' : state.checkoutBilling === 'annual' ? '1-Year' : 'Permanent';
       const summary = state.cart.map((i) => `${PRODUCTS[i.id].name} x${i.qty}`).join(', ');
