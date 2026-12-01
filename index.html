@@ -729,16 +729,16 @@
 
           <div class="flex flex-wrap gap-2" role="tablist" aria-label="Billet Workbench Modes">
             <button data-btab="parametric" onclick="setBilletWorkbench('parametric')" class="btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap">
-              1. Parametric 3D &amp; Assemblies
+1. Parametric 3D &amp; Assemblies
             </button>
             <button data-btab="gears" onclick="setBilletWorkbench('gears')" class="btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap">
-              2. Gears &amp; Sprockets
+2. Gears &amp; Sprockets
             </button>
             <button data-btab="cam" onclick="setBilletWorkbench('cam')" class="btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap">
-              3. Milling CAM &amp; G-Code
+3. Milling CAM &amp; G-Code
             </button>
             <button data-btab="exports" onclick="setBilletWorkbench('exports')" class="btab-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold border transition-all whitespace-nowrap">
-              4. Shop PDFs &amp; STEP I/O
+4. Shop PDFs &amp; STEP I/O
             </button>
           </div>
         </div>
@@ -1473,7 +1473,7 @@
                     <div class="font-display font-bold text-xs text-sf-text">Timber Plus</div>
                     <div class="font-mono text-[11px] text-timber-brass mt-1">$112.50 / 1-Yr &bull; $225 Perm</div>
                   </button>
-                  <button onclick="addToCart('timber-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-timber-cedar/45 hover:border-timber-cedar text-left transition-colors">
+                  <button onclick="addToCart('timber-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-sf-border hover:border-timber-cedar/45 hover:border-timber-cedar text-left transition-colors">
                     <div class="font-display font-bold text-xs text-sf-text">Timber Pro</div>
                     <div class="font-mono text-[11px] text-timber-brass mt-1">$225 / 1-Yr &bull; $450 Perm</div>
                   </button>
@@ -1491,7 +1491,7 @@
                     <div class="font-display font-bold text-xs text-sf-text">Manifold Plus</div>
                     <div class="font-mono text-[11px] text-manifold-cyan mt-1">$112.50 / 1-Yr &bull; $225 Perm</div>
                   </button>
-                  <button onclick="addToCart('manifold-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-manifold-cyan/45 hover:border-manifold-cyan text-left transition-colors">
+                  <button onclick="addToCart('manifold-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-sf-border hover:border-manifold-cyan/45 hover:border-manifold-cyan text-left transition-colors">
                     <div class="font-display font-bold text-xs text-sf-text">Manifold Pro</div>
                     <div class="font-mono text-[11px] text-manifold-cyan mt-1">$225 / 1-Yr &bull; $450 Perm</div>
                   </button>
@@ -2266,52 +2266,53 @@
       const initialHash = window.location.hash.replace('#', '').toLowerCase();
       navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
     });
+  </script>
   <script>
-  let liveBilletDownloads = {
-    windows_x64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe',
-    android_arm64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk',
-  };
+    let liveBilletDownloads = {
+      windows_x64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe',
+      android_arm64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk',
+    };
 
-  const originalTriggerProgramDownload = triggerProgramDownload;
-  triggerProgramDownload = function(targetKey) {
-    const dynamicUrl =
-      targetKey === 'billet-windows' ? liveBilletDownloads.windows_x64 :
-      targetKey === 'billet-android' ? liveBilletDownloads.android_arm64 :
-      DOWNLOAD_LINKS[targetKey];
+    const originalTriggerProgramDownload = triggerProgramDownload;
+    triggerProgramDownload = function(targetKey) {
+      const dynamicUrl =
+        targetKey === 'billet-windows' ? liveBilletDownloads.windows_x64 :
+        targetKey === 'billet-android' ? liveBilletDownloads.android_arm64 :
+        DOWNLOAD_LINKS[targetKey];
 
-    if (dynamicUrl) {
-      window.open(dynamicUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-    originalTriggerProgramDownload(targetKey);
-  };
-
-  (async function syncBilletRelease() {
-    try {
-      const res = await fetch('/updates/billet.json', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-
-      if (data.downloads?.windows_x64) {
-        liveBilletDownloads.windows_x64 = data.downloads.windows_x64;
+      if (dynamicUrl) {
+        window.open(dynamicUrl, '_blank', 'noopener,noreferrer');
+        return;
       }
-      if (data.downloads?.android_arm64) {
-        liveBilletDownloads.android_arm64 = data.downloads.android_arm64;
-      }
+      originalTriggerProgramDownload(targetKey);
+    };
 
-      document.querySelectorAll('[data-billet-version]').forEach((el) => {
-        el.textContent = `v${data.latest_version}`;
-      });
-      document.querySelectorAll('[data-billet-windows]').forEach((el) => {
-        if (liveBilletDownloads.windows_x64) el.setAttribute('href', liveBilletDownloads.windows_x64);
-      });
-      document.querySelectorAll('[data-billet-android]').forEach((el) => {
-        if (liveBilletDownloads.android_arm64) el.setAttribute('href', liveBilletDownloads.android_arm64);
-      });
-    } catch (err) {
-      console.error('Failed to load /updates/billet.json:', err);
-    }
-  })();
-</script>
+    (async function syncBilletRelease() {
+      try {
+        const res = await fetch('/updates/billet.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (data.downloads?.windows_x64) {
+          liveBilletDownloads.windows_x64 = data.downloads.windows_x64;
+        }
+        if (data.downloads?.android_arm64) {
+          liveBilletDownloads.android_arm64 = data.downloads.android_arm64;
+        }
+
+        document.querySelectorAll('[data-billet-version]').forEach((el) => {
+          el.textContent = `v${data.latest_version}`;
+        });
+        document.querySelectorAll('[data-billet-windows]').forEach((el) => {
+          if (liveBilletDownloads.windows_x64) el.setAttribute('href', liveBilletDownloads.windows_x64);
+        });
+        document.querySelectorAll('[data-billet-android]').forEach((el) => {
+          if (liveBilletDownloads.android_arm64) el.setAttribute('href', liveBilletDownloads.android_arm64);
+        });
+      } catch (err) {
+        console.error('Failed to load /updates/billet.json:', err);
+      }
+    })();
+  </script>
 </body>
 </html>
