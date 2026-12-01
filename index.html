@@ -2267,20 +2267,46 @@
       navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
     });
   <script>
+  let liveBilletDownloads = {
+    windows_x64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe',
+    android_arm64: 'https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk',
+  };
+
+  const originalTriggerProgramDownload = triggerProgramDownload;
+  triggerProgramDownload = function(targetKey) {
+    const dynamicUrl =
+      targetKey === 'billet-windows' ? liveBilletDownloads.windows_x64 :
+      targetKey === 'billet-android' ? liveBilletDownloads.android_arm64 :
+      DOWNLOAD_LINKS[targetKey];
+
+    if (dynamicUrl) {
+      window.open(dynamicUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    originalTriggerProgramDownload(targetKey);
+  };
+
   (async function syncBilletRelease() {
     try {
       const res = await fetch('/updates/billet.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
 
+      if (data.downloads?.windows_x64) {
+        liveBilletDownloads.windows_x64 = data.downloads.windows_x64;
+      }
+      if (data.downloads?.android_arm64) {
+        liveBilletDownloads.android_arm64 = data.downloads.android_arm64;
+      }
+
       document.querySelectorAll('[data-billet-version]').forEach((el) => {
         el.textContent = `v${data.latest_version}`;
       });
       document.querySelectorAll('[data-billet-windows]').forEach((el) => {
-        if (data.downloads?.windows_x64) el.setAttribute('href', data.downloads.windows_x64);
+        if (liveBilletDownloads.windows_x64) el.setAttribute('href', liveBilletDownloads.windows_x64);
       });
       document.querySelectorAll('[data-billet-android]').forEach((el) => {
-        if (data.downloads?.android_arm64) el.setAttribute('href', data.downloads.android_arm64);
+        if (liveBilletDownloads.android_arm64) el.setAttribute('href', liveBilletDownloads.android_arm64);
       });
     } catch (err) {
       console.error('Failed to load /updates/billet.json:', err);
