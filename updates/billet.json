@@ -4,9 +4,9 @@
   "latest_version": "4.2.0",
   "version_code": 420,
   "release_date": "2026-11-30",
-  "notes": "Initial public release with parametric/direct CAD, CAM simulation, and in-app update checks.",
+  "notes": "Initial public release of Billet with parametric 3D CAD, CAM tooling, and in-app update checks.",
   "downloads": {
-    "windows_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/latest/download/Billet-Windows-x64-Setup.exe",
-    "android_arm64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/latest/download/Billet-Android-arm64.apk"
+    "windows_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0.exe",
+    "android_arm64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk"
   }
 }
