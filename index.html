@@ -168,9 +168,1015 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #465062;
     }
+    /* ===================================================================== */
+    /* SILICON FORGE MOTION ENGINE                                           */
+    /* ===================================================================== */
+    :root {
+      --sf-ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --sf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --sf-accent: #D98A2B;
+      --sf-accent-rgb: 217, 138, 43;
+    }
+
+    /* 1. Route-aware top scroll progress bar */
+    #sf-scroll-progress {
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(var(--sf-accent-rgb), 0.35), var(--sf-accent));
+      box-shadow: 0 0 12px rgba(var(--sf-accent-rgb), 0.75);
+      pointer-events: none;
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+      will-change: transform;
+      z-index: 60;
+    }
+
+    /* 2. Gliding desktop navbar pill indicator */
+    nav[aria-label="Primary Navigation"] {
+      position: relative;
+    }
+    nav[aria-label="Primary Navigation"] .nav-pill {
+      position: relative;
+      z-index: 2;
+    }
+    #sf-nav-slider {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 0;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(217, 138, 43, 0.45);
+      background: rgba(217, 138, 43, 0.15);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 1;
+      transition:
+        transform 0.36s var(--sf-ease),
+        width 0.36s var(--sf-ease),
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        box-shadow 0.28s ease,
+        opacity 0.2s ease;
+      will-change: transform, width;
+    }
+
+    /* 3. Smooth route view transitions */
+    @keyframes sfViewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .route-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      animation: sfViewEnter 0.46s var(--sf-ease) both;
+    }
+
+    /* 4. Ambient forge glow, live dot & subtle hero embers */
+    @keyframes sfAuraBreathe {
+      0%, 100% {
+        opacity: 0.72;
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.09);
+      }
+    }
+    .sf-ambient-glow {
+      animation: sfAuraBreathe 7.5s ease-in-out infinite;
+    }
+
+    @keyframes sfDotPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(217, 138, 43, 0.78);
+        transform: scale(1);
+      }
+      55% {
+        box-shadow: 0 0 0 7px rgba(217, 138, 43, 0);
+        transform: scale(1.16);
+      }
+    }
+    .sf-live-dot {
+      animation: sfDotPulse 2.4s ease-out infinite;
+    }
+
+    .sf-ember-field {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes sfEmberRise {
+      0% {
+        transform: translate3d(0, 12px, 0) scale(0.4);
+        opacity: 0;
+      }
+      18% {
+        opacity: var(--ember-op, 0.45);
+      }
+      80% {
+        opacity: calc(var(--ember-op, 0.45) * 0.65);
+      }
+      100% {
+        transform: translate3d(var(--ember-dx, 18px), -190px, 0) scale(0.15);
+        opacity: 0;
+      }
+    }
+    .sf-ember {
+      position: absolute;
+      bottom: 8%;
+      border-radius: 999px;
+      background: radial-gradient(circle, #FFE5B4 0%, #E89E3C 55%, transparent 100%);
+      box-shadow: 0 0 8px rgba(232, 158, 60, 0.65);
+      opacity: 0;
+      animation: sfEmberRise var(--ember-dur, 7s) ease-out var(--ember-delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    /* 5. Expressive Hero Card & Faceted Anvil Forge Choreography */
+    @keyframes sfHeroCardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.93);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes sfHeroCardRim {
+      0%, 100% {
+        box-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(217, 138, 43, 0.18);
+      }
+      50% {
+        box-shadow: 0 20px 46px -16px rgba(0, 0, 0, 0.78), 0 0 34px -8px rgba(232, 158, 60, 0.32);
+      }
+    }
+    @keyframes sfSheenSweep {
+      0% {
+        transform: translateX(-150%) skewX(-24deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(270%) skewX(-24deg);
+        opacity: 0;
+      }
+    }
+    @keyframes sfFacetHornIn {
+      0% { opacity: 0; transform: translate(-12px, -4px) scale(0.9); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes sfFacetHeelIn {
+      0% { opacity: 0; transform: translate(12px, -4px) scale(0.9); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes sfFacetCoreIn {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.88); }
+      68% { opacity: 1; transform: translateY(1.5px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sfFacetFootIn {
+      0% { opacity: 0; transform: translate(8px, 10px) scale(0.9); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+    @keyframes sfStarLock {
+      0% { opacity: 0; transform: scale(0.25) rotate(-45deg); }
+      70% { opacity: 1; transform: scale(1.15) rotate(6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes sfForgeGlint {
+      0% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+      35% { opacity: 0.92; transform: scale(1.22) rotate(0deg); }
+      100% { opacity: 0; transform: scale(1.55) rotate(20deg); }
+    }
+    @keyframes sfAnvilAuraPulse {
+      0%, 100% { filter: drop-shadow(0 0 16px rgba(217, 138, 43, 0.30)); }
+      50% { filter: drop-shadow(0 0 26px rgba(232, 158, 60, 0.56)); }
+    }
+    @keyframes sfWordReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(115%);
+        letter-spacing: 0.24em;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes sfHeroStaggerIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sf-hero-card-wrap {
+      perspective: 1000px;
+      animation: sfHeroCardEnter 0.85s var(--sf-ease) both;
+    }
+
+    .sf-hero-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      --mx: 50%;
+      --my: 50%;
+      animation: sfHeroCardRim 5.5s ease-in-out 1s infinite;
+      transition: border-color 0.3s ease;
+      will-change: transform;
+    }
+
+    .sf-hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 58%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(217, 138, 43, 0.08) 36%,
+        rgba(255, 242, 214, 0.24) 50%,
+        rgba(217, 138, 43, 0.08) 64%,
+        transparent 100%
+      );
+      pointer-events: none;
+      transform: translateX(-150%) skewX(-24deg);
+      animation: sfSheenSweep 1.25s var(--sf-ease) 0.45s 1;
+      z-index: 3;
+    }
+
+    .sf-hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        280px circle at var(--mx) var(--my),
+        rgba(232, 158, 60, 0.24),
+        transparent 70%
+      );
+      transition: opacity 0.28s ease;
+      z-index: 1;
+    }
+
+    .sf-hero-card:hover {
+      border-color: rgba(217, 138, 43, 0.72);
+    }
+    .sf-hero-card:hover::after {
+      opacity: 1;
+    }
+    .sf-hero-card.sf-sheen-replay::before {
+      animation: sfSheenSweep 0.95s var(--sf-ease) 0s 1;
+    }
+
+    .sf-hero-anvil {
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+      animation: sfAnvilAuraPulse 4.8s ease-in-out 1.1s infinite;
+      will-change: transform;
+    }
+    .sf-hero-anvil * {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .sf-anvil-core  { animation: sfFacetCoreIn 0.72s var(--sf-ease) 0.06s both; }
+    .sf-anvil-horn  { animation: sfFacetHornIn 0.68s var(--sf-ease) 0.16s both; }
+    .sf-anvil-heel  { animation: sfFacetHeelIn 0.68s var(--sf-ease) 0.20s both; }
+    .sf-anvil-foot  { animation: sfFacetFootIn 0.68s var(--sf-ease) 0.26s both; }
+    .sf-anvil-star  { animation: sfStarLock    0.62s var(--sf-ease) 0.34s both; }
+    .sf-anvil-glint {
+      pointer-events: none;
+      opacity: 0;
+      animation: sfForgeGlint 0.9s var(--sf-ease) 0.42s 1;
+    }
+    .sf-hero-card.sf-sheen-replay .sf-anvil-glint {
+      animation: sfForgeGlint 0.85s var(--sf-ease) 0.05s 1;
+    }
+
+    .sf-hero-wordmark {
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+    }
+    .sf-word-mask {
+      overflow: hidden;
+      padding-bottom: 1px;
+    }
+    .sf-word-line-1 {
+      animation: sfWordReveal 0.72s var(--sf-ease) 0.18s both;
+    }
+    .sf-word-line-2 {
+      animation: sfWordReveal 0.72s var(--sf-ease) 0.30s both;
+    }
+
+    .sf-hero-step {
+      animation: sfHeroStaggerIn 0.7s var(--sf-ease) var(--sf-delay, 0ms) both;
+    }
+
+    /* 6. Scroll reveals (progressive enhancement) */
+    html.sf-motion-ready .sf-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.62s var(--sf-ease) var(--sf-stagger, 0ms),
+        transform 0.62s var(--sf-ease) var(--sf-stagger, 0ms);
+      will-change: opacity, transform;
+    }
+    html.sf-motion-ready .sf-reveal.sf-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 7. Interactive cards + cursor-tracking surface spotlight */
+    .sf-card-fx {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+      --spot-rgb: var(--sf-accent-rgb);
+      transition:
+        transform 0.28s var(--sf-ease),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+    }
+    .sf-card-fx::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--mx) var(--my),
+        rgba(var(--spot-rgb), 0.14),
+        transparent 68%
+      );
+      transition: opacity 0.28s ease;
+      z-index: 1;
+    }
+    .sf-card-fx:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.76);
+    }
+    .sf-card-fx:hover::after {
+      opacity: 1;
+    }
+    .sf-card-fx svg {
+      transition: transform 0.3s var(--sf-ease);
+    }
+    .sf-card-fx:hover svg {
+      transform: scale(1.06);
+    }
+
+    /* Tactile button press */
+    main button,
+    header button {
+      transition:
+        transform 0.16s var(--sf-ease),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+    main button:active,
+    header button:active {
+      transform: scale(0.975);
+    }
+
+    /* 8. Billet workbench tab & sidebar row transitions */
+    @keyframes sfStageIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .wb-stage:not(.hidden) {
+      animation: sfStageIn 0.32s var(--sf-ease) both;
+    }
+    @keyframes sfRowIn {
+      from {
+        opacity: 0;
+        transform: translateX(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .sf-wb-row {
+      animation: sfRowIn 0.32s var(--sf-ease) var(--row-delay, 0ms) both;
+    }
+
+    /* 9. Cart badge pop & price tick */
+    @keyframes sfBadgePop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+    .sf-badge-pop {
+      animation: sfBadgePop 0.36s var(--sf-ease) both;
+    }
+    @keyframes sfPriceTick {
+      0%   { opacity: 0.4; transform: translateY(-4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .sf-price-tick {
+      animation: sfPriceTick 0.26s var(--sf-ease) both;
+    }
+
+    /* 10. Smooth modal & mobile drawer open/close animations */
+    @keyframes sfBackdropIn  { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sfBackdropOut { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes sfModalPopIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes sfModalPopOut {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to   { opacity: 0; transform: translateY(10px) scale(0.97); }
+    }
+
+    #download-modal:not(.hidden),
+    #lightbox-modal:not(.hidden) {
+      animation: sfBackdropIn 0.22s ease both;
+    }
+    #download-modal:not(.hidden) > div,
+    #lightbox-modal:not(.hidden) > div {
+      animation: sfModalPopIn 0.3s var(--sf-ease) both;
+    }
+    #download-modal.sf-modal-closing,
+    #lightbox-modal.sf-modal-closing {
+      animation: sfBackdropOut 0.18s ease forwards;
+      pointer-events: none;
+    }
+    #download-modal.sf-modal-closing > div,
+    #lightbox-modal.sf-modal-closing > div {
+      animation: sfModalPopOut 0.18s ease forwards;
+    }
+    #mobile-drawer:not(.hidden) {
+      animation: sfStageIn 0.24s var(--sf-ease) both;
+    }
+
+    /* Gallery image smooth zoom */
+    [data-billet-gallery] img {
+      transition: transform 0.45s var(--sf-ease);
+    }
+    [data-billet-gallery] > *:hover img {
+      transform: scale(1.03);
+    }
+
+    /* 11. Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .sf-ember-field {
+        display: none !important;
+      }
+      html.sf-motion-ready .sf-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
   </style>
 </head>
+<script id="sf-motion-engine">
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.documentElement.classList.add('sf-motion-ready');
 
+      const ROUTE_THEMES = {
+        home:     { hex: '#D98A2B', rgb: '217, 138, 43',  sliderBg: 'rgba(217, 138, 43, 0.16)', sliderBorder: 'rgba(217, 138, 43, 0.48)' },
+        billet:   { hex: '#7CC4FA', rgb: '124, 196, 250', sliderBg: 'rgba(124, 196, 250, 0.16)', sliderBorder: 'rgba(124, 196, 250, 0.48)' },
+        timber:   { hex: '#C59B57', rgb: '197, 155, 87',  sliderBg: 'rgba(45, 71, 57, 0.92)',    sliderBorder: 'rgba(164, 126, 92, 0.62)' },
+        manifold: { hex: '#22D3EE', rgb: '34, 211, 238',  sliderBg: 'rgba(34, 211, 238, 0.16)',  sliderBorder: 'rgba(34, 211, 238, 0.48)' },
+        about:    { hex: '#D98A2B', rgb: '217, 138, 43',  sliderBg: 'rgba(217, 138, 43, 0.16)', sliderBorder: 'rgba(217, 138, 43, 0.48)' },
+        policies: { hex: '#D98A2B', rgb: '217, 138, 43',  sliderBg: 'rgba(217, 138, 43, 0.16)', sliderBorder: 'rgba(217, 138, 43, 0.48)' },
+        checkout: { hex: '#D98A2B', rgb: '217, 138, 43',  sliderBg: 'rgba(217, 138, 43, 0.16)', sliderBorder: 'rgba(217, 138, 43, 0.48)' }
+      };
+
+      /* ------------------------------------------------------------------- */
+      /* 1. Top Scroll Progress Bar + Subtle Hero Grid Parallax              */
+      /* ------------------------------------------------------------------- */
+      const topNav = document.getElementById('top-nav');
+      let progressBar = null;
+      if (topNav) {
+        progressBar = document.createElement('div');
+        progressBar.id = 'sf-scroll-progress';
+        topNav.appendChild(progressBar);
+      }
+
+      function updateScrollEffects() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+        if (progressBar) {
+          progressBar.style.transform = 'scaleX(' + progress + ')';
+        }
+
+        if (!reducedMotion) {
+          const activeHero = document.querySelector('.route-view.active > div:first-child');
+          if (activeHero && scrollTop < 780) {
+            activeHero.style.backgroundPosition = '0px ' + Math.round(scrollTop * 0.14) + 'px';
+          }
+        }
+      }
+
+      let scrollTicking = false;
+      window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+          requestAnimationFrame(function () {
+            updateScrollEffects();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      }, { passive: true });
+
+      /* ------------------------------------------------------------------- */
+      /* 2. Gliding Desktop Navbar Pill Indicator                            */
+      /* ------------------------------------------------------------------- */
+      const desktopNav = document.querySelector('nav[aria-label="Primary Navigation"]');
+      let navSlider = null;
+      if (desktopNav) {
+        navSlider = document.createElement('div');
+        navSlider.id = 'sf-nav-slider';
+        navSlider.setAttribute('aria-hidden', 'true');
+        desktopNav.insertBefore(navSlider, desktopNav.firstChild);
+      }
+
+      function positionNavSlider(route) {
+        if (!desktopNav || !navSlider) return;
+        const theme = ROUTE_THEMES[route] || ROUTE_THEMES.home;
+        const activeBtn = desktopNav.querySelector('.nav-pill[data-route="' + route + '"]');
+
+        if (!activeBtn || activeBtn.offsetWidth === 0) {
+          navSlider.style.opacity = '0';
+          return;
+        }
+
+        // Let the gliding slider own the active pill background & border cleanly
+        activeBtn.classList.remove(
+          'bg-forge-gold/15', 'border-forge-gold/45',
+          'bg-billet-ice/15', 'border-billet-ice/45',
+          'bg-timber-forest', 'border-timber-cedar/55',
+          'bg-manifold-cyan/15', 'border-manifold-cyan/45'
+        );
+        activeBtn.classList.add('bg-transparent', 'border-transparent');
+
+        navSlider.style.width = activeBtn.offsetWidth + 'px';
+        navSlider.style.transform = 'translateX(' + activeBtn.offsetLeft + 'px)';
+        navSlider.style.backgroundColor = theme.sliderBg;
+        navSlider.style.borderColor = theme.sliderBorder;
+        navSlider.style.boxShadow = '0 0 18px -6px rgba(' + theme.rgb + ', 0.45)';
+        navSlider.style.opacity = '1';
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 3. Expressive Hero Card + Faceted Anvil Logo + Damped 3D Spring     */
+      /* ------------------------------------------------------------------- */
+      let heroCardEl = null;
+
+      function triggerHeroGleam() {
+        if (!heroCardEl || reducedMotion) return;
+        heroCardEl.classList.remove('sf-sheen-replay');
+        void heroCardEl.offsetWidth;
+        heroCardEl.classList.add('sf-sheen-replay');
+      }
+
+      function initHomeHero() {
+        const homeHero = document.querySelector('#view-home > div:first-child');
+        if (!homeHero) return;
+
+        // Ambient breathing forge aura
+        const glow = homeHero.querySelector(':scope > div.pointer-events-none');
+        if (glow) glow.classList.add('sf-ambient-glow');
+
+        // Subtle upward-drifting micro-embers behind hero content
+        if (!reducedMotion && !homeHero.querySelector('.sf-ember-field')) {
+          const field = document.createElement('div');
+          field.className = 'sf-ember-field';
+          field.setAttribute('aria-hidden', 'true');
+          const sparks = [
+            { left: '18%', size: 3, dur: 7.4, delay: 0.4, dx: 22, op: 0.42 },
+            { left: '31%', size: 2.5, dur: 6.2, delay: 2.1, dx: -16, op: 0.36 },
+            { left: '44%', size: 3.5, dur: 8.1, delay: 1.0, dx: 14, op: 0.45 },
+            { left: '56%', size: 2.5, dur: 6.8, delay: 3.3, dx: -20, op: 0.35 },
+            { left: '68%', size: 3, dur: 7.6, delay: 0.8, dx: 18, op: 0.40 },
+            { left: '81%', size: 2.5, dur: 6.5, delay: 2.7, dx: -14, op: 0.32 }
+          ];
+          field.innerHTML = sparks.map(function (s) {
+            return '<span class="sf-ember" style="left:' + s.left + ';width:' + s.size + 'px;height:' + s.size + 'px;--ember-dur:' + s.dur + 's;--ember-delay:' + s.delay + 's;--ember-dx:' + s.dx + 'px;--ember-op:' + s.op + '"></span>';
+          }).join('');
+          homeHero.insertBefore(field, homeHero.firstChild);
+        }
+
+        // Hero Card + Exact Faceted Anvil SVG Upgrade
+        heroCardEl = homeHero.querySelector('.rounded-2xl.inline-flex');
+        if (heroCardEl) {
+          heroCardEl.parentElement.classList.add('sf-hero-card-wrap');
+          heroCardEl.classList.add('sf-hero-card');
+          heroCardEl.setAttribute('title', 'Silicon Forge');
+
+          // Replace flat <use> with exact same 7 facets so each piece assembles smoothly
+          const origSvg = heroCardEl.querySelector('svg');
+          if (origSvg) {
+            origSvg.setAttribute('viewBox', '0 0 124 100');
+            origSvg.classList.add('sf-hero-anvil');
+            origSvg.innerHTML =
+              '<path class="sf-anvil-horn" d="M 5,21 L 34,21 L 34,54 C 20,51 10,39 5,21 Z" fill="url(#sf-amber-hi)" />' +
+              '<path class="sf-anvil-heel" d="M 88,14 L 119,14 L 119,33 L 88,51 Z" fill="url(#sf-amber-mid)" />' +
+              '<g class="sf-anvil-core">' +
+                '<polygon points="39,14 83,14 39,65" fill="url(#sf-amber-hi)" />' +
+                '<polygon points="83,14 83,56 52,88 28,88 28,77 39,65" fill="url(#sf-amber-mid)" />' +
+              '</g>' +
+              '<g class="sf-anvil-foot">' +
+                '<polygon points="81,64 96,78 65,78 74,69" fill="url(#sf-amber-hi)" />' +
+                '<polygon points="65,78 96,78 96,88 73,88 63,79" fill="url(#sf-amber-deep)" />' +
+              '</g>' +
+              '<polygon class="sf-anvil-star" points="61,23 65.5,36.5 79,41 65.5,45.5 61,59 56.5,45.5 43,41 56.5,36.5" fill="#1D2129" />' +
+              '<polygon class="sf-anvil-glint" points="61,23 65.5,36.5 79,41 65.5,45.5 61,59 56.5,45.5 43,41 56.5,36.5" fill="#FFE6B3" />';
+          }
+
+          // Mask each SILICON / FORGE wordmark line for clean kinetic reveal
+          const wordWrap = heroCardEl.querySelector('.text-left');
+          if (wordWrap) {
+            wordWrap.classList.add('sf-hero-wordmark');
+            const lines = Array.from(wordWrap.querySelectorAll('.font-display'));
+            lines.forEach(function (line, i) {
+              const mask = document.createElement('div');
+              mask.className = 'sf-word-mask';
+              line.parentNode.insertBefore(mask, line);
+              mask.appendChild(line);
+              line.classList.add(i === 0 ? 'sf-word-line-1' : 'sf-word-line-2');
+            });
+          }
+
+          // Silky damped 3D spring tilt + inner depth parallax
+          if (!reducedMotion) {
+            let curRX = 0, curRY = 0, curLift = 0;
+            let tgtRX = 0, tgtRY = 0, tgtLift = 0;
+            let animId = null;
+
+            function tickTilt() {
+              curRX += (tgtRX - curRX) * 0.12;
+              curRY += (tgtRY - curRY) * 0.12;
+              curLift += (tgtLift - curLift) * 0.12;
+
+              heroCardEl.style.transform =
+                'rotateX(' + curRX.toFixed(2) + 'deg) rotateY(' + curRY.toFixed(2) + 'deg) translateY(' + curLift.toFixed(2) + 'px)';
+
+              if (origSvg) {
+                origSvg.style.transform =
+                  'translate3d(' + (curRY * 0.45).toFixed(2) + 'px, ' + (-curRX * 0.45).toFixed(2) + 'px, 0)';
+              }
+              if (wordWrap) {
+                wordWrap.style.transform =
+                  'translate3d(' + (curRY * 0.22).toFixed(2) + 'px, ' + (-curRX * 0.22).toFixed(2) + 'px, 0)';
+              }
+
+              if (
+                Math.abs(tgtRX - curRX) > 0.02 ||
+                Math.abs(tgtRY - curRY) > 0.02 ||
+                Math.abs(tgtLift - curLift) > 0.02
+              ) {
+                animId = requestAnimationFrame(tickTilt);
+              } else {
+                heroCardEl.style.transform =
+                  tgtRX === 0 && tgtRY === 0 ? '' : 'rotateX(' + tgtRX + 'deg) rotateY(' + tgtRY + 'deg) translateY(' + tgtLift + 'px)';
+                if (origSvg && tgtRX === 0 && tgtRY === 0) origSvg.style.transform = '';
+                if (wordWrap && tgtRX === 0 && tgtRY === 0) wordWrap.style.transform = '';
+                animId = null;
+              }
+            }
+
+            function ensureTiltLoop() {
+              if (!animId) animId = requestAnimationFrame(tickTilt);
+            }
+
+            heroCardEl.addEventListener('pointerenter', function () {
+              triggerHeroGleam();
+            });
+
+            heroCardEl.addEventListener('pointermove', function (e) {
+              const rect = heroCardEl.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+              tgtRX = ((y / rect.height) - 0.5) * -9;
+              tgtRY = ((x / rect.width) - 0.5) * 9;
+              tgtLift = -2.5;
+              heroCardEl.style.setProperty('--mx', x + 'px');
+              heroCardEl.style.setProperty('--my', y + 'px');
+              ensureTiltLoop();
+            });
+
+            heroCardEl.addEventListener('pointerleave', function () {
+              tgtRX = 0;
+              tgtRY = 0;
+              tgtLift = 0;
+              ensureTiltLoop();
+            });
+
+            heroCardEl.addEventListener('click', function () {
+              triggerHeroGleam();
+            });
+          }
+        }
+
+        // Staggered Hero Cascade
+        const pill = homeHero.querySelector('div.rounded-full');
+        if (pill) {
+          pill.classList.add('sf-hero-step');
+          pill.style.setProperty('--sf-delay', '180ms');
+          const dot = pill.querySelector('span.rounded-full');
+          if (dot) dot.classList.add('sf-live-dot');
+        }
+
+        const h1 = homeHero.querySelector('h1');
+        if (h1) {
+          h1.classList.add('sf-hero-step');
+          h1.style.setProperty('--sf-delay', '270ms');
+        }
+
+        const subtitle = homeHero.querySelector('p');
+        if (subtitle) {
+          subtitle.classList.add('sf-hero-step');
+          subtitle.style.setProperty('--sf-delay', '360ms');
+        }
+
+        homeHero.querySelectorAll('.mt-9 > button').forEach(function (btn, idx) {
+          btn.classList.add('sf-hero-step');
+          btn.style.setProperty('--sf-delay', (440 + idx * 80) + 'ms');
+        });
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 4. Precision Scroll Reveals & Spotlight Hover Cards                 */
+      /* ------------------------------------------------------------------- */
+      function bindSpotlight(el, rgb) {
+        if (el.dataset.sfSpotBound) return;
+        el.dataset.sfSpotBound = '1';
+        el.classList.add('sf-card-fx');
+        if (rgb) el.style.setProperty('--spot-rgb', rgb);
+
+        if (reducedMotion) return;
+        el.addEventListener('pointermove', function (e) {
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          el.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      }
+
+      function tagPageElements(scope) {
+        const root = scope || document;
+
+        // 3-App Overview Cards (color-matched per app)
+        const homeColors = ['124, 196, 250', '197, 155, 87', '34, 211, 238'];
+        root.querySelectorAll('#view-home article').forEach(function (card, i) {
+          card.classList.add('sf-reveal');
+          card.style.setProperty('--sf-stagger', (i * 90) + 'ms');
+          bindSpotlight(card, homeColors[i]);
+        });
+
+        // Real Billet Screenshot Galleries
+        root.querySelectorAll('[data-billet-gallery] > *').forEach(function (item, i) {
+          item.classList.add('sf-reveal');
+          item.style.setProperty('--sf-stagger', ((i % 2) * 90) + 'ms');
+          bindSpotlight(item, '124, 196, 250');
+        });
+
+        // Subpage Cards, Feature Grids, Pricing Tiers & Policies
+        const revealGroups = [
+          { sel: '#view-home .grid.md\\:grid-cols-4 > div', spot: false },
+          { sel: '#billet-workbench-section .rounded-2xl', spot: false },
+          { sel: '#billet-pricing-section .grid > div', spot: '124, 196, 250' },
+          { sel: '#view-timber .grid.md\\:grid-cols-2 > div', spot: '197, 155, 87' },
+          { sel: '#view-timber .grid.lg\\:grid-cols-3 > div', spot: '197, 155, 87' },
+          { sel: '#view-manifold .grid.md\\:grid-cols-2 > div', spot: '34, 211, 238' },
+          { sel: '#view-manifold .grid.lg\\:grid-cols-3 > div', spot: '34, 211, 238' },
+          { sel: '#view-about .rounded-2xl', spot: '217, 138, 43' },
+          { sel: '#view-policies .rounded-2xl', spot: '217, 138, 43' },
+          { sel: '#view-checkout .rounded-2xl', spot: false }
+        ];
+
+        revealGroups.forEach(function (group) {
+          root.querySelectorAll(group.sel).forEach(function (el, i) {
+            el.classList.add('sf-reveal');
+            el.style.setProperty('--sf-stagger', ((i % 4) * 65) + 'ms');
+            if (group.spot) bindSpotlight(el, group.spot);
+          });
+        });
+
+        root.querySelectorAll('.route-view:not(#view-home) > div:first-child > div.pointer-events-none').forEach(function (g) {
+          g.classList.add('sf-ambient-glow');
+        });
+      }
+
+      const revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('sf-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+      function observeViewReveals(view) {
+        if (!view) return;
+        const items = view.querySelectorAll('.sf-reveal');
+        items.forEach(function (el) {
+          el.classList.remove('sf-visible');
+          revealObserver.observe(el);
+        });
+
+        requestAnimationFrame(function () {
+          items.forEach(function (el) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+              el.classList.add('sf-visible');
+              revealObserver.unobserve(el);
+            }
+          });
+        });
+      }
+
+      function animateWorkbenchSidebar() {
+        if (reducedMotion) return;
+        document.querySelectorAll('#wb-sidebar-list > div').forEach(function (row, i) {
+          row.classList.remove('sf-wb-row');
+          row.style.setProperty('--row-delay', (i * 38) + 'ms');
+          void row.offsetWidth;
+          row.classList.add('sf-wb-row');
+        });
+        const metrics = document.getElementById('wb-metrics-panel');
+        if (metrics) {
+          metrics.classList.remove('sf-price-tick');
+          void metrics.offsetWidth;
+          metrics.classList.add('sf-price-tick');
+        }
+      }
+
+      /* ------------------------------------------------------------------- */
+      /* 5. Hook Into Existing Router, Workbench, Cart & Modal Functions     */
+      /* ------------------------------------------------------------------- */
+      if (typeof applyNavbarBrandTheme === 'function') {
+        const origApplyNavbarBrandTheme = applyNavbarBrandTheme;
+        applyNavbarBrandTheme = function (route) {
+          origApplyNavbarBrandTheme(route);
+          positionNavSlider(route);
+        };
+      }
+
+      if (typeof navigate === 'function') {
+        const origNavigate = navigate;
+        let hasNavigatedOnce = false;
+        navigate = function (route, pushHash) {
+          const prevRoute = state.route;
+          origNavigate(route, pushHash);
+
+          const activeRoute = state.route || 'home';
+          const theme = ROUTE_THEMES[activeRoute] || ROUTE_THEMES.home;
+          document.documentElement.style.setProperty('--sf-accent', theme.hex);
+          document.documentElement.style.setProperty('--sf-accent-rgb', theme.rgb);
+
+          const activeView = document.getElementById('view-' + activeRoute);
+          observeViewReveals(activeView);
+          updateScrollEffects();
+
+          if (hasNavigatedOnce && activeRoute === 'home' && prevRoute !== 'home') {
+            setTimeout(triggerHeroGleam, 120);
+          }
+          hasNavigatedOnce = true;
+        };
+      }
+
+      if (typeof setBilletWorkbench === 'function') {
+        const origSetWorkbench = setBilletWorkbench;
+        setBilletWorkbench = function (tab) {
+          origSetWorkbench(tab);
+          animateWorkbenchSidebar();
+        };
+      }
+
+      if (typeof setParametricMaterial === 'function') {
+        const origSetMat = setParametricMaterial;
+        setParametricMaterial = function (matKey) {
+          origSetMat(matKey);
+          animateWorkbenchSidebar();
+        };
+      }
+
+      if (typeof setCamController === 'function') {
+        const origSetCtrl = setCamController;
+        setCamController = function (ctrl) {
+          origSetCtrl(ctrl);
+          animateWorkbenchSidebar();
+        };
+      }
+
+      if (typeof addToCart === 'function') {
+        const origAddToCart = addToCart;
+        addToCart = function (productId, preferredBilling) {
+          origAddToCart(productId, preferredBilling);
+          const badge = document.getElementById('nav-cart-badge');
+          if (badge && !reducedMotion) {
+            badge.classList.remove('sf-badge-pop');
+            void badge.offsetWidth;
+            badge.classList.add('sf-badge-pop');
+          }
+        };
+      }
+
+      if (typeof setCheckoutBilling === 'function') {
+        const origSetBilling = setCheckoutBilling;
+        setCheckoutBilling = function (mode) {
+          origSetBilling(mode);
+          const total = document.getElementById('chk-total-readout');
+          if (total && !reducedMotion) {
+            total.classList.remove('sf-price-tick');
+            void total.offsetWidth;
+            total.classList.add('sf-price-tick');
+          }
+        };
+      }
+
+      function wrapModalClose(fnName, modalId) {
+        if (typeof window[fnName] !== 'function') return;
+        const origClose = window[fnName];
+        window[fnName] = function () {
+          const modal = document.getElementById(modalId);
+          if (!modal || modal.classList.contains('hidden') || reducedMotion) {
+            origClose();
+            return;
+          }
+          if (modal.classList.contains('sf-modal-closing')) return;
+          modal.classList.add('sf-modal-closing');
+          setTimeout(function () {
+            modal.classList.remove('sf-modal-closing');
+            origClose();
+          }, 180);
+        };
+      }
+      wrapModalClose('closeDownloadModal', 'download-modal');
+      wrapModalClose('closeLightbox', 'lightbox-modal');
+
+      /* ------------------------------------------------------------------- */
+      /* 6. Immediate Hero Init + Post-Gallery Tagging & Resize Sync         */
+      /* ------------------------------------------------------------------- */
+      initHomeHero();
+
+      window.addEventListener('DOMContentLoaded', function () {
+        tagPageElements(document);
+        const activeView = document.querySelector('.route-view.active');
+        observeViewReveals(activeView);
+        positionNavSlider(state.route || 'home');
+        updateScrollEffects();
+      });
+
+      window.addEventListener('resize', function () {
+        positionNavSlider(state.route || 'home');
+        updateScrollEffects();
+      }, { passive: true });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          positionNavSlider(state.route || 'home');
+        });
+      }
+    })();
+  </script>
 <body class="bg-sf-bg text-sf-text font-sans antialiased overflow-x-hidden selection:bg-forge-gold/30 selection:text-sf-text min-h-screen flex flex-col">
 
   <!-- ===================================================================== -->
