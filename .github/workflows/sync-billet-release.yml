@@ -1,0 +1,46 @@
+name: Sync Billet Releases
+
+on:
+  # Instant trigger when siliconforge-releases sends a repository_dispatch event
+  repository_dispatch:
+    types: [billet-release-published]
+
+  # Automatic zero-config polling every 30 minutes
+  schedule:
+    - cron: '*/30 * * * *'
+
+  # One-click manual sync from the GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout website repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Sync latest Windows, Linux & Android releases from siliconforge-releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-billet-release.mjs
+
+      - name: Commit and push updated release metadata
+        run: |
+          if git diff --quiet updates/billet.json index.html; then
+            echo "Website is already up to date with siliconforge-releases."
+            exit 0
+          fi
+          VERSION=$(node -e "console.log(require('./updates/billet.json').latest_version)")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/billet.json index.html
+          git commit -m "chore(releases): sync Billet v${VERSION} from siliconforge-releases"
+          git push

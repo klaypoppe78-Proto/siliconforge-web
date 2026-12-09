@@ -1,16 +1,31 @@
 {
   "app": "billet",
   "display_name": "Billet",
-  "latest_version": "4.2.1",
-  "version_code": 421,
-  "release_date": "2026-12-01",
-  "notes": "Offline Ed25519 (SF1) license key verification, local billet.lic persistence with startup re-verification, Activate License dialog, and tier feature gating across Windows Desktop and Android.",
+  "repository": "https://github.com/klaypoppe78-Proto/siliconforge-releases",
+  "latest_version": "4.6.0",
+  "release_name": "Billet Desktop v4.6.0",
+  "release_url": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/tag/v4.6.0",
+  "version_code": 460,
+  "release_date": "2026-12-09",
+  "notes": "this is the Linux port update and transition from 2.5D CAM to 3D CAM",
+  "platform_versions": {
+    "windows_x64": "4.6.0",
+    "linux_x64": "4.6.0",
+    "android_arm64": "4.2.0"
+  },
+  "sizes": {
+    "windows_x64": 151652864,
+    "linux_x64": 142961144,
+    "android_arm64": 13380412
+  },
   "downloads": {
-    "windows_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.1/Billet-4.2.1.exe",
+    "windows_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.6.0/Billet-4.6.0.exe",
+    "linux_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.6.0/Billet-4.6.0-x86_64.AppImage",
     "android_arm64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk"
   },
   "sha256": {
-    "windows_x64": "A67BA0D4EA23670532A9887C38B787565BC33C0EB54AFAD0EA284602BD7DFEE3",
+    "windows_x64": "F47E3A44E10F020E98F4DBE81A0141ED473DD30C82E556DE234B574542878B84",
+    "linux_x64": "F1EB301A33DE40F6629F7C48B97664260D4DDE537CC0BA6C978F62C0138AA9D7",
     "android_arm64": "6483FFD4937EBC69AE4D240F40A7A20133E3B1CA4FCE388E703E3516915AE384"
   }
 }
