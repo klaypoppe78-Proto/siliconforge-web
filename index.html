@@ -1016,7 +1016,7 @@
                 <span class="px-2 py-0.5 rounded bg-sf-deep border border-forge-gold/40 text-forge-goldHover">Linux .AppImage</span>
                 <span class="px-2 py-0.5 rounded bg-sf-deep border border-emerald-500/40 text-emerald-400">Android .APK</span>
               </div>
-              <div class="font-mono text-xs text-billet-iceHover mb-5">From $25/mo &bull; $250/yr &bull; $600 Permanent</div>
+              <div class="font-mono text-xs text-billet-iceHover mb-5">Free ($0) &bull; Plus $20/mo &bull; Pro $50/mo &bull; Perpetual from $349</div>
             </div>
             <div class="grid grid-cols-2 gap-2.5">
               <button onclick="event.stopPropagation(); openDownloadModal()" class="py-2.5 rounded-xl font-display font-bold uppercase tracking-wider text-xs bg-sf-deep border border-billet-ice/50 text-billet-ice hover:bg-billet-ice hover:text-billet-navy transition-all">
@@ -1481,77 +1481,203 @@
         </div>
       </div>
 
-      <!-- Billet 3-Tier Pricing Section -->
+      <!-- Billet 3-Tier Pricing & Comparison Matrix Section -->
       <div id="billet-pricing-section" class="bg-sf-card border-t border-sf-border py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="mb-10">
-            <p class="font-mono text-xs uppercase tracking-widest text-billet-ice mb-2">// Billet Licensing</p>
-            <h2 class="font-display font-bold text-2xl sm:text-4xl text-sf-text">Plus, Pro, or Ultimate — Monthly, 1-Year, or Permanent.</h2>
-            <p class="mt-2.5 text-sm text-sf-muted max-w-3xl">
-              Annual plans give you <strong class="text-sf-text">12 months for the price of 10</strong>, and permanent licenses include built-in multi-year savings ($150 off Plus, $300 off Pro, $450 off Ultimate), activate 100% offline via an Ed25519 key across <strong class="text-sf-text">Windows, Linux, and Android</strong>, and include all <span data-billet-major-line>v4.x</span> updates—including the <strong class="text-sf-text">v4.5.0 Lua Macro System</strong> and <strong class="text-sf-text">v4.6.0 Linux port &amp; 3D CAM</strong>—at no extra cost. Every purchase is backed by our <button onclick="navigate('policies')" class="text-billet-ice hover:underline">14-day return policy</button>.
-            </p>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest text-billet-ice mb-2">// Billet Licensing</p>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-sf-text">Free, Plus, or Pro — Monthly, Annual, or Perpetual.</h2>
+              <p class="mt-2.5 text-sm text-sf-muted max-w-3xl">
+                Annual plans save <strong class="text-sf-text">16.7%</strong> (Save $40/yr on Plus, Save $100/yr on Pro), and <strong class="text-forge-goldHover">Founding Perpetual Licenses</strong> lock in <strong class="text-sf-text">$349</strong> for Plus (reg. $600) and <strong class="text-sf-text">$899</strong> for Pro (reg. $1,500). Activate 100% offline via an Ed25519 key across <strong class="text-sf-text">Windows, Linux, and Android</strong> with all <span data-billet-major-line>v4.x</span> updates included. Backed by our <button onclick="navigate('policies')" class="text-billet-ice hover:underline">14-day return policy</button>.
+              </p>
+            </div>
+
+            <!-- Billing Cycle Toggle -->
+            <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-sf-deep border border-sf-border shrink-0 self-start lg:self-end" role="group" aria-label="Billet Billing Cycle">
+              <button type="button" data-billet-bill="monthly" onclick="setBilletPricingBilling('monthly')" class="billet-bill-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold transition-all whitespace-nowrap">
+                Monthly
+              </button>
+              <button type="button" data-billet-bill="annual" onclick="setBilletPricingBilling('annual')" class="billet-bill-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold transition-all whitespace-nowrap">
+                Annual <span class="text-emerald-400 text-[10px] ml-1">Save 16.7%</span>
+              </button>
+              <button type="button" data-billet-bill="lifetime" onclick="setBilletPricingBilling('lifetime')" class="billet-bill-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold transition-all whitespace-nowrap">
+                Perpetual <span class="text-forge-goldHover text-[10px] ml-1">FOUNDING</span>
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
-            <!-- Billet Plus -->
+            <!-- Billet Free -->
             <div data-spot="billet" class="sf-reveal sf-card-lift sf-spotlight rounded-2xl bg-sf-deep border border-sf-border p-7 flex flex-col justify-between">
-              <div>
-                <div class="font-display font-bold text-xl text-sf-text">Billet Plus</div>
-                <div class="font-mono text-xs text-billet-ice mt-1">3D CAD Core + Windows / Linux / Android</div>
-                <div class="mt-5 font-display font-bold text-3xl text-sf-text">$25<span class="font-mono text-xs text-sf-muted font-normal">/mo</span></div>
-                <div class="font-mono text-xs text-sf-muted mt-1">$250 / 1-Year &bull; $600 Permanent</div>
-                <ul class="mt-6 space-y-2.5 text-sm text-sf-muted">
-                  <li>&#10003; Full parametric 3D solid modeling</li>
-                  <li>&#10003; Full fastener &amp; hardware libraries</li>
-                  <li>&#10003; STEP, IGES, STL &amp; Sheet Metal DXF</li>
-                  <li>&#10003; Bring-Your-Own-Key (BYOK) Gemini AI</li>
-                </ul>
-              </div>
-              <button onclick="addToCart('billet-plus'); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs border border-billet-ice/60 text-sf-text hover:bg-billet-ice hover:text-billet-navy transition-all">
-                Add Billet Plus to Cart
-              </button>
-            </div>
-
-            <!-- Billet Pro -->
-            <div data-spot="billet" class="sf-reveal sf-card-lift sf-spotlight rounded-2xl bg-gradient-to-b from-[#1A2638] to-sf-deep border-2 border-billet-ice p-7 flex flex-col justify-between shadow-xl">
               <div>
                 <div class="flex items-center justify-between gap-2">
-                  <div class="font-display font-bold text-xl text-sf-text">Billet Pro</div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-billet-ice text-billet-navy font-mono text-[10px] font-bold uppercase">POPULAR</span>
+                  <div class="font-display font-bold text-xl text-sf-text">Billet Free</div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sf-card border border-sf-border font-mono text-[10px] font-bold text-sf-muted uppercase">CORE WORKSPACE</span>
                 </div>
-                <div class="font-mono text-xs text-billet-ice mt-1">3D CAM + Lua Macros + 2D Drawings</div>
-                <div class="mt-5 font-display font-bold text-3xl text-billet-ice">$50<span class="font-mono text-xs text-sf-muted font-normal">/mo</span></div>
-                <div class="font-mono text-xs text-billet-iceHover mt-1">$500 / 1-Year &bull; $1,200 Permanent</div>
-                <ul class="mt-6 space-y-2.5 text-sm text-sf-text/95">
-                  <li>&#10003; Everything in Billet Plus</li>
-                  <li>&#10003; Lua Macro System &amp; parametric scripting (v4.5.0+)</li>
-                  <li>&#10003; 2.5D &amp; 3D CNC Milling CAM + G-Code (v4.6.0+)</li>
-                  <li>&#10003; Multi-Sheet 2D Shop Drawings &amp; GD&amp;T</li>
+                <div class="font-mono text-xs text-sf-muted mt-1">Core 3D Parametric Modeling &amp; Viewing Only</div>
+                <div class="mt-5 flex items-baseline gap-2">
+                  <span class="font-display font-bold text-3xl text-sf-text">$0</span>
+                  <span id="billet-free-unit" class="font-mono text-xs text-sf-muted">across all billing views</span>
+                </div>
+                <div class="font-mono text-xs text-sf-muted mt-1.5">No account or license key required &bull; Windows, Linux &amp; Android</div>
+                <ul class="mt-6 space-y-2.5 text-sm text-sf-muted">
+                  <li>&#10003; Core 3D parametric modeling workspace &amp; viewing</li>
+                  <li>&#10003; Local project inspection on desktop &amp; mobile</li>
+                  <li class="text-rose-400/90">&#10005; No file exports (STEP, STL, IGES, DXF, PDF disabled)</li>
+                  <li class="text-sf-muted/70">&#10005; No manufacturing CAM, Lua macros, or custom add-ons</li>
                 </ul>
               </div>
-              <button onclick="addToCart('billet-pro'); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all">
-                Add Billet Pro to Cart
+              <button onclick="openDownloadModal()" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs border border-sf-border text-sf-text hover:border-billet-ice hover:text-billet-ice transition-all">
+                Download Billet Free ($0)
               </button>
             </div>
 
-            <!-- Billet Ultimate -->
-            <div data-spot="billet" class="sf-reveal sf-card-lift sf-spotlight rounded-2xl bg-sf-deep border border-sf-border p-7 flex flex-col justify-between">
+            <!-- Billet Plus -->
+            <div data-spot="billet" class="sf-reveal sf-card-lift sf-spotlight rounded-2xl bg-sf-deep border border-billet-ice/45 p-7 flex flex-col justify-between">
               <div>
-                <div class="font-display font-bold text-xl text-sf-text">Billet Ultimate</div>
-                <div class="font-mono text-xs text-forge-goldHover mt-1">Auto Reverse Engineering + Custom CNC + Automation</div>
-                <div class="mt-5 font-display font-bold text-3xl text-sf-text">$75<span class="font-mono text-xs text-sf-muted font-normal">/mo</span></div>
-                <div class="font-mono text-xs text-sf-muted mt-1">$750 / 1-Year &bull; $1,800 Permanent</div>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="font-display font-bold text-xl text-sf-text">Billet Plus</div>
+                  <span id="billet-plus-badge" class="px-2.5 py-0.5 rounded-full bg-forge-gold/15 border border-forge-gold/50 font-mono text-[10px] font-bold text-forge-goldHover uppercase">Founding Price &middot; 42% OFF</span>
+                </div>
+                <div class="font-mono text-xs text-billet-ice mt-1">Parametric 3D CAD + Assemblies + Exports + Lua 5.4</div>
+                <div id="billet-plus-price-area" class="mt-5">
+                  <div class="flex items-baseline gap-2.5 flex-wrap">
+                    <span class="font-display font-bold text-3xl text-sf-text">$349</span>
+                    <span class="font-mono text-sm text-sf-muted line-through">$600</span>
+                    <span class="font-mono text-xs text-forge-goldHover">Perpetual</span>
+                  </div>
+                  <div class="font-mono text-xs text-sf-muted mt-1.5">Saves $251 (41.8% off $600) &bull; $20/mo or $200/yr (Save $40/yr)</div>
+                </div>
                 <ul class="mt-6 space-y-2.5 text-sm text-sf-muted">
-                  <li>&#10003; Everything in Billet Pro</li>
-                  <li>&#10003; Advanced Lua Macro pipelines &amp; batch automation</li>
-                  <li>&#10003; Auto Reverse Engineering (STEP/STL &rarr; Sketches)</li>
-                  <li>&#10003; Custom CNC Post-Processors &amp; Interference Checks</li>
+                  <li>&#10003; Full parametric 3D CAD modeling &amp; feature tree</li>
+                  <li>&#10003; Multi-part assemblies &amp; mate-driven physics</li>
+                  <li>&#10003; Full CAD/mesh exports (STEP, STL, IGES, DXF, PDF)</li>
+                  <li>&#10003; Native Lua 5.4 macro scripting (v4.5.0+)</li>
+                  <li>&#10003; AI-integrated modeling (Gemma 4 via BYOK)</li>
                 </ul>
-                <p class="mt-3 font-mono text-[11px] text-sf-muted/80">Cross-platform Ed25519 key activates 100% offline on Windows, Linux (.AppImage), and Android.</p>
               </div>
-              <button onclick="addToCart('billet-ultimate'); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs border border-billet-ice/60 text-sf-text hover:bg-billet-ice hover:text-billet-navy transition-all">
-                Add Billet Ultimate to Cart
+              <button id="billet-plus-cta" onclick="addToCart('billet-plus', state.billetBilling); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs border border-billet-ice/60 text-sf-text hover:bg-billet-ice hover:text-billet-navy transition-all">
+                Add Billet Plus ($349 Perpetual)
               </button>
+            </div>
+
+            <!-- Billet Pro (Complete Engineering & Manufacturing Tier) -->
+            <div data-spot="billet" class="sf-reveal sf-card-lift sf-spotlight rounded-2xl bg-gradient-to-b from-[#1A2638] to-sf-deep border-2 border-billet-ice p-7 flex flex-col justify-between shadow-xl">
+              <div>
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2">
+                    <div class="font-display font-bold text-xl text-sf-text">Billet Pro</div>
+                    <span class="px-2 py-0.5 rounded-full bg-billet-ice text-billet-navy font-mono text-[10px] font-bold uppercase">COMPLETE</span>
+                  </div>
+                  <span id="billet-pro-badge" class="px-2.5 py-0.5 rounded-full bg-forge-gold/20 border border-forge-gold/60 font-mono text-[10px] font-bold text-forge-goldHover uppercase">Founding Price &middot; 40% OFF</span>
+                </div>
+                <div class="font-mono text-xs text-billet-ice mt-1">Complete Engineering &amp; Manufacturing Tier (2.5&times; Plus)</div>
+                <div id="billet-pro-price-area" class="mt-5">
+                  <div class="flex items-baseline gap-2.5 flex-wrap">
+                    <span class="font-display font-bold text-3xl text-billet-ice">$899</span>
+                    <span class="font-mono text-sm text-sf-muted line-through">$1,500</span>
+                    <span class="font-mono text-xs text-forge-goldHover">Perpetual</span>
+                  </div>
+                  <div class="font-mono text-xs text-billet-iceHover mt-1.5">Saves $601 (40.1% off $1,500) &bull; $50/mo or $500/yr (Save $100/yr)</div>
+                </div>
+                <ul class="mt-6 space-y-2.5 text-sm text-sf-text/95">
+                  <li>&#10003; Everything in Billet Plus</li>
+                  <li>&#10003; 3D CAM system (milling, lathe &amp; multi-axis toolpaths)</li>
+                  <li>&#10003; Reverse Engineering pipeline access (scan/mesh-to-CAD)</li>
+                  <li>&#10003; Custom hardware &amp; component catalogs</li>
+                  <li>&#10003; Multi-sheet 2D GD&amp;T shop drawings &amp; custom CNC posts</li>
+                </ul>
+                <p class="mt-3 font-mono text-[11px] text-sf-muted/85">Cross-platform Ed25519 key activates 100% offline on Windows, Linux (.AppImage), and Android.</p>
+              </div>
+              <button id="billet-pro-cta" onclick="addToCart('billet-pro', state.billetBilling); navigate('checkout')" class="mt-7 w-full py-3 rounded-xl font-display font-bold uppercase tracking-wider text-xs bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all">
+                Add Billet Pro ($899 Perpetual)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Tier Feature Comparison Matrix -->
+          <div id="billet-comparison-matrix" data-spot="billet" class="sf-reveal sf-spotlight mt-12 rounded-2xl bg-sf-deep border border-sf-border shadow-xl overflow-hidden">
+            <div class="px-6 py-4 bg-sf-card/70 border-b border-sf-border flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-billet-ice">// Tier Comparison Matrix</p>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-sf-text">Free vs. Plus vs. Pro Capabilities</h3>
+              </div>
+              <span class="font-mono text-[11px] text-sf-muted">All plans run 100% offline on Windows, Linux &amp; Android</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[640px]">
+                <thead>
+                  <tr class="border-b border-sf-border font-mono text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-6 text-sf-muted font-semibold w-[40%]">Capability / License</th>
+                    <th class="py-3.5 px-5 text-sf-text font-semibold w-[18%]">Free ($0)</th>
+                    <th class="py-3.5 px-5 text-billet-iceHover font-semibold w-[20%]">Plus</th>
+                    <th class="py-3.5 px-5 text-billet-ice font-bold w-[22%] bg-billet-ice/[0.06]">Pro (Complete)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-sf-border/70 text-xs sm:text-sm">
+                  <tr>
+                    <td class="py-3 px-6 font-medium text-sf-text">Monthly / Annual Pricing</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted">$0</td>
+                    <td class="py-3 px-5 font-mono text-sf-text">$20/mo &bull; $200/yr <span class="text-emerald-400 text-[11px]">(Save $40/yr)</span></td>
+                    <td class="py-3 px-5 font-mono text-sf-text bg-billet-ice/[0.06]">$50/mo &bull; $500/yr <span class="text-emerald-400 text-[11px]">(Save $100/yr)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 font-medium text-sf-text">Founding Perpetual License</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted">$0</td>
+                    <td class="py-3 px-5 font-mono"><strong class="text-sf-text">$349</strong> <span class="line-through text-sf-muted text-xs">$600</span> <span class="text-forge-goldHover text-[11px]">(42% OFF)</span></td>
+                    <td class="py-3 px-5 font-mono bg-billet-ice/[0.06]"><strong class="text-billet-ice">$899</strong> <span class="line-through text-sf-muted text-xs">$1,500</span> <span class="text-forge-goldHover text-[11px]">(40% OFF)</span></td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">Core 3D Parametric Modeling &amp; Viewing</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400">&#10003; Core Only</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400">&#10003; Full CAD</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400 bg-billet-ice/[0.06]">&#10003; Full CAD</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">Assemblies &amp; Mate-Driven Physics</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400">&#10003; Included</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400 bg-billet-ice/[0.06]">&#10003; Included</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">CAD &amp; Mesh File Exports (STEP, STL, IGES, DXF)</td>
+                    <td class="py-3 px-5 font-mono text-rose-400">&#10005; No Exports</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400">&#10003; Full Exports</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400 bg-billet-ice/[0.06]">&#10003; Full Exports</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">Native Lua 5.4 Macro Scripting</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400">&#10003; Included</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400 bg-billet-ice/[0.06]">&#10003; Included</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">AI-Integrated Modeling (Gemma 4 via BYOK)</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400">&#10003; Included</td>
+                    <td class="py-3 px-5 font-mono text-emerald-400 bg-billet-ice/[0.06]">&#10003; Included</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">3D CAM System (Milling, Lathe &amp; Multi-Axis)</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-billet-ice bg-billet-ice/[0.06]">&#10003; Full 3D CAM + G-Code</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">Reverse Engineering Pipeline (Scan/Mesh-to-CAD)</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-billet-ice bg-billet-ice/[0.06]">&#10003; Included</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 px-6 text-sf-text">Custom Hardware Catalogs &amp; Advanced Mfg Tools</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-sf-muted/60">&#10005; Disabled</td>
+                    <td class="py-3 px-5 font-mono text-billet-ice bg-billet-ice/[0.06]">&#10003; Included + 2D GD&amp;T</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2159,19 +2285,24 @@
           <div class="lg:col-span-7 space-y-6">
             <div data-spot="forge" class="sf-reveal sf-spotlight rounded-2xl bg-sf-card border border-sf-border p-6 space-y-5">
               <div>
-                <h2 class="font-display font-bold text-base text-billet-ice mb-3">Billet Licenses (Available Now)</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                  <h2 class="font-display font-bold text-base text-billet-ice">Billet Licenses (Available Now)</h2>
+                  <span class="font-mono text-[11px] text-sf-muted">Free ($0) needs no license &bull; <button type="button" onclick="openDownloadModal()" class="text-billet-ice hover:underline">Download Free</button></span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button onclick="addToCart('billet-plus')" class="p-3.5 rounded-xl bg-sf-deep border border-sf-border hover:border-billet-ice text-left transition-colors">
-                    <div class="font-display font-bold text-xs text-sf-text">Billet Plus</div>
-                    <div class="font-mono text-[11px] text-billet-ice mt-1">$25/mo &bull; $250/yr &bull; $600</div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-display font-bold text-xs text-sf-text">Billet Plus</span>
+                      <span class="px-1.5 py-0.5 rounded bg-forge-gold/15 text-forge-goldHover font-mono text-[9px] font-bold">42% OFF PERPETUAL</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-billet-ice mt-1">$20/mo &bull; $200/yr &bull; $349 Perpetual <span class="line-through text-sf-muted">$600</span></div>
                   </button>
-                  <button onclick="addToCart('billet-pro')" class="p-3.5 rounded-xl bg-sf-deep border border-billet-ice/45 hover:border-billet-ice text-left transition-colors">
-                    <div class="font-display font-bold text-xs text-sf-text">Billet Pro</div>
-                    <div class="font-mono text-[11px] text-billet-ice mt-1">$50/mo &bull; $500/yr &bull; $1,200</div>
-                  </button>
-                  <button onclick="addToCart('billet-ultimate')" class="p-3.5 rounded-xl bg-sf-deep border border-sf-border hover:border-billet-ice text-left transition-colors">
-                    <div class="font-display font-bold text-xs text-sf-text">Billet Ultimate</div>
-                    <div class="font-mono text-[11px] text-billet-ice mt-1">$75/mo &bull; $750/yr &bull; $1,800</div>
+                  <button onclick="addToCart('billet-pro')" class="p-3.5 rounded-xl bg-sf-deep border border-billet-ice/55 hover:border-billet-ice text-left transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-display font-bold text-xs text-sf-text">Billet Pro (Complete Tier)</span>
+                      <span class="px-1.5 py-0.5 rounded bg-forge-gold/15 text-forge-goldHover font-mono text-[9px] font-bold">40% OFF PERPETUAL</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-billet-ice mt-1">$50/mo &bull; $500/yr &bull; $899 Perpetual <span class="line-through text-sf-muted">$1,500</span></div>
                   </button>
                 </div>
               </div>
@@ -2231,8 +2362,8 @@
                 <label class="block font-mono text-xs uppercase tracking-wider text-sf-muted mb-2">License Term</label>
                 <div class="grid grid-cols-3 gap-2">
                   <button type="button" id="chk-bill-monthly" onclick="setCheckoutBilling('monthly')" class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold">Monthly</button>
-                  <button type="button" id="chk-bill-annual" onclick="setCheckoutBilling('annual')" class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold">1-Year</button>
-                  <button type="button" id="chk-bill-lifetime" onclick="setCheckoutBilling('lifetime')" class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold">Permanent</button>
+                  <button type="button" id="chk-bill-annual" onclick="setCheckoutBilling('annual')" class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold">Annual</button>
+                  <button type="button" id="chk-bill-lifetime" onclick="setCheckoutBilling('lifetime')" class="py-2 px-2 rounded-xl border font-mono text-xs font-semibold">Perpetual</button>
                 </div>
                 <p id="chk-preorder-note" class="hidden mt-2 font-mono text-[11px] text-forge-goldHover">
                   Pre-orders apply to 1-Year and Permanent licenses only.
@@ -2342,7 +2473,7 @@
 
       <div class="p-6 space-y-4 overflow-y-auto">
         <p class="text-sm text-sf-muted leading-relaxed">
-          Install Billet on Windows Desktop, Linux, or Android directly from <a href="https://github.com/klaypoppe78-Proto/siliconforge-releases" target="_blank" rel="noopener noreferrer" class="text-billet-ice hover:underline font-mono text-xs">klaypoppe78-Proto/siliconforge-releases</a>. Enter your Ed25519 license key in <strong class="text-sf-text">Settings</strong> after installation to unlock Plus, Pro, or Ultimate features offline.
+          Install Billet on Windows Desktop, Linux, or Android directly from <a href="https://github.com/klaypoppe78-Proto/siliconforge-releases" target="_blank" rel="noopener noreferrer" class="text-billet-ice hover:underline font-mono text-xs">klaypoppe78-Proto/siliconforge-releases</a>. Enter your Ed25519 license key in <strong class="text-sf-text">Settings</strong> after installation to unlock Plus or Pro features offline (Free requires no key).
         </p>
 
         <!-- Live Latest Release Banner -->
@@ -2479,15 +2610,15 @@
 
     // 2. Paste your Stripe Payment Links (with Google Pay enabled) here:
     const CHECKOUT_LINKS = {
-      'billet-plus_monthly': 'https://buy.stripe.com/fZubJ25YWcYL4337jA3F60l',
-      'billet-plus_annual': 'https://buy.stripe.com/7sY6oI1IG2k76bb7jA3F60m',
-      'billet-plus_lifetime': 'https://buy.stripe.com/bJeaEY2MK5wj577bzQ3F60n',
+      // Billet Plus ($20/mo, $200/yr, $349 Founding Perpetual):
+      'billet-plus_monthly': 'https://buy.stripe.com/3cI14oevs9Mz433dHY3F60G',
+      'billet-plus_annual': 'https://buy.stripe.com/eVqaEY7309MzgPP1Zg3F60H',
+      'billet-plus_lifetime': 'https://buy.stripe.com/5kQ5kEfzw9Mz7ff1Zg3F60I',
+      // Billet Pro ($50/mo, $500/yr, $899 Founding Perpetual):
       'billet-pro_monthly': 'https://buy.stripe.com/aFa14o0ECbUH1UVdHY3F60o',
       'billet-pro_annual': 'https://buy.stripe.com/fZubJ20ECbUHarrfQ63F60p',
-      'billet-pro_lifetime': 'https://buy.stripe.com/bJe14o2MK6An8jjbzQ3F60q',
-      'billet-ultimate_monthly': 'https://buy.stripe.com/eVq00k874bUH9nn7jA3F60r',
-      'billet-ultimate_annual': 'https://buy.stripe.com/28EfZievs6An7ffbzQ3F60s',
-      'billet-ultimate_lifetime': 'https://buy.stripe.com/14AfZidro6Anbvv9rI3F60t',
+      'billet-pro_lifetime': 'https://buy.stripe.com/28EbJ25YW8IvczzavM3F60J',
+      // Timber & Manifold Founding Pre-Orders:
       'timber-plus-preorder_annual': 'https://buy.stripe.com/fZu28safcaQDgPP6fw3F60u',
       'timber-plus-preorder_lifetime': 'https://buy.stripe.com/9B614o4US0bZczz7jA3F60v',
       'timber-pro-preorder_annual': 'https://buy.stripe.com/cNi00kgDA4sf1UV7jA3F60w',
@@ -2590,21 +2721,31 @@
       }
     }
 
+    // Backward-compatible tier mapping: consolidated legacy top tier resolves cleanly to billet-pro.
+    const LEGACY_TIER_ALIAS = {
+      'plus': 'billet-plus',
+      'pro': 'billet-pro',
+      'billet-ultimate': 'billet-pro',
+      'ultimate': 'billet-pro',
+      'suite_pro': 'billet-pro',
+      'suite_ultimate': 'billet-pro',
+    };
+
+    function normalizeProductId(rawId) {
+      const key = String(rawId || '').trim().toLowerCase();
+      return LEGACY_TIER_ALIAS[key] || rawId;
+    }
+
     const PRODUCTS = {
       'billet-plus': {
         name: 'Billet Plus',
         preorderOnly: false,
-        prices: { monthly: 25, annual: 250, lifetime: 600 }
+        prices: { monthly: 20, annual: 200, lifetime: 349 }
       },
       'billet-pro': {
         name: 'Billet Pro',
         preorderOnly: false,
-        prices: { monthly: 50, annual: 500, lifetime: 1200 }
-      },
-      'billet-ultimate': {
-        name: 'Billet Ultimate',
-        preorderOnly: false,
-        prices: { monthly: 75, annual: 750, lifetime: 1800 }
+        prices: { monthly: 50, annual: 500, lifetime: 899 }
       },
       'timber-plus-preorder': {
         name: 'Timber Plus (25% Off Pre-Order)',
@@ -2641,9 +2782,10 @@
     const state = {
       route: 'home',
       billetTab: 'parametric',
+      billetBilling: 'lifetime',
       material: 'al6061',
       camController: 'haas',
-      checkoutBilling: 'monthly',
+      checkoutBilling: 'lifetime',
       cart: []
     };
 
@@ -2902,15 +3044,86 @@
       }
     }
 
-    // Cart & Checkout
+    // Billet Pricing Toggle & Cart / Checkout
+    const BILLET_PRICING_VIEWS = {
+      monthly: {
+        freeUnit: '/mo across all billing views',
+        plusBadge: 'Monthly Billing',
+        plusBadgeCls: 'px-2.5 py-0.5 rounded-full bg-billet-ice/15 border border-billet-ice/40 font-mono text-[10px] font-bold text-billet-iceHover uppercase',
+        plusPriceHtml: `<div class="flex items-baseline gap-2"><span class="font-display font-bold text-3xl text-sf-text">$20</span><span class="font-mono text-xs text-sf-muted">/mo</span></div><div class="font-mono text-xs text-sf-muted mt-1.5">Or $200/yr (Save $40/yr &bull; 16.7% off) &bull; Founding Perpetual $349 <span class="line-through">$600</span></div>`,
+        plusCta: 'Add Billet Plus ($20/mo)',
+        proBadge: 'Monthly Billing',
+        proBadgeCls: 'px-2.5 py-0.5 rounded-full bg-billet-ice/15 border border-billet-ice/40 font-mono text-[10px] font-bold text-billet-iceHover uppercase',
+        proPriceHtml: `<div class="flex items-baseline gap-2"><span class="font-display font-bold text-3xl text-billet-ice">$50</span><span class="font-mono text-xs text-sf-muted">/mo</span></div><div class="font-mono text-xs text-billet-iceHover mt-1.5">Or $500/yr (Save $100/yr &bull; 16.7% off) &bull; Founding Perpetual $899 <span class="line-through">$1,500</span></div>`,
+        proCta: 'Add Billet Pro ($50/mo)'
+      },
+      annual: {
+        freeUnit: '/yr across all billing views',
+        plusBadge: 'Save $40/yr \u00B7 16.7% off',
+        plusBadgeCls: 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/45 font-mono text-[10px] font-bold text-emerald-400 uppercase',
+        plusPriceHtml: `<div class="flex items-baseline gap-2.5 flex-wrap"><span class="font-display font-bold text-3xl text-sf-text">$200</span><span class="font-mono text-xs text-sf-muted">/yr</span><span class="font-mono text-xs text-emerald-400">Save $40/yr (16.7% off)</span></div><div class="font-mono text-xs text-sf-muted mt-1.5">$16.67/mo effective &bull; Founding Perpetual $349 (reg. $600 &mdash; 42% OFF)</div>`,
+        plusCta: 'Add Billet Plus ($200/yr)',
+        proBadge: 'Save $100/yr \u00B7 16.7% off',
+        proBadgeCls: 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/45 font-mono text-[10px] font-bold text-emerald-400 uppercase',
+        proPriceHtml: `<div class="flex items-baseline gap-2.5 flex-wrap"><span class="font-display font-bold text-3xl text-billet-ice">$500</span><span class="font-mono text-xs text-sf-muted">/yr</span><span class="font-mono text-xs text-emerald-400">Save $100/yr (16.7% off)</span></div><div class="font-mono text-xs text-billet-iceHover mt-1.5">$41.67/mo effective &bull; Founding Perpetual $899 (reg. $1,500 &mdash; 40% OFF)</div>`,
+        proCta: 'Add Billet Pro ($500/yr)'
+      },
+      lifetime: {
+        freeUnit: 'across all billing views',
+        plusBadge: 'Founding Price \u00B7 42% OFF',
+        plusBadgeCls: 'px-2.5 py-0.5 rounded-full bg-forge-gold/15 border border-forge-gold/50 font-mono text-[10px] font-bold text-forge-goldHover uppercase',
+        plusPriceHtml: `<div class="flex items-baseline gap-2.5 flex-wrap"><span class="font-display font-bold text-3xl text-sf-text">$349</span><span class="font-mono text-sm text-sf-muted line-through">$600</span><span class="font-mono text-xs text-forge-goldHover">Perpetual</span></div><div class="font-mono text-xs text-sf-muted mt-1.5">Saves $251 (41.8% off $600) &bull; $20/mo or $200/yr (Save $40/yr)</div>`,
+        plusCta: 'Add Billet Plus ($349 Perpetual)',
+        proBadge: 'Founding Price \u00B7 40% OFF',
+        proBadgeCls: 'px-2.5 py-0.5 rounded-full bg-forge-gold/20 border border-forge-gold/60 font-mono text-[10px] font-bold text-forge-goldHover uppercase',
+        proPriceHtml: `<div class="flex items-baseline gap-2.5 flex-wrap"><span class="font-display font-bold text-3xl text-billet-ice">$899</span><span class="font-mono text-sm text-sf-muted line-through">$1,500</span><span class="font-mono text-xs text-forge-goldHover">Perpetual</span></div><div class="font-mono text-xs text-billet-iceHover mt-1.5">Saves $601 (40.1% off $1,500) &bull; $50/mo or $500/yr (Save $100/yr)</div>`,
+        proCta: 'Add Billet Pro ($899 Perpetual)'
+      }
+    };
+
+    function setBilletPricingBilling(mode) {
+      const normalized = mode === 'perpetual' ? 'lifetime' : (BILLET_PRICING_VIEWS[mode] ? mode : 'lifetime');
+      state.billetBilling = normalized;
+      const view = BILLET_PRICING_VIEWS[normalized];
+
+      document.querySelectorAll('.billet-bill-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-billet-bill') === normalized;
+        btn.className = active
+          ? 'billet-bill-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold transition-all whitespace-nowrap bg-billet-ice text-billet-navy shadow-md shadow-billet-ice/20'
+          : 'billet-bill-btn px-3.5 py-2 rounded-lg font-mono text-xs font-semibold transition-all whitespace-nowrap text-sf-muted hover:text-sf-text';
+      });
+
+      const freeUnit = document.getElementById('billet-free-unit');
+      const plusBadge = document.getElementById('billet-plus-badge');
+      const plusArea = document.getElementById('billet-plus-price-area');
+      const plusCta = document.getElementById('billet-plus-cta');
+      const proBadge = document.getElementById('billet-pro-badge');
+      const proArea = document.getElementById('billet-pro-price-area');
+      const proCta = document.getElementById('billet-pro-cta');
+
+      if (freeUnit) freeUnit.textContent = view.freeUnit;
+      if (plusBadge) { plusBadge.textContent = view.plusBadge; plusBadge.className = view.plusBadgeCls; }
+      if (plusArea) plusArea.innerHTML = view.plusPriceHtml;
+      if (plusCta) plusCta.textContent = view.plusCta;
+      if (proBadge) { proBadge.textContent = view.proBadge; proBadge.className = view.proBadgeCls; }
+      if (proArea) proArea.innerHTML = view.proPriceHtml;
+      if (proCta) proCta.textContent = view.proCta;
+    }
+
     function cartHasPreorder() {
       return state.cart.some((item) => PRODUCTS[item.id]?.preorderOnly);
     }
 
-    function addToCart(productId, preferredBilling) {
+    function addToCart(rawProductId, preferredBilling) {
+      const productId = normalizeProductId(rawProductId);
+      if (productId === 'free' || productId === 'billet-free') {
+        openDownloadModal();
+        return;
+      }
       const prod = PRODUCTS[productId];
       if (!prod) return;
 
+      const normalizedBilling = preferredBilling === 'perpetual' ? 'lifetime' : preferredBilling;
       const existing = state.cart.find((item) => item.id === productId);
       if (existing) {
         existing.qty += 1;
@@ -2918,8 +3131,8 @@
         state.cart.push({ id: productId, qty: 1 });
       }
 
-      if (preferredBilling && (preferredBilling !== 'monthly' || !cartHasPreorder())) {
-        state.checkoutBilling = preferredBilling;
+      if (normalizedBilling && (normalizedBilling !== 'monthly' || !cartHasPreorder())) {
+        state.checkoutBilling = normalizedBilling;
       } else if (cartHasPreorder() && state.checkoutBilling === 'monthly') {
         state.checkoutBilling = 'annual';
       }
@@ -3006,7 +3219,7 @@
       }
 
       let total = 0;
-      const suffix = state.checkoutBilling === 'monthly' ? '/mo' : state.checkoutBilling === 'annual' ? ' (1-Year)' : ' (Permanent)';
+      const suffix = state.checkoutBilling === 'monthly' ? '/mo' : state.checkoutBilling === 'annual' ? ' (Annual)' : ' (Perpetual)';
 
       container.innerHTML = state.cart.map((item) => {
         const prod = PRODUCTS[item.id];
@@ -3054,7 +3267,7 @@
 
       const email = document.getElementById('chk-email')?.value.trim() || '';
       const platform = document.querySelector('input[name="chk-platform"]:checked')?.value || 'Windows Desktop';
-      const termLabel = state.checkoutBilling === 'monthly' ? 'Monthly' : state.checkoutBilling === 'annual' ? '1-Year' : 'Permanent';
+      const termLabel = state.checkoutBilling === 'monthly' ? 'Monthly' : state.checkoutBilling === 'annual' ? 'Annual' : 'Perpetual';
       const summary = state.cart.map((i) => `${PRODUCTS[i.id].name} x${i.qty}`).join(', ');
       if (statusBox) {
         statusBox.classList.remove('hidden');
@@ -3454,9 +3667,26 @@
       setParametricMaterial('al6061');
       setCamController('haas');
       setBilletWorkbench('parametric');
-      setCheckoutBilling('monthly');
+      setBilletPricingBilling('lifetime');
+      setCheckoutBilling('lifetime');
       initHeroCardInteractions();
       initCardSpotlights();
+
+      const params = new URLSearchParams(window.location.search);
+      const qTier = params.get('tier');
+      const qCycle = (params.get('cycle') || '').toLowerCase();
+      if (qTier) {
+        const normalizedTier = normalizeProductId(qTier);
+        const mappedCycle = qCycle === 'perpetual' ? 'lifetime' : qCycle;
+        if (normalizedTier === 'free' || normalizedTier === 'billet-free') {
+          navigate('billet', false);
+          scrollToElement('billet-pricing-section');
+        } else if (PRODUCTS[normalizedTier]) {
+          addToCart(normalizedTier, mappedCycle || 'lifetime');
+          navigate('checkout', false);
+          return;
+        }
+      }
 
       const initialHash = window.location.hash.replace('#', '').toLowerCase();
       navigate(ROUTES.includes(initialHash) ? initialHash : 'home', false);
