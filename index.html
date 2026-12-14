@@ -592,7 +592,9 @@
     }
 
     /* High-contrast billing toggle pill tags across active/inactive states */
-    .billet-bill-btn .bill-tag {
+    .billet-bill-btn .bill-tag,
+    .timber-bill-btn .bill-tag,
+    .manifold-bill-btn .bill-tag {
       display: inline-block;
       padding: 1px 6px;
       border-radius: 9999px;
@@ -602,16 +604,22 @@
       margin-left: 4px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .billet-bill-btn:not(.is-active) .bill-tag-annual {
+    .billet-bill-btn:not(.is-active) .bill-tag-annual,
+    .timber-bill-btn:not(.is-active) .bill-tag-annual,
+    .manifold-bill-btn:not(.is-active) .bill-tag-annual {
       background: rgba(16, 185, 129, 0.14);
       color: #34D399;
     }
-    .billet-bill-btn:not(.is-active) .bill-tag-founding {
+    .billet-bill-btn:not(.is-active) .bill-tag-founding,
+    .timber-bill-btn:not(.is-active) .bill-tag-founding,
+    .manifold-bill-btn:not(.is-active) .bill-tag-founding {
       background: rgba(217, 138, 43, 0.16);
       color: #E89E3C;
     }
-    .billet-bill-btn.is-active .bill-tag {
-      background: rgba(17, 25, 39, 0.16);
+    .billet-bill-btn.is-active .bill-tag,
+    .timber-bill-btn.is-active .bill-tag,
+    .manifold-bill-btn.is-active .bill-tag {
+      background: rgba(17, 25, 39, 0.18);
       color: #111927;
     }
 
@@ -938,11 +946,11 @@
       </button>
       <button onclick="navigate('timber'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-timber-cedar flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
-        Timber — 1-Year &amp; Permanent Pre-Order (25% Off)
+        Timber — Architectural Studio (Founding Pre-Order)
       </button>
       <button onclick="navigate('manifold'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-manifold-cyan flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0"><use href="#logo-manifold-octagon"></use></svg>
-        Manifold — 1-Year &amp; Permanent Pre-Order (25% Off)
+        Manifold — Piping &amp; Plant Layout (Founding Pre-Order)
       </button>
       <button onclick="navigate('about'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-forge-gold">
         About — Mission &amp; Midwest Roots
@@ -1017,7 +1025,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)] shrink-0"></span>
               <span>Billet <span class="text-billet-ice font-semibold" data-billet-version>v4.6.7</span> Shipping</span>
               <span class="text-sf-border" aria-hidden="true">|</span>
-              <span class="text-forge-goldHover">Timber &amp; Manifold 25% Off</span>
+              <span class="text-forge-goldHover">Founding Perpetual Licensing Live</span>
             </button>
           </div>
 
@@ -1038,12 +1046,12 @@
             <button onclick="navigate('timber')" class="hero-stagger hero-stagger-5 w-full sm:w-auto px-5 py-3.5 rounded-xl font-sans font-semibold text-sm bg-sf-card/80 text-sf-text border border-white/[0.1] hover:border-timber-cedar/80 hover:bg-timber-forest/40 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
               <span>Timber</span>
-              <span class="font-mono text-[11px] text-timber-brass">25% Off</span>
+              <span class="font-mono text-[11px] text-timber-brass">Founding</span>
             </button>
             <button onclick="navigate('manifold')" class="hero-stagger hero-stagger-6 w-full sm:w-auto px-5 py-3.5 rounded-xl font-sans font-semibold text-sm bg-sf-card/80 text-sf-text border border-white/[0.1] hover:border-manifold-cyan/70 hover:bg-manifold-cyan/[0.08] transition-all flex items-center justify-center gap-2 whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0"><use href="#logo-manifold-octagon"></use></svg>
               <span>Manifold</span>
-              <span class="font-mono text-[11px] text-manifold-cyan">25% Off</span>
+              <span class="font-mono text-[11px] text-manifold-cyan">Founding</span>
             </button>
           </div>
 
@@ -1120,7 +1128,7 @@
               <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.07]">
                 <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-timber-brass">
                   <span class="w-1.5 h-1.5 rounded-full bg-timber-brass"></span>
-                  25% Off Pre-Order
+                  Founding Pre-Order
                 </span>
                 <span class="font-mono text-[10px] text-sf-muted">Win &middot; Linux &middot; Android</span>
               </div>
@@ -1140,15 +1148,15 @@
 
             <div>
               <div class="pt-4 mb-4 border-t border-white/[0.07] flex items-baseline justify-between gap-2 font-mono text-xs tabular-nums">
-                <span class="text-sf-muted">1-Year from $187.50</span>
-                <span class="text-timber-brass font-semibold">Permanent $450</span>
+                <span class="text-sf-muted">Free ($0) &middot; Plus $20/mo</span>
+                <span class="text-timber-brass font-semibold">Perpetual $349</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <button onclick="event.stopPropagation(); navigate('timber')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-sf-deep/90 border border-white/[0.12] text-sf-text hover:border-timber-brass hover:text-timber-brass transition-all">
                   Details
                 </button>
-                <button onclick="event.stopPropagation(); addToCart('timber-pro-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-timber-cedar text-sf-deep hover:bg-timber-brass transition-all">
-                  Pre-Order
+                <button onclick="event.stopPropagation(); addToCart('timber-pro', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-timber-cedar text-sf-deep hover:bg-timber-brass transition-all">
+                  Buy License
                 </button>
               </div>
             </div>
@@ -1160,7 +1168,7 @@
               <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.07]">
                 <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-manifold-cyan">
                   <span class="w-1.5 h-1.5 rounded-full bg-manifold-cyan"></span>
-                  25% Off Pre-Order
+                  Founding Pre-Order
                 </span>
                 <span class="font-mono text-[10px] text-sf-muted">Win &middot; Linux &middot; Android</span>
               </div>
@@ -1180,15 +1188,15 @@
 
             <div>
               <div class="pt-4 mb-4 border-t border-white/[0.07] flex items-baseline justify-between gap-2 font-mono text-xs tabular-nums">
-                <span class="text-sf-muted">1-Year from $187.50</span>
-                <span class="text-manifold-cyan font-semibold">Permanent $450</span>
+                <span class="text-sf-muted">Free ($0) &middot; Plus $20/mo</span>
+                <span class="text-manifold-cyan font-semibold">Perpetual $349</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <button onclick="event.stopPropagation(); navigate('manifold')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-sf-deep/90 border border-white/[0.12] text-sf-text hover:border-manifold-cyan hover:text-manifold-cyan transition-all">
                   Details
                 </button>
-                <button onclick="event.stopPropagation(); addToCart('manifold-pro-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-manifold-cyan text-sf-deep hover:bg-manifold-cyanHover transition-all">
-                  Pre-Order
+                <button onclick="event.stopPropagation(); addToCart('manifold-pro', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-manifold-cyan text-sf-deep hover:bg-manifold-cyanHover transition-all">
+                  Buy License
                 </button>
               </div>
             </div>
@@ -1847,7 +1855,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAGE 3: TIMBER DEDICATED PAGE (#timber) — 25% OFF PRE-ORDER         -->
+    <!-- PAGE 3: TIMBER DEDICATED PAGE (#timber) — FOUNDING PRE-ORDER        -->
     <!-- =================================================================== -->
     <section id="view-timber" class="route-view">
       <div class="relative overflow-hidden grid-timber bg-sf-deep border-b border-sf-border">
@@ -1878,14 +1886,14 @@
 
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-timber-forest/80 border border-timber-cedar/45 font-mono text-[11px] font-semibold text-timber-brass uppercase tracking-wider mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-timber-brass"></span>
-                Active Development &middot; 25% Off Founding Pre-Order
+                Active Development &middot; Founding Perpetual Pricing Live
               </span>
 
               <h1 class="font-sans font-bold tracking-[-0.03em] text-3xl sm:text-5xl text-[#F1EFEA] leading-[1.08]">
                 2D/3D Architectural, Structural &amp; <span class="text-timber-brass">Construction Studio</span>
               </h1>
               <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed">
-                Architectural, post-frame, residential, and commercial building design across Windows, Linux, and Android. Lock in <strong class="text-sf-text font-medium">25% off</strong> a 1-Year or Permanent license before public release — backed by our <button onclick="navigate('policies')" class="text-timber-brass hover:underline">100% anytime pre-order refund guarantee</button>.
+                Architectural, post-frame, residential, and commercial building design across Windows, Linux, and Android. Lock in <strong class="text-sf-text font-medium">Founding Perpetual pricing</strong> (up to 42% off) or choose Monthly / Annual plans — backed by our <button onclick="navigate('policies')" class="text-timber-brass hover:underline">100% anytime pre-order refund guarantee</button>.
               </p>
             </div>
           </div>
@@ -1944,111 +1952,230 @@
           </div>
         </div>
 
-        <!-- 25% Off Timber Pre-Order Tiers (1-Year & Permanent Only) -->
-        <div>
-          <div class="mb-8">
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-timber-brass mb-2">Founding Pre-Order &middot; Save 25%</p>
-            <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-3xl text-sf-text">Pre-Order Timber at 25% Off Launch Pricing</h2>
+        <!-- Timber 3-Tier Pricing & Comparison Matrix Section (Matches Billet) -->
+        <div id="timber-pricing-section" class="pt-4">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-timber-brass mb-2">Timber Licensing</p>
+              <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-4xl text-sf-text">Simple, Offline-First Pricing.</h2>
+              <p class="mt-2.5 text-sm sm:text-base text-sf-muted max-w-2xl leading-relaxed">
+                Identical 3-tier pricing to Billet — purchase with your Google email for 3-PC automatic activation and 100% offline use at launch, backed by our <button onclick="navigate('policies')" class="text-timber-brass hover:underline">100% anytime pre-order refund guarantee</button>.
+              </p>
+            </div>
+
+            <!-- Billing Cycle Toggle -->
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-sf-deep border border-white/[0.09] shrink-0 self-start lg:self-end" role="group" aria-label="Timber Billing Cycle">
+              <button type="button" data-timber-bill="monthly" onclick="setTimberPricingBilling('monthly')" class="timber-bill-btn px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap">
+                Monthly
+              </button>
+              <button type="button" data-timber-bill="annual" onclick="setTimberPricingBilling('annual')" class="timber-bill-btn px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap">
+                Annual <span class="bill-tag bill-tag-annual font-mono">-16.7%</span>
+              </button>
+              <button type="button" data-timber-bill="lifetime" onclick="setTimberPricingBilling('lifetime')" class="timber-bill-btn is-active px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap bg-timber-cedar text-sf-deep shadow-md shadow-timber-cedar/20">
+                Perpetual <span class="bill-tag bill-tag-founding font-mono">Founding</span>
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-            <!-- Timber Plus Pre-Order -->
-            <div data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-card border border-white/[0.09] p-7 flex flex-col justify-between">
+            <!-- Timber Free -->
+            <div data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-deep border border-white/[0.09] p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 min-h-[28px]">
+                  <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Timber Free</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.09] font-mono text-[10px] font-semibold text-sf-muted uppercase whitespace-nowrap">Core Workspace</span>
+                </div>
+                <p class="text-xs text-sf-muted mt-1.5 min-h-[18px]">Core 2D/3D architectural modeling &amp; viewing only</p>
+
+                <div class="mt-6 pb-6 border-b border-white/[0.07] min-h-[82px]">
+                  <div class="flex items-baseline gap-2 tabular-nums">
+                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$0</span>
+                    <span id="timber-free-unit" class="font-mono text-xs text-sf-muted">across all billing views</span>
+                  </div>
+                  <div class="font-mono text-xs text-sf-muted mt-2">No account required &middot; Windows, Linux &amp; Android</div>
+                </div>
+
+                <ul class="mt-6 space-y-3 text-sm text-sf-muted">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Core 2D/3D floorplan &amp; framing workspace</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Local project inspection on desktop &amp; mobile</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-rose-400/90">
+                    <svg class="w-4 h-4 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                    <span>No file exports (DXF, STEP, STL, PDF disabled)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sf-muted/70">
+                    <svg class="w-4 h-4 text-sf-muted/50 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                    <span>No permit blueprints, MEP routing, BOM quotes, or Lua</span>
+                  </li>
+                </ul>
+              </div>
+              <button onclick="navigate('policies')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm border border-white/[0.12] text-sf-text hover:border-timber-brass hover:text-timber-brass transition-all">
+                Included Free at Launch ($0)
+              </button>
+            </div>
+
+            <!-- Timber Plus -->
+            <div data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-deep border border-timber-cedar/35 hover:border-timber-cedar/65 p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 min-h-[28px]">
                   <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Timber Plus</h3>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold">25% OFF</span>
+                  <span id="timber-plus-badge" class="px-2.5 py-0.5 rounded-full bg-forge-gold/15 border border-forge-gold/45 font-mono text-[10px] font-semibold text-forge-goldHover uppercase whitespace-nowrap">Founding Price &middot; 42% OFF</span>
                 </div>
-                <p class="text-xs text-timber-brass mt-1.5">2D/3D drafting, framing &amp; BYOK AI</p>
-                <div class="mt-6 pb-5 border-b border-white/[0.07] tabular-nums">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$450</span>
+                <p class="text-xs text-timber-brass/90 mt-1.5 min-h-[18px]">Full 2D/3D framing, exports, Lua 5.4 &amp; BYOK AI</p>
+
+                <div id="timber-plus-price-area" class="mt-6 pb-6 border-b border-white/[0.07] min-h-[82px]">
+                  <div class="flex items-baseline gap-2.5 tabular-nums">
+                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$349</span>
                     <span class="font-mono text-sm text-sf-muted line-through">$600</span>
-                    <span class="font-mono text-xs text-timber-brass">Permanent</span>
+                    <span class="font-mono text-xs text-forge-goldHover">Perpetual</span>
                   </div>
-                  <div class="font-mono text-xs text-sf-muted mt-2">1-Year: <strong class="text-sf-text">$187.50</strong> <span class="line-through">$250</span></div>
+                  <div class="font-mono text-xs text-sf-muted mt-2">Saves $251 (41.8% off) &middot; or $20/mo, $200/yr</div>
                 </div>
-                <ul class="mt-5 space-y-2.5 text-sm text-sf-muted">
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Full 2D/3D floorplan, post-frame &amp; roof modeling</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Architectural &amp; framing component libraries</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Universal DXF, STEP, STL &amp; 3D viewer export</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Bring-Your-Own-Key (BYOK) Gemini AI</span></li>
+
+                <ul class="mt-6 space-y-3 text-sm text-sf-muted">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Full 2D/3D floorplan, post-frame &amp; roof modeling</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Architectural &amp; structural framing libraries</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Full CAD/mesh exports (DWG, DXF, STEP, STL, PDF)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Native Lua 5.4 macro scripting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>AI-integrated modeling (Gemma 4 via BYOK)</span>
+                  </li>
                 </ul>
               </div>
-              <div class="mt-7 grid grid-cols-2 gap-2.5">
-                <button onclick="addToCart('timber-plus-preorder', 'annual'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs border border-white/[0.14] text-sf-text hover:border-timber-brass transition-all">
-                  1-Year ($187.50)
-                </button>
-                <button onclick="addToCart('timber-plus-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-timber-cedar/20 border border-timber-cedar/70 text-timber-brass hover:bg-timber-cedar hover:text-sf-deep transition-all">
-                  Permanent ($450)
-                </button>
-              </div>
+              <button id="timber-plus-cta" onclick="addToCart('timber-plus', state.timberBilling); navigate('checkout')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm border border-timber-cedar/65 text-sf-text hover:bg-timber-cedar hover:text-sf-deep hover:border-timber-cedar transition-all">
+                Add Timber Plus ($349 Perpetual)
+              </button>
             </div>
 
-            <!-- Timber Pro Pre-Order -->
-            <div data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-gradient-to-b from-timber-forestPanel to-sf-card border border-timber-cedar/85 ring-1 ring-timber-cedar/25 p-7 flex flex-col justify-between">
+            <!-- Timber Pro (Complete Architecture & Construction Suite) -->
+            <div data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-gradient-to-b from-timber-forestPanel via-[#1E2B26] to-sf-deep border border-timber-cedar/85 ring-1 ring-timber-cedar/25 p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 min-h-[28px]">
                   <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Timber Pro</h3>
-                  <span class="px-2.5 py-0.5 rounded-full bg-timber-cedar text-sf-deep font-mono text-[10px] font-bold">25% OFF</span>
+                  <span id="timber-pro-badge" class="px-2.5 py-0.5 rounded-full bg-forge-gold/20 border border-forge-gold/55 font-mono text-[10px] font-semibold text-forge-goldHover uppercase whitespace-nowrap">Founding Price &middot; 40% OFF</span>
                 </div>
-                <p class="text-xs text-timber-brass mt-1.5">Blueprints, MEP routing, cut lists &amp; Lua macros</p>
-                <div class="mt-6 pb-5 border-b border-white/[0.08] tabular-nums">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-sans font-bold text-4xl tracking-tight text-timber-brass">$900</span>
-                    <span class="font-mono text-sm text-sf-muted line-through">$1,200</span>
-                    <span class="font-mono text-xs text-timber-brass">Permanent</span>
-                  </div>
-                  <div class="font-mono text-xs text-sf-muted mt-2">1-Year: <strong class="text-sf-text">$375</strong> <span class="line-through">$500</span></div>
-                </div>
-                <ul class="mt-5 space-y-2.5 text-sm text-sf-text/95">
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Everything in Timber Plus</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Lua Macro automation + BYOK Gemini AI</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>One-click multi-sheet permit PDF blueprints</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Auto electrical/plumbing routing &amp; cut lists</span></li>
-                </ul>
-              </div>
-              <div class="mt-7 grid grid-cols-2 gap-2.5">
-                <button onclick="addToCart('timber-pro-preorder', 'annual'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-sf-deep border border-timber-cedar/60 text-sf-text hover:border-timber-brass transition-all">
-                  1-Year ($375)
-                </button>
-                <button onclick="addToCart('timber-pro-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-timber-cedar text-sf-deep hover:bg-timber-brass transition-all">
-                  Permanent ($900)
-                </button>
-              </div>
-            </div>
+                <p class="text-xs text-timber-brass mt-1.5 min-h-[18px]">Complete architecture, MEP &amp; estimating suite (2.5&times; Plus)</p>
 
-            <!-- Timber Studio Pre-Order -->
-            <div data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-card border border-white/[0.09] p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 min-h-[28px]">
-                  <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Timber Studio</h3>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold">25% OFF</span>
-                </div>
-                <p class="text-xs text-timber-brass mt-1.5">Quotes, span &amp; load solver &amp; automation</p>
-                <div class="mt-6 pb-5 border-b border-white/[0.07] tabular-nums">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$1,350</span>
-                    <span class="font-mono text-sm text-sf-muted line-through">$1,800</span>
-                    <span class="font-mono text-xs text-timber-brass">Permanent</span>
+                <div id="timber-pro-price-area" class="mt-6 pb-6 border-b border-white/[0.08] min-h-[82px]">
+                  <div class="flex items-baseline gap-2.5 tabular-nums">
+                    <span class="font-sans font-bold text-4xl tracking-tight text-timber-brass">$899</span>
+                    <span class="font-mono text-sm text-sf-muted line-through">$1,500</span>
+                    <span class="font-mono text-xs text-forge-goldHover">Perpetual</span>
                   </div>
-                  <div class="font-mono text-xs text-sf-muted mt-2">1-Year: <strong class="text-sf-text">$562.50</strong> <span class="line-through">$750</span></div>
+                  <div class="font-mono text-xs text-timber-brass/90 mt-2">Saves $601 (40.1% off) &middot; or $50/mo, $500/yr</div>
                 </div>
-                <ul class="mt-5 space-y-2.5 text-sm text-sf-muted">
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Everything in Timber Pro</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Advanced Lua macro pipelines &amp; batch estimating</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Instant client quoting &amp; live BOM costing</span></li>
-                  <li class="flex items-start gap-2"><span class="text-timber-brass mt-0.5">&#10003;</span><span>Structural span/load checks &amp; sun studies</span></li>
+
+                <ul class="mt-6 space-y-3 text-sm text-sf-text/95">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-timber-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span class="font-medium">Everything in Timber Plus</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-timber-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>One-click multi-sheet permit PDF blueprints</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-timber-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Auto electrical/plumbing (MEP) routing &amp; cut lists</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-timber-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Instant client quotes, live BOM costing &amp; span/load solver</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-timber-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Sun studies, walkthroughs &amp; batch Lua estimating</span>
+                  </li>
                 </ul>
               </div>
-              <div class="mt-7 grid grid-cols-2 gap-2.5">
-                <button onclick="addToCart('timber-studio-preorder', 'annual'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs border border-white/[0.14] text-sf-text hover:border-timber-brass transition-all">
-                  1-Year ($562.50)
-                </button>
-                <button onclick="addToCart('timber-studio-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-timber-cedar/20 border border-timber-cedar/70 text-timber-brass hover:bg-timber-cedar hover:text-sf-deep transition-all">
-                  Permanent ($1,350)
-                </button>
+              <button id="timber-pro-cta" onclick="addToCart('timber-pro', state.timberBilling); navigate('checkout')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm bg-timber-cedar text-sf-deep hover:bg-timber-brass shadow-lg shadow-timber-cedar/20 transition-all">
+                Add Timber Pro ($899 Perpetual)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Tier Timber Comparison Matrix -->
+          <div id="timber-comparison-matrix" data-spot="timber" class="sf-reveal sf-spotlight sf-surface mt-12 rounded-2xl bg-sf-deep border border-white/[0.09] overflow-hidden">
+            <div class="px-6 py-4 bg-sf-card/60 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-timber-brass">Tier Comparison</p>
+                <h3 class="font-sans font-bold tracking-tight text-lg sm:text-xl text-sf-text mt-0.5">Free vs. Plus vs. Pro</h3>
               </div>
+              <span class="font-mono text-[11px] text-sf-muted">100% offline on Windows, Linux &amp; Android</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider">
+                    <th class="py-3.5 px-6 text-sf-muted font-semibold w-[38%]">Capability</th>
+                    <th class="py-3.5 px-5 text-sf-text font-semibold w-[16%]">Free ($0)</th>
+                    <th class="py-3.5 px-5 text-timber-brass font-semibold w-[22%]">Plus</th>
+                    <th class="py-3.5 px-5 text-timber-brass font-bold w-[24%] bg-timber-cedar/[0.07]">Pro (Complete)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/[0.06] text-xs sm:text-sm">
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3.5 px-6 font-medium text-sf-text">Monthly / Annual Pricing</td>
+                    <td class="py-3.5 px-5 font-mono text-sf-muted tabular-nums">$0</td>
+                    <td class="py-3.5 px-5 font-mono text-sf-text tabular-nums whitespace-nowrap">$20/mo &middot; $200/yr <span class="text-emerald-400 text-[11px] ml-1">(-$40)</span></td>
+                    <td class="py-3.5 px-5 font-mono text-sf-text bg-timber-cedar/[0.07] tabular-nums whitespace-nowrap">$50/mo &middot; $500/yr <span class="text-emerald-400 text-[11px] ml-1">(-$100)</span></td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3.5 px-6 font-medium text-sf-text">Founding Perpetual License</td>
+                    <td class="py-3.5 px-5 font-mono text-sf-muted tabular-nums">$0</td>
+                    <td class="py-3.5 px-5 font-mono tabular-nums whitespace-nowrap"><strong class="text-sf-text">$349</strong> <span class="line-through text-sf-muted text-xs">$600</span> <span class="text-forge-goldHover text-[11px] ml-1">42% off</span></td>
+                    <td class="py-3.5 px-5 font-mono bg-timber-cedar/[0.07] tabular-nums whitespace-nowrap"><strong class="text-timber-brass">$899</strong> <span class="line-through text-sf-muted text-xs">$1,500</span> <span class="text-forge-goldHover text-[11px] ml-1">40% off</span></td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">2D/3D Floorplan, Post-Frame &amp; Roof Modeling</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Core only</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Full Studio</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400 bg-timber-cedar/[0.07]">Full Studio</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">CAD &amp; Mesh Exports (DWG, DXF, STEP, STL, PDF)</td>
+                    <td class="py-3 px-5 font-mono text-xs text-rose-400">No exports</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Full exports</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400 bg-timber-cedar/[0.07]">Full exports</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">Native Lua 5.4 Macros &amp; BYOK AI</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Included</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400 bg-timber-cedar/[0.07]">Included</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">Multi-Sheet Permit PDFs, MEP Routing &amp; Cut Lists</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-timber-brass font-semibold bg-timber-cedar/[0.07]">Included</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">Live BOM Quoting, Span/Load Solver &amp; Sun Studies</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-timber-brass font-semibold bg-timber-cedar/[0.07]">Included</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2056,7 +2183,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PAGE 4: MANIFOLD DEDICATED PAGE (#manifold) — 25% OFF PRE-ORDER     -->
+    <!-- PAGE 4: MANIFOLD DEDICATED PAGE (#manifold) — FOUNDING PRE-ORDER    -->
     <!-- =================================================================== -->
     <section id="view-manifold" class="route-view">
       <div class="relative overflow-hidden grid-manifold bg-sf-deep border-b border-sf-border">
@@ -2087,14 +2214,14 @@
 
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-manifold-cyan/10 border border-manifold-cyan/40 font-mono text-[11px] font-semibold text-manifold-cyan uppercase tracking-wider mb-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-manifold-cyan"></span>
-                Active Development &middot; 25% Off Founding Pre-Order
+                Active Development &middot; Founding Perpetual Pricing Live
               </span>
 
               <h1 class="font-sans font-bold tracking-[-0.03em] text-3xl sm:text-5xl text-[#F1EFEA] leading-[1.08]">
                 Industrial Piping, Hydraulics <span class="text-manifold-cyan">&amp; Facility Layout</span>
               </h1>
               <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed">
-                Process piping, hydraulic flow engineering, stationary bulk handling, and plant MEP design across Windows, Linux, and Android tablets. Reserve <strong class="text-sf-text font-medium">25% off</strong> a 1-Year or Permanent license before public release — backed by our <button onclick="navigate('policies')" class="text-manifold-cyan hover:underline">100% anytime pre-order refund guarantee</button>.
+                Process piping, hydraulic flow engineering, stationary bulk handling, and plant MEP design across Windows, Linux, and Android tablets. Lock in <strong class="text-sf-text font-medium">Founding Perpetual pricing</strong> (up to 42% off) or choose Monthly / Annual plans — backed by our <button onclick="navigate('policies')" class="text-manifold-cyan hover:underline">100% anytime pre-order refund guarantee</button>.
               </p>
             </div>
           </div>
@@ -2153,111 +2280,230 @@
           </div>
         </div>
 
-        <!-- 25% Off Manifold Pre-Order Tiers (1-Year & Permanent Only) -->
-        <div>
-          <div class="mb-8">
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-manifold-cyan mb-2">Founding Pre-Order &middot; Save 25%</p>
-            <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-3xl text-sf-text">Pre-Order Manifold at 25% Off Launch Pricing</h2>
+        <!-- Manifold 3-Tier Pricing & Comparison Matrix Section (Matches Billet) -->
+        <div id="manifold-pricing-section" class="pt-4">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-manifold-cyan mb-2">Manifold Licensing</p>
+              <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-4xl text-sf-text">Simple, Offline-First Pricing.</h2>
+              <p class="mt-2.5 text-sm sm:text-base text-sf-muted max-w-2xl leading-relaxed">
+                Identical 3-tier pricing to Billet — purchase with your Google email for 3-PC automatic activation and 100% offline use at launch, backed by our <button onclick="navigate('policies')" class="text-manifold-cyan hover:underline">100% anytime pre-order refund guarantee</button>.
+              </p>
+            </div>
+
+            <!-- Billing Cycle Toggle -->
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-sf-deep border border-white/[0.09] shrink-0 self-start lg:self-end" role="group" aria-label="Manifold Billing Cycle">
+              <button type="button" data-manifold-bill="monthly" onclick="setManifoldPricingBilling('monthly')" class="manifold-bill-btn px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap">
+                Monthly
+              </button>
+              <button type="button" data-manifold-bill="annual" onclick="setManifoldPricingBilling('annual')" class="manifold-bill-btn px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap">
+                Annual <span class="bill-tag bill-tag-annual font-mono">-16.7%</span>
+              </button>
+              <button type="button" data-manifold-bill="lifetime" onclick="setManifoldPricingBilling('lifetime')" class="manifold-bill-btn is-active px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap bg-manifold-cyan text-sf-deep shadow-md shadow-manifold-cyan/20">
+                Perpetual <span class="bill-tag bill-tag-founding font-mono">Founding</span>
+              </button>
+            </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-            <!-- Manifold Plus Pre-Order -->
-            <div data-spot="manifold" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-card border border-white/[0.09] p-7 flex flex-col justify-between">
+            <!-- Manifold Free -->
+            <div data-spot="manifold" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-deep border border-white/[0.09] p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 min-h-[28px]">
+                  <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Manifold Free</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.09] font-mono text-[10px] font-semibold text-sf-muted uppercase whitespace-nowrap">Core Workspace</span>
+                </div>
+                <p class="text-xs text-sf-muted mt-1.5 min-h-[18px]">Core 3D piping &amp; facility viewing workspace only</p>
+
+                <div class="mt-6 pb-6 border-b border-white/[0.07] min-h-[82px]">
+                  <div class="flex items-baseline gap-2 tabular-nums">
+                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$0</span>
+                    <span id="manifold-free-unit" class="font-mono text-xs text-sf-muted">across all billing views</span>
+                  </div>
+                  <div class="font-mono text-xs text-sf-muted mt-2">No account required &middot; Windows, Linux &amp; Android</div>
+                </div>
+
+                <ul class="mt-6 space-y-3 text-sm text-sf-muted">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Core 3D piping &amp; layout viewing workspace</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Local plant model inspection on desktop &amp; mobile</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-rose-400/90">
+                    <svg class="w-4 h-4 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                    <span>No file exports (STEP, DXF, STL, PDF disabled)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-sf-muted/70">
+                    <svg class="w-4 h-4 text-sf-muted/50 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14"/></svg>
+                    <span>No hydraulic solver, P&amp;ID sync, spools, or Lua macros</span>
+                  </li>
+                </ul>
+              </div>
+              <button onclick="navigate('policies')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm border border-white/[0.12] text-sf-text hover:border-manifold-cyan hover:text-manifold-cyan transition-all">
+                Included Free at Launch ($0)
+              </button>
+            </div>
+
+            <!-- Manifold Plus -->
+            <div data-spot="manifold" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-deep border border-manifold-cyan/35 hover:border-manifold-cyan/65 p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 min-h-[28px]">
                   <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Manifold Plus</h3>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold">25% OFF</span>
+                  <span id="manifold-plus-badge" class="px-2.5 py-0.5 rounded-full bg-forge-gold/15 border border-forge-gold/45 font-mono text-[10px] font-semibold text-forge-goldHover uppercase whitespace-nowrap">Founding Price &middot; 42% OFF</span>
                 </div>
-                <p class="text-xs text-manifold-cyan mt-1.5">3D pipe routing, equipment &amp; BYOK AI</p>
-                <div class="mt-6 pb-5 border-b border-white/[0.07] tabular-nums">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$450</span>
+                <p class="text-xs text-manifold-cyan/90 mt-1.5 min-h-[18px]">3D pipe routing, equipment, exports &amp; Lua 5.4</p>
+
+                <div id="manifold-plus-price-area" class="mt-6 pb-6 border-b border-white/[0.07] min-h-[82px]">
+                  <div class="flex items-baseline gap-2.5 tabular-nums">
+                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$349</span>
                     <span class="font-mono text-sm text-sf-muted line-through">$600</span>
-                    <span class="font-mono text-xs text-manifold-cyan">Permanent</span>
+                    <span class="font-mono text-xs text-forge-goldHover">Perpetual</span>
                   </div>
-                  <div class="font-mono text-xs text-sf-muted mt-2">1-Year: <strong class="text-sf-text">$187.50</strong> <span class="line-through">$250</span></div>
+                  <div class="font-mono text-xs text-sf-muted mt-2">Saves $251 (41.8% off) &middot; or $20/mo, $200/yr</div>
                 </div>
-                <ul class="mt-5 space-y-2.5 text-sm text-sf-muted">
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Full 3D pipe routing, bends, tees, valves &amp; flanges</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Piping, valve &amp; facility equipment libraries</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Universal STEP, DXF, STL &amp; 3D viewer export</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Bring-Your-Own-Key (BYOK) Gemini AI</span></li>
+
+                <ul class="mt-6 space-y-3 text-sm text-sf-muted">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Full 3D pipe routing, bends, tees, valves &amp; flanges</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Piping, valve &amp; facility equipment libraries</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Full CAD/mesh exports (STEP, DXF, STL, PDF, CSV)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Native Lua 5.4 macro scripting</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>AI-integrated modeling (Gemma 4 via BYOK)</span>
+                  </li>
                 </ul>
               </div>
-              <div class="mt-7 grid grid-cols-2 gap-2.5">
-                <button onclick="addToCart('manifold-plus-preorder', 'annual'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs border border-white/[0.14] text-sf-text hover:border-manifold-cyan transition-all">
-                  1-Year ($187.50)
-                </button>
-                <button onclick="addToCart('manifold-plus-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-manifold-cyan/15 border border-manifold-cyan/70 text-manifold-cyan hover:bg-manifold-cyan hover:text-sf-deep transition-all">
-                  Permanent ($450)
-                </button>
-              </div>
+              <button id="manifold-plus-cta" onclick="addToCart('manifold-plus', state.manifoldBilling); navigate('checkout')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm border border-manifold-cyan/60 text-sf-text hover:bg-manifold-cyan hover:text-sf-deep hover:border-manifold-cyan transition-all">
+                Add Manifold Plus ($349 Perpetual)
+              </button>
             </div>
 
-            <!-- Manifold Pro Pre-Order -->
-            <div data-spot="manifold" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-gradient-to-b from-[#132A36] to-sf-card border border-manifold-cyan/85 ring-1 ring-manifold-cyan/25 p-7 flex flex-col justify-between">
+            <!-- Manifold Pro (Complete Piping & Process Plant Suite) -->
+            <div data-spot="manifold" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-gradient-to-b from-[#132A36] via-[#13212D] to-sf-deep border border-manifold-cyan/85 ring-1 ring-manifold-cyan/25 p-7 flex flex-col justify-between">
               <div>
                 <div class="flex items-center justify-between gap-2 min-h-[28px]">
                   <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Manifold Pro</h3>
-                  <span class="px-2.5 py-0.5 rounded-full bg-manifold-cyan text-sf-deep font-mono text-[10px] font-bold">25% OFF</span>
+                  <span id="manifold-pro-badge" class="px-2.5 py-0.5 rounded-full bg-forge-gold/20 border border-forge-gold/55 font-mono text-[10px] font-semibold text-forge-goldHover uppercase whitespace-nowrap">Founding Price &middot; 40% OFF</span>
                 </div>
-                <p class="text-xs text-manifold-cyan mt-1.5">Walkdown, bulk handling, spools &amp; Lua macros</p>
-                <div class="mt-6 pb-5 border-b border-white/[0.08] tabular-nums">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-sans font-bold text-4xl tracking-tight text-manifold-cyan">$900</span>
-                    <span class="font-mono text-sm text-sf-muted line-through">$1,200</span>
-                    <span class="font-mono text-xs text-manifold-cyan">Permanent</span>
-                  </div>
-                  <div class="font-mono text-xs text-sf-muted mt-2">1-Year: <strong class="text-sf-text">$375</strong> <span class="line-through">$500</span></div>
-                </div>
-                <ul class="mt-5 space-y-2.5 text-sm text-sf-text/95">
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Everything in Manifold Plus</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Android Tablet Walkdown Mode + Lua scripting</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Stationary bulk handling &amp; plant conduit routing</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Isometric spool drawings, weld maps &amp; cut lists</span></li>
-                </ul>
-              </div>
-              <div class="mt-7 grid grid-cols-2 gap-2.5">
-                <button onclick="addToCart('manifold-pro-preorder', 'annual'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-sf-deep border border-manifold-cyan/55 text-sf-text hover:border-manifold-cyan transition-all">
-                  1-Year ($375)
-                </button>
-                <button onclick="addToCart('manifold-pro-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-manifold-cyan text-sf-deep hover:bg-manifold-cyanHover transition-all">
-                  Permanent ($900)
-                </button>
-              </div>
-            </div>
+                <p class="text-xs text-manifold-cyan mt-1.5 min-h-[18px]">Complete piping, hydraulics &amp; plant suite (2.5&times; Plus)</p>
 
-            <!-- Manifold Plant Pre-Order -->
-            <div data-spot="manifold" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-card border border-white/[0.09] p-7 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 min-h-[28px]">
-                  <h3 class="font-sans font-bold text-xl text-sf-text tracking-tight">Manifold Plant</h3>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-400 font-mono text-[10px] font-semibold">25% OFF</span>
-                </div>
-                <p class="text-xs text-manifold-cyan mt-1.5">Fluid solver, P&amp;ID sync, clashes &amp; automation</p>
-                <div class="mt-6 pb-5 border-b border-white/[0.07] tabular-nums">
-                  <div class="flex items-baseline gap-2">
-                    <span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$1,350</span>
-                    <span class="font-mono text-sm text-sf-muted line-through">$1,800</span>
-                    <span class="font-mono text-xs text-manifold-cyan">Permanent</span>
+                <div id="manifold-pro-price-area" class="mt-6 pb-6 border-b border-white/[0.08] min-h-[82px]">
+                  <div class="flex items-baseline gap-2.5 tabular-nums">
+                    <span class="font-sans font-bold text-4xl tracking-tight text-manifold-cyan">$899</span>
+                    <span class="font-mono text-sm text-sf-muted line-through">$1,500</span>
+                    <span class="font-mono text-xs text-forge-goldHover">Perpetual</span>
                   </div>
-                  <div class="font-mono text-xs text-sf-muted mt-2">1-Year: <strong class="text-sf-text">$562.50</strong> <span class="line-through">$750</span></div>
+                  <div class="font-mono text-xs text-manifold-cyan/90 mt-2">Saves $601 (40.1% off) &middot; or $50/mo, $500/yr</div>
                 </div>
-                <ul class="mt-5 space-y-2.5 text-sm text-sf-muted">
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Everything in Manifold Pro</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Advanced Lua facility automation &amp; batch reports</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Hydraulic pressure-drop/rise &amp; NPSH flow solver</span></li>
-                  <li class="flex items-start gap-2"><span class="text-manifold-cyan mt-0.5">&#10003;</span><span>Live P&amp;ID &harr; 3D sync, PLC I/O &amp; clash detection</span></li>
+
+                <ul class="mt-6 space-y-3 text-sm text-sf-text/95">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-manifold-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span class="font-medium">Everything in Manifold Plus</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-manifold-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Hydraulic pressure-drop/rise &amp; NPSH flow solver</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-manifold-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Live P&amp;ID &harr; 3D sync, PLC I/O &amp; 3D clash detection</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-manifold-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Stationary bulk handling, isometric spools &amp; weld maps</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-manifold-cyan shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>
+                    <span>Android tablet walkdown mode &amp; batch Lua reports</span>
+                  </li>
                 </ul>
               </div>
-              <div class="mt-7 grid grid-cols-2 gap-2.5">
-                <button onclick="addToCart('manifold-plant-preorder', 'annual'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs border border-white/[0.14] text-sf-text hover:border-manifold-cyan transition-all">
-                  1-Year ($562.50)
-                </button>
-                <button onclick="addToCart('manifold-plant-preorder', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs bg-manifold-cyan/15 border border-manifold-cyan/70 text-manifold-cyan hover:bg-manifold-cyan hover:text-sf-deep transition-all">
-                  Permanent ($1,350)
-                </button>
+              <button id="manifold-pro-cta" onclick="addToCart('manifold-pro', state.manifoldBilling); navigate('checkout')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm bg-manifold-cyan text-sf-deep hover:bg-manifold-cyanHover shadow-lg shadow-manifold-cyan/20 transition-all">
+                Add Manifold Pro ($899 Perpetual)
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Tier Manifold Comparison Matrix -->
+          <div id="manifold-comparison-matrix" data-spot="manifold" class="sf-reveal sf-spotlight sf-surface mt-12 rounded-2xl bg-sf-deep border border-white/[0.09] overflow-hidden">
+            <div class="px-6 py-4 bg-sf-card/60 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-manifold-cyan">Tier Comparison</p>
+                <h3 class="font-sans font-bold tracking-tight text-lg sm:text-xl text-sf-text mt-0.5">Free vs. Plus vs. Pro</h3>
               </div>
+              <span class="font-mono text-[11px] text-sf-muted">100% offline on Windows, Linux &amp; Android</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-white/[0.08] font-mono text-[11px] uppercase tracking-wider">
+                    <th class="py-3.5 px-6 text-sf-muted font-semibold w-[38%]">Capability</th>
+                    <th class="py-3.5 px-5 text-sf-text font-semibold w-[16%]">Free ($0)</th>
+                    <th class="py-3.5 px-5 text-manifold-cyan font-semibold w-[22%]">Plus</th>
+                    <th class="py-3.5 px-5 text-manifold-cyan font-bold w-[24%] bg-manifold-cyan/[0.06]">Pro (Complete)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/[0.06] text-xs sm:text-sm">
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3.5 px-6 font-medium text-sf-text">Monthly / Annual Pricing</td>
+                    <td class="py-3.5 px-5 font-mono text-sf-muted tabular-nums">$0</td>
+                    <td class="py-3.5 px-5 font-mono text-sf-text tabular-nums whitespace-nowrap">$20/mo &middot; $200/yr <span class="text-emerald-400 text-[11px] ml-1">(-$40)</span></td>
+                    <td class="py-3.5 px-5 font-mono text-sf-text bg-manifold-cyan/[0.06] tabular-nums whitespace-nowrap">$50/mo &middot; $500/yr <span class="text-emerald-400 text-[11px] ml-1">(-$100)</span></td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3.5 px-6 font-medium text-sf-text">Founding Perpetual License</td>
+                    <td class="py-3.5 px-5 font-mono text-sf-muted tabular-nums">$0</td>
+                    <td class="py-3.5 px-5 font-mono tabular-nums whitespace-nowrap"><strong class="text-sf-text">$349</strong> <span class="line-through text-sf-muted text-xs">$600</span> <span class="text-forge-goldHover text-[11px] ml-1">42% off</span></td>
+                    <td class="py-3.5 px-5 font-mono bg-manifold-cyan/[0.06] tabular-nums whitespace-nowrap"><strong class="text-manifold-cyan">$899</strong> <span class="line-through text-sf-muted text-xs">$1,500</span> <span class="text-forge-goldHover text-[11px] ml-1">40% off</span></td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">3D Pipe Routing, Fittings &amp; Equipment</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Core only</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Full Routing</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400 bg-manifold-cyan/[0.06]">Full Routing</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">CAD &amp; Mesh Exports (STEP, DXF, STL, PDF, CSV)</td>
+                    <td class="py-3 px-5 font-mono text-xs text-rose-400">No exports</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Full exports</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400 bg-manifold-cyan/[0.06]">Full exports</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">Native Lua 5.4 Macros &amp; BYOK AI</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400">Included</td>
+                    <td class="py-3 px-5 font-mono text-xs text-emerald-400 bg-manifold-cyan/[0.06]">Included</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">Hydraulic Flow Solver, P&amp;ID Sync &amp; 3D Clash Detection</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-manifold-cyan font-semibold bg-manifold-cyan/[0.06]">Included</td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.015] transition-colors">
+                    <td class="py-3 px-6 text-sf-text/90">Bulk Handling, Isometric Spools &amp; Tablet Walkdown</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-sf-muted/45">&mdash;</td>
+                    <td class="py-3 px-5 font-mono text-xs text-manifold-cyan font-semibold bg-manifold-cyan/[0.06]">Included</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -2395,7 +2641,7 @@
             <span class="px-3 py-1 rounded-full bg-forge-gold/12 border border-forge-gold/30 font-mono text-[11px] font-semibold text-forge-goldHover">100% CANCELABLE PRIOR TO RELEASE</span>
           </div>
           <p class="text-sm sm:text-base text-sf-muted leading-relaxed">
-            Timber and Manifold are currently in active development and offered at a <strong class="text-sf-text font-medium">25% Founding Pre-Order discount</strong> on 1-Year and Permanent licenses. Because release timelines can shift during active engineering, you may request a <strong class="text-sf-text font-medium">100% full refund at any time before public v1.0 delivery</strong> if a release is delayed beyond your schedule or if you change your mind. Once delivered, your 14-day post-release return window still applies.
+            Timber and Manifold are currently in active development and use the exact same 3-tier pricing as Billet: <strong class="text-sf-text font-medium">Founding Perpetual licenses</strong> at <strong class="text-sf-text font-medium">$349</strong> for Plus (reg. $600, 42% off) and <strong class="text-sf-text font-medium">$899</strong> for Pro (reg. $1,500, 40% off), alongside Monthly ($20/$50) and Annual ($200/$500) options. Because release timelines can shift during active engineering, you may request a <strong class="text-sf-text font-medium">100% full refund at any time before public v1.0 delivery</strong> if a release is delayed beyond your schedule or if you change your mind. Once delivered, your 14-day post-release return window still applies.
           </p>
         </div>
 
@@ -2449,7 +2695,7 @@
           </div>
           <h1 class="font-sans font-bold tracking-[-0.03em] text-3xl sm:text-5xl text-[#F1EFEA]">Cart &amp; Checkout</h1>
           <p class="mt-3 text-sf-muted max-w-2xl">
-            Add Billet licenses or 25% Off Founding Pre-Orders (1-Year &amp; Permanent) for Timber and Manifold, adjust seats, and proceed to Stripe.
+            Add Billet, Timber, or Manifold licenses (Monthly, Annual, or Founding Perpetual), adjust seats, and proceed to Stripe.
           </p>
         </div>
       </div>
@@ -2484,37 +2730,47 @@
               </div>
 
               <div>
-                <h2 class="font-sans font-semibold text-base text-timber-brass mb-3">Timber Pre-Orders (25% Off &middot; 1-Year &amp; Permanent)</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <button onclick="addToCart('timber-plus-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-timber-cedar text-left transition-colors">
-                    <div class="font-sans font-semibold text-sm text-sf-text">Timber Plus</div>
-                    <div class="font-mono text-[11px] text-timber-brass mt-1 tabular-nums whitespace-nowrap">$187.50/yr &middot; $450 Perm</div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                  <h2 class="font-sans font-semibold text-base text-timber-brass">Timber Licenses (Founding Pre-Order)</h2>
+                  <span class="font-mono text-[11px] text-sf-muted">Free ($0) at launch &middot; 100% cancelable pre-release</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button onclick="addToCart('timber-plus')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-timber-cedar text-left transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-sans font-semibold text-sm text-sf-text">Timber Plus</span>
+                      <span class="px-1.5 py-0.5 rounded bg-forge-gold/15 text-forge-goldHover font-mono text-[9px] font-semibold">42% OFF PERPETUAL</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-timber-brass mt-1 tabular-nums">$20/mo &middot; $200/yr &middot; $349 Perpetual <span class="line-through text-sf-muted">$600</span></div>
                   </button>
-                  <button onclick="addToCart('timber-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-timber-cedar/40 hover:border-timber-cedar text-left transition-colors">
-                    <div class="font-sans font-semibold text-sm text-sf-text">Timber Pro</div>
-                    <div class="font-mono text-[11px] text-timber-brass mt-1 tabular-nums whitespace-nowrap">$375/yr &middot; $900 Perm</div>
-                  </button>
-                  <button onclick="addToCart('timber-studio-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-timber-cedar text-left transition-colors">
-                    <div class="font-sans font-semibold text-sm text-sf-text">Timber Studio</div>
-                    <div class="font-mono text-[11px] text-timber-brass mt-1 tabular-nums whitespace-nowrap">$562.50/yr &middot; $1,350 Perm</div>
+                  <button onclick="addToCart('timber-pro')" class="p-3.5 rounded-xl bg-sf-deep border border-timber-cedar/45 hover:border-timber-cedar text-left transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-sans font-semibold text-sm text-sf-text">Timber Pro</span>
+                      <span class="px-1.5 py-0.5 rounded bg-forge-gold/15 text-forge-goldHover font-mono text-[9px] font-semibold">40% OFF PERPETUAL</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-timber-brass mt-1 tabular-nums">$50/mo &middot; $500/yr &middot; $899 Perpetual <span class="line-through text-sf-muted">$1,500</span></div>
                   </button>
                 </div>
               </div>
 
               <div>
-                <h2 class="font-sans font-semibold text-base text-manifold-cyan mb-3">Manifold Pre-Orders (25% Off &middot; 1-Year &amp; Permanent)</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <button onclick="addToCart('manifold-plus-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-manifold-cyan text-left transition-colors">
-                    <div class="font-sans font-semibold text-sm text-sf-text">Manifold Plus</div>
-                    <div class="font-mono text-[11px] text-manifold-cyan mt-1 tabular-nums whitespace-nowrap">$187.50/yr &middot; $450 Perm</div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                  <h2 class="font-sans font-semibold text-base text-manifold-cyan">Manifold Licenses (Founding Pre-Order)</h2>
+                  <span class="font-mono text-[11px] text-sf-muted">Free ($0) at launch &middot; 100% cancelable pre-release</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button onclick="addToCart('manifold-plus')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-manifold-cyan text-left transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-sans font-semibold text-sm text-sf-text">Manifold Plus</span>
+                      <span class="px-1.5 py-0.5 rounded bg-forge-gold/15 text-forge-goldHover font-mono text-[9px] font-semibold">42% OFF PERPETUAL</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-manifold-cyan mt-1 tabular-nums">$20/mo &middot; $200/yr &middot; $349 Perpetual <span class="line-through text-sf-muted">$600</span></div>
                   </button>
-                  <button onclick="addToCart('manifold-pro-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-manifold-cyan/40 hover:border-manifold-cyan text-left transition-colors">
-                    <div class="font-sans font-semibold text-sm text-sf-text">Manifold Pro</div>
-                    <div class="font-mono text-[11px] text-manifold-cyan mt-1 tabular-nums whitespace-nowrap">$375/yr &middot; $900 Perm</div>
-                  </button>
-                  <button onclick="addToCart('manifold-plant-preorder')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-manifold-cyan text-left transition-colors">
-                    <div class="font-sans font-semibold text-sm text-sf-text">Manifold Plant</div>
-                    <div class="font-mono text-[11px] text-manifold-cyan mt-1 tabular-nums whitespace-nowrap">$562.50/yr &middot; $1,350 Perm</div>
+                  <button onclick="addToCart('manifold-pro')" class="p-3.5 rounded-xl bg-sf-deep border border-manifold-cyan/45 hover:border-manifold-cyan text-left transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-sans font-semibold text-sm text-sf-text">Manifold Pro</span>
+                      <span class="px-1.5 py-0.5 rounded bg-forge-gold/15 text-forge-goldHover font-mono text-[9px] font-semibold">40% OFF PERPETUAL</span>
+                    </div>
+                    <div class="font-mono text-[11px] text-manifold-cyan mt-1 tabular-nums">$50/mo &middot; $500/yr &middot; $899 Perpetual <span class="line-through text-sf-muted">$1,500</span></div>
                   </button>
                 </div>
               </div>
@@ -2812,7 +3068,7 @@
       'billet-linux': 'https://api.siliconforge.net/api/updates/download?os=linux',
     };
 
-    // 2. Paste your Stripe Payment Links (with Google Pay enabled) here:
+    // 2. Live Stripe Payment Links (Card & Google Pay enabled — uniform 3-tier pricing across Billet, Timber & Manifold):
     const CHECKOUT_LINKS = {
       // Billet Plus ($20/mo, $200/yr, $349 Founding Perpetual):
       'billet-plus_monthly': 'https://buy.stripe.com/3cI14oevs9Mz433dHY3F60G',
@@ -2822,19 +3078,22 @@
       'billet-pro_monthly': 'https://buy.stripe.com/aFa14o0ECbUH1UVdHY3F60o',
       'billet-pro_annual': 'https://buy.stripe.com/fZubJ20ECbUHarrfQ63F60p',
       'billet-pro_lifetime': 'https://buy.stripe.com/28EbJ25YW8IvczzavM3F60J',
-      // Timber & Manifold Founding Pre-Orders:
-      'timber-plus-preorder_annual': 'https://buy.stripe.com/fZu28safcaQDgPP6fw3F60u',
-      'timber-plus-preorder_lifetime': 'https://buy.stripe.com/9B614o4US0bZczz7jA3F60v',
-      'timber-pro-preorder_annual': 'https://buy.stripe.com/cNi00kgDA4sf1UV7jA3F60w',
-      'timber-pro-preorder_lifetime': 'https://buy.stripe.com/cNieVedroaQDbvvfQ63F60x',
-      'timber-studio-preorder_annual': 'https://buy.stripe.com/3cIaEY4US8Iv4331Zg3F60y',
-      'timber-studio-preorder_lifetime': 'https://buy.stripe.com/14AfZi8743ob2YZ5bs3F60z',
-      'manifold-plus-preorder_annual': 'https://buy.stripe.com/cNi00kfzwbUH8jj1Zg3F60A',
-      'manifold-plus-preorder_lifetime': 'https://buy.stripe.com/fZufZi5YWe2P6bbfQ63F60B',
-      'manifold-pro-preorder_annual': 'https://buy.stripe.com/eVq8wQ5YW9MzbvvavM3F60C',
-      'manifold-pro-preorder_lifetime': 'https://buy.stripe.com/aFa9AU3QO7Er4335bs3F60D',
-      'manifold-plant-preorder_annual': 'https://buy.stripe.com/8x28wQ9b8bUHeHH5bs3F60E',
-      'manifold-plant-preorder_lifetime': 'https://buy.stripe.com/14AdRa874aQD2YZ0Vc3F60F',
+      // Timber Plus ($20/mo, $200/yr, $349 Founding Perpetual):
+      'timber-plus_monthly': 'https://buy.stripe.com/aFa6oI8748IvczzdHY3F60K',
+      'timber-plus_annual': 'https://buy.stripe.com/4gMcN69b83ob9nnfQ63F60L',
+      'timber-plus_lifetime': 'https://buy.stripe.com/28EdRa0ECbUHgPP1Zg3F60M',
+      // Timber Pro ($50/mo, $500/yr, $899 Founding Perpetual):
+      'timber-pro_monthly': 'https://buy.stripe.com/00w6oI4US8Iv433eM23F60N',
+      'timber-pro_annual': 'https://buy.stripe.com/28EbJ2gDA9MzgPP8nE3F60O',
+      'timber-pro_lifetime': 'https://buy.stripe.com/fZuaEY8748Iv8jjeM23F60P',
+      // Manifold Plus ($20/mo, $200/yr, $349 Founding Perpetual):
+      'manifold-plus_monthly': 'https://buy.stripe.com/3cI14o9b88IvdDD33k3F60Q',
+      'manifold-plus_annual': 'https://buy.stripe.com/00w14o4USf6T0QRfQ63F60R',
+      'manifold-plus_lifetime': 'https://buy.stripe.com/6oU3cwdroe2PeHH1Zg3F60S',
+      // Manifold Pro ($50/mo, $500/yr, $899 Founding Perpetual):
+      'manifold-pro_monthly': 'https://buy.stripe.com/28E14o3QOf6TeHH0Vc3F60T',
+      'manifold-pro_annual': 'https://buy.stripe.com/5kQbJ25YW7Er2YZ47o3F60U',
+      'manifold-pro_lifetime': 'https://buy.stripe.com/dRm4gA1IG1g32YZ33k3F60V',
     };
 
     // 3. Real Billet screenshots
@@ -2924,7 +3183,7 @@
       }
     }
 
-    // Backward-compatible tier mapping: consolidated legacy top tier resolves cleanly to billet-pro.
+    // Backward-compatible tier mapping: consolidated legacy top tiers resolve cleanly to Plus/Pro.
     const LEGACY_TIER_ALIAS = {
       'plus': 'billet-plus',
       'pro': 'billet-pro',
@@ -2932,6 +3191,14 @@
       'ultimate': 'billet-pro',
       'suite_pro': 'billet-pro',
       'suite_ultimate': 'billet-pro',
+      'timber-plus-preorder': 'timber-plus',
+      'timber-pro-preorder': 'timber-pro',
+      'timber-studio-preorder': 'timber-pro',
+      'timber-studio': 'timber-pro',
+      'manifold-plus-preorder': 'manifold-plus',
+      'manifold-pro-preorder': 'manifold-pro',
+      'manifold-plant-preorder': 'manifold-pro',
+      'manifold-plant': 'manifold-pro',
     };
 
     function normalizeProductId(rawId) {
@@ -2950,35 +3217,25 @@
         preorderOnly: false,
         prices: { monthly: 50, annual: 500, lifetime: 899 }
       },
-      'timber-plus-preorder': {
-        name: 'Timber Plus (25% Off Pre-Order)',
-        preorderOnly: true,
-        prices: { annual: 187.50, lifetime: 450 }
+      'timber-plus': {
+        name: 'Timber Plus (Founding Pre-Order)',
+        preorderOnly: false,
+        prices: { monthly: 20, annual: 200, lifetime: 349 }
       },
-      'timber-pro-preorder': {
-        name: 'Timber Pro (25% Off Pre-Order)',
-        preorderOnly: true,
-        prices: { annual: 375, lifetime: 900 }
+      'timber-pro': {
+        name: 'Timber Pro (Founding Pre-Order)',
+        preorderOnly: false,
+        prices: { monthly: 50, annual: 500, lifetime: 899 }
       },
-      'timber-studio-preorder': {
-        name: 'Timber Studio (25% Off Pre-Order)',
-        preorderOnly: true,
-        prices: { annual: 562.50, lifetime: 1350 }
+      'manifold-plus': {
+        name: 'Manifold Plus (Founding Pre-Order)',
+        preorderOnly: false,
+        prices: { monthly: 20, annual: 200, lifetime: 349 }
       },
-      'manifold-plus-preorder': {
-        name: 'Manifold Plus (25% Off Pre-Order)',
-        preorderOnly: true,
-        prices: { annual: 187.50, lifetime: 450 }
-      },
-      'manifold-pro-preorder': {
-        name: 'Manifold Pro (25% Off Pre-Order)',
-        preorderOnly: true,
-        prices: { annual: 375, lifetime: 900 }
-      },
-      'manifold-plant-preorder': {
-        name: 'Manifold Plant (25% Off Pre-Order)',
-        preorderOnly: true,
-        prices: { annual: 562.50, lifetime: 1350 }
+      'manifold-pro': {
+        name: 'Manifold Pro (Founding Pre-Order)',
+        preorderOnly: false,
+        prices: { monthly: 50, annual: 500, lifetime: 899 }
       }
     };
 
@@ -2986,6 +3243,8 @@
       route: 'home',
       billetTab: 'parametric',
       billetBilling: 'lifetime',
+      timberBilling: 'lifetime',
+      manifoldBilling: 'lifetime',
       material: 'al6061',
       camController: 'haas',
       checkoutBilling: 'lifetime',
@@ -3313,6 +3572,94 @@
       if (proCta) proCta.textContent = view.proCta;
     }
 
+    function applySuitePricingToggle(appKey, mode) {
+      const normalized = mode === 'perpetual' ? 'lifetime' : (BILLET_PRICING_VIEWS[mode] ? mode : 'lifetime');
+      const cfg = appKey === 'timber'
+        ? {
+            label: 'Timber',
+            stateKey: 'timberBilling',
+            btnSelector: '.timber-bill-btn',
+            dataAttr: 'data-timber-bill',
+            activeCls: 'timber-bill-btn is-active px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap bg-timber-cedar text-sf-deep shadow-md shadow-timber-cedar/20',
+            inactiveCls: 'timber-bill-btn px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap text-sf-muted hover:text-sf-text',
+            proAccent: 'text-timber-brass',
+            proSubAccent: 'text-timber-brass/90',
+            monthlyBadgeCls: 'px-2.5 py-0.5 rounded-full bg-timber-cedar/15 border border-timber-cedar/45 font-mono text-[10px] font-semibold text-timber-brass uppercase whitespace-nowrap'
+          }
+        : {
+            label: 'Manifold',
+            stateKey: 'manifoldBilling',
+            btnSelector: '.manifold-bill-btn',
+            dataAttr: 'data-manifold-bill',
+            activeCls: 'manifold-bill-btn is-active px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap bg-manifold-cyan text-sf-deep shadow-md shadow-manifold-cyan/20',
+            inactiveCls: 'manifold-bill-btn px-3.5 py-2 rounded-lg font-sans text-xs font-semibold transition-all whitespace-nowrap text-sf-muted hover:text-sf-text',
+            proAccent: 'text-manifold-cyan',
+            proSubAccent: 'text-manifold-cyan/90',
+            monthlyBadgeCls: 'px-2.5 py-0.5 rounded-full bg-manifold-cyan/15 border border-manifold-cyan/45 font-mono text-[10px] font-semibold text-manifold-cyan uppercase whitespace-nowrap'
+          };
+
+      state[cfg.stateKey] = normalized;
+      document.querySelectorAll(cfg.btnSelector).forEach((btn) => {
+        btn.className = btn.getAttribute(cfg.dataAttr) === normalized ? cfg.activeCls : cfg.inactiveCls;
+      });
+
+      const views = {
+        monthly: {
+          freeUnit: '/mo across all billing views',
+          plusBadge: 'Monthly Billing',
+          plusBadgeCls: cfg.monthlyBadgeCls,
+          plusPriceHtml: `<div class="flex items-baseline gap-2 tabular-nums"><span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$20</span><span class="font-mono text-xs text-sf-muted">/mo</span></div><div class="font-mono text-xs text-sf-muted mt-2">Or $200/yr (Save $40) &middot; Perpetual $349 <span class="line-through">$600</span></div>`,
+          plusCta: `Add ${cfg.label} Plus ($20/mo)`,
+          proBadge: 'Monthly Billing',
+          proBadgeCls: cfg.monthlyBadgeCls,
+          proPriceHtml: `<div class="flex items-baseline gap-2 tabular-nums"><span class="font-sans font-bold text-4xl tracking-tight ${cfg.proAccent}">$50</span><span class="font-mono text-xs text-sf-muted">/mo</span></div><div class="font-mono text-xs ${cfg.proSubAccent} mt-2">Or $500/yr (Save $100) &middot; Perpetual $899 <span class="line-through">$1,500</span></div>`,
+          proCta: `Add ${cfg.label} Pro ($50/mo)`
+        },
+        annual: {
+          freeUnit: '/yr across all billing views',
+          plusBadge: 'Save $40/yr \u00B7 16.7% off',
+          plusBadgeCls: 'px-2.5 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/35 font-mono text-[10px] font-semibold text-emerald-400 uppercase whitespace-nowrap',
+          plusPriceHtml: `<div class="flex items-baseline gap-2.5 tabular-nums"><span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$200</span><span class="font-mono text-xs text-sf-muted">/yr</span><span class="font-mono text-xs text-emerald-400">Save $40/yr</span></div><div class="font-mono text-xs text-sf-muted mt-2">$16.67/mo effective &middot; Perpetual $349 <span class="line-through">$600</span></div>`,
+          plusCta: `Add ${cfg.label} Plus ($200/yr)`,
+          proBadge: 'Save $100/yr \u00B7 16.7% off',
+          proBadgeCls: 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 font-mono text-[10px] font-semibold text-emerald-400 uppercase whitespace-nowrap',
+          proPriceHtml: `<div class="flex items-baseline gap-2.5 tabular-nums"><span class="font-sans font-bold text-4xl tracking-tight ${cfg.proAccent}">$500</span><span class="font-mono text-xs text-sf-muted">/yr</span><span class="font-mono text-xs text-emerald-400">Save $100/yr</span></div><div class="font-mono text-xs ${cfg.proSubAccent} mt-2">$41.67/mo effective &middot; Perpetual $899 <span class="line-through">$1,500</span></div>`,
+          proCta: `Add ${cfg.label} Pro ($500/yr)`
+        },
+        lifetime: {
+          freeUnit: 'across all billing views',
+          plusBadge: 'Founding Price \u00B7 42% OFF',
+          plusBadgeCls: 'px-2.5 py-0.5 rounded-full bg-forge-gold/15 border border-forge-gold/45 font-mono text-[10px] font-semibold text-forge-goldHover uppercase whitespace-nowrap',
+          plusPriceHtml: `<div class="flex items-baseline gap-2.5 tabular-nums"><span class="font-sans font-bold text-4xl tracking-tight text-sf-text">$349</span><span class="font-mono text-sm text-sf-muted line-through">$600</span><span class="font-mono text-xs text-forge-goldHover">Perpetual</span></div><div class="font-mono text-xs text-sf-muted mt-2">Saves $251 (41.8% off) &middot; or $20/mo, $200/yr</div>`,
+          plusCta: `Add ${cfg.label} Plus ($349 Perpetual)`,
+          proBadge: 'Founding Price \u00B7 40% OFF',
+          proBadgeCls: 'px-2.5 py-0.5 rounded-full bg-forge-gold/20 border border-forge-gold/55 font-mono text-[10px] font-semibold text-forge-goldHover uppercase whitespace-nowrap',
+          proPriceHtml: `<div class="flex items-baseline gap-2.5 tabular-nums"><span class="font-sans font-bold text-4xl tracking-tight ${cfg.proAccent}">$899</span><span class="font-mono text-sm text-sf-muted line-through">$1,500</span><span class="font-mono text-xs text-forge-goldHover">Perpetual</span></div><div class="font-mono text-xs ${cfg.proSubAccent} mt-2">Saves $601 (40.1% off) &middot; or $50/mo, $500/yr</div>`,
+          proCta: `Add ${cfg.label} Pro ($899 Perpetual)`
+        }
+      };
+
+      const v = views[normalized];
+      const freeUnit = document.getElementById(`${appKey}-free-unit`);
+      const plusBadge = document.getElementById(`${appKey}-plus-badge`);
+      const plusArea = document.getElementById(`${appKey}-plus-price-area`);
+      const plusCta = document.getElementById(`${appKey}-plus-cta`);
+      const proBadge = document.getElementById(`${appKey}-pro-badge`);
+      const proArea = document.getElementById(`${appKey}-pro-price-area`);
+      const proCta = document.getElementById(`${appKey}-pro-cta`);
+
+      if (freeUnit) freeUnit.textContent = v.freeUnit;
+      if (plusBadge) { plusBadge.textContent = v.plusBadge; plusBadge.className = v.plusBadgeCls; }
+      if (plusArea) plusArea.innerHTML = v.plusPriceHtml;
+      if (plusCta) plusCta.textContent = v.plusCta;
+      if (proBadge) { proBadge.textContent = v.proBadge; proBadge.className = v.proBadgeCls; }
+      if (proArea) proArea.innerHTML = v.proPriceHtml;
+      if (proCta) proCta.textContent = v.proCta;
+    }
+
+    function setTimberPricingBilling(mode) { applySuitePricingToggle('timber', mode); }
+    function setManifoldPricingBilling(mode) { applySuitePricingToggle('manifold', mode); }
+
     function cartHasPreorder() {
       return state.cart.some((item) => PRODUCTS[item.id]?.preorderOnly);
     }
@@ -3416,7 +3763,7 @@
       if (!container || !totalReadout) return;
 
       if (state.cart.length === 0) {
-        container.innerHTML = '<div class="p-4 rounded-xl bg-sf-deep border border-sf-border font-mono text-xs text-sf-muted">Your cart is empty. Add a Billet license or a 25% Off Timber/Manifold Pre-Order above.</div>';
+        container.innerHTML = '<div class="p-4 rounded-xl bg-sf-deep border border-sf-border font-mono text-xs text-sf-muted">Your cart is empty. Select a Billet, Timber, or Manifold license above.</div>';
         totalReadout.textContent = '$0.00';
         return;
       }
@@ -3871,6 +4218,8 @@
       setCamController('haas');
       setBilletWorkbench('parametric');
       setBilletPricingBilling('lifetime');
+      setTimberPricingBilling('lifetime');
+      setManifoldPricingBilling('lifetime');
       setCheckoutBilling('lifetime');
       initHeroCardInteractions();
       initCardSpotlights();
