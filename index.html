@@ -1072,7 +1072,7 @@
             <button type="button" onclick="openDownloadModal()" class="inline-flex items-center gap-1.5 hover:text-sf-text transition-colors">
               <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 18h3"/></svg>
               <span class="text-sf-text/90">Android</span>
-              <span class="text-emerald-400 text-[11px]" data-billet-android-version>v4.2.0</span>
+              <span class="text-emerald-400 text-[11px]" data-billet-android-version>v4.7.0</span>
             </button>
           </div>
         </div>
@@ -1232,7 +1232,7 @@
               <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
               <span class="font-sans text-xs font-semibold text-sf-text">SHA-256 Verified Releases</span>
             </div>
-            <p class="text-xs text-sf-muted mt-2 leading-relaxed">Every Windows <code class="text-sf-text/90">.exe</code> and Linux <code class="text-sf-text/90">.AppImage</code> ships with live SHA-256 checksums straight from Cloudflare R2.</p>
+            <p class="text-xs text-sf-muted mt-2 leading-relaxed">Every Windows <code class="text-sf-text/90">.exe</code>, Linux <code class="text-sf-text/90">.AppImage</code>, and Android <code class="text-sf-text/90">.apk</code> ships with live SHA-256 checksums straight from Cloudflare R2.</p>
           </div>
           <div class="md:px-6">
             <div class="flex items-center gap-2 text-forge-goldHover">
@@ -1321,7 +1321,7 @@
                 <button type="button" onclick="openDownloadModal()" class="inline-flex items-center gap-1.5 hover:text-sf-text transition-colors whitespace-nowrap">
                   <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 18h3"/></svg>
                   <span class="text-sf-text/90">Android</span>
-                  <span class="text-emerald-400 text-[11px]" data-billet-android-version>v4.2.0</span>
+                  <span class="text-emerald-400 text-[11px]" data-billet-android-version>v4.7.0</span>
                 </button>
                 <span class="text-white/15 hidden sm:inline" aria-hidden="true">&middot;</span>
                 <span class="text-emerald-400 whitespace-nowrap">Offline B-Rep Kernel</span>
@@ -2894,20 +2894,20 @@
   <!-- DIRECT INSTALLER DOWNLOAD MODAL (WIN .EXE, LINUX .APPIMAGE, APK)      -->
   <!-- ===================================================================== -->
   <div id="download-modal" class="sf-modal-backdrop fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
-    <div class="sf-modal-panel relative w-full max-w-3xl rounded-2xl bg-sf-card border border-white/[0.1] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+    <div class="sf-modal-panel relative w-full max-w-4xl rounded-2xl bg-sf-card border border-white/[0.1] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
       <!-- Clean Header with Live Release Badge -->
       <div class="flex items-center justify-between gap-4 px-6 py-4 bg-sf-deep border-b border-white/[0.08] shrink-0">
         <div class="flex items-center gap-3 min-w-0">
           <svg class="w-7 h-7 shrink-0"><use href="#logo-billet-hex"></use></svg>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <h3 id="dl-modal-title" class="font-sans font-bold text-base sm:text-lg text-sf-text tracking-tight">Download <span data-billet-release-name>Billet Desktop v4.6.7</span></h3>
+              <h3 id="dl-modal-title" class="font-sans font-bold text-base sm:text-lg text-sf-text tracking-tight">Download <span data-billet-release-name>Billet v4.7.1</span></h3>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/30 font-mono text-[10px] font-semibold text-emerald-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 Verified R2
               </span>
             </div>
-            <p class="font-mono text-[11px] text-sf-muted mt-0.5">Released <span data-billet-release-date>2026-12-14</span> &middot; Signed Cloudflare R2 channel</p>
+            <p class="font-mono text-[11px] text-sf-muted mt-0.5">Released <span data-billet-release-date>2026-12-14</span> &middot; Signed Cloudflare R2 channel (Windows, Linux &amp; Android)</p>
           </div>
         </div>
         <button onclick="closeDownloadModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-sf-muted hover:text-sf-text hover:bg-white/[0.06] transition-colors shrink-0">
@@ -2916,19 +2916,17 @@
       </div>
 
       <div class="p-6 space-y-5 overflow-y-auto">
-        <!-- Primary Side-by-Side Desktop Installers -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Primary 3-Platform Native Installers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Windows x64 -->
           <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-billet-ice/40 flex flex-col justify-between gap-4">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-billet-ice/10 border border-billet-ice/25 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5 text-billet-ice" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5 11.2 3.3v8H3v-6.8Zm9.3-1.4L21 1.8v9.5h-8.7V3.1ZM3 12.7h8.2v8L3 19.5v-6.8Zm9.3 0H21v9.5l-8.7-1.3v-8.2Z"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="font-sans font-semibold text-base text-sf-text">Windows x64</div>
-                  <div class="font-mono text-[11px] text-sf-muted truncate">Windows 10/11 &middot; <span data-billet-win-version>v4.6.7</span> &middot; <span data-billet-win-size>111 MB</span></div>
-                </div>
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-billet-ice/10 border border-billet-ice/25 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-billet-ice" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5 11.2 3.3v8H3v-6.8Zm9.3-1.4L21 1.8v9.5h-8.7V3.1ZM3 12.7h8.2v8L3 19.5v-6.8Zm9.3 0H21v9.5l-8.7-1.3v-8.2Z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-sans font-semibold text-base text-sf-text">Windows x64</div>
+                <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-win-version>v4.7.1</span> &middot; <span data-billet-win-size>111 MB</span></div>
               </div>
             </div>
 
@@ -2951,15 +2949,13 @@
 
           <!-- Linux x86_64 -->
           <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-white/[0.12] hover:border-billet-ice/45 transition-colors flex flex-col justify-between gap-4">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-forge-gold/10 border border-forge-gold/25 flex items-center justify-center shrink-0">
-                  <svg class="w-5 h-5 text-forge-goldHover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>
-                </div>
-                <div class="min-w-0">
-                  <div class="font-sans font-semibold text-base text-sf-text">Linux x86_64</div>
-                  <div class="font-mono text-[11px] text-sf-muted truncate">Portable AppImage &middot; <span data-billet-linux-version>v4.6.7</span> &middot; <span data-billet-linux-size>98.6 MB</span></div>
-                </div>
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-forge-gold/10 border border-forge-gold/25 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-forge-goldHover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-sans font-semibold text-base text-sf-text">Linux x86_64</div>
+                <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-linux-version>v4.7.1</span> &middot; <span data-billet-linux-size>98.7 MB</span></div>
               </div>
             </div>
 
@@ -2974,6 +2970,35 @@
                   <span id="sha256-linux-val" data-billet-sha256-linux class="text-sf-text/80 truncate select-all">FEBD54EAC1DD7D76DD718749BF2369B38F0B55BF01805D54190B144EB58534B0</span>
                 </div>
                 <button type="button" onclick="copyChecksum('sha256-linux-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-billet-iceHover text-[10px] font-medium shrink-0 transition-colors">
+                  Copy
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Android (ARM64) -->
+          <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-emerald-500/35 hover:border-emerald-400/70 transition-colors flex flex-col justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 18h3"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="font-sans font-semibold text-base text-sf-text">Android 11+</div>
+                <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-android-version>v4.7.0</span> &middot; <span data-billet-android-size>97.5 MB</span></div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <a data-billet-android href="https://api.siliconforge.net/api/updates/download?os=android" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 text-sf-deep hover:bg-emerald-300 font-sans font-semibold text-sm transition-colors shadow-md shadow-emerald-500/15">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                <span>Download .apk</span>
+              </a>
+              <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
+                <div class="min-w-0 flex items-center gap-1.5">
+                  <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
+                  <span id="sha256-android-val" data-billet-sha256-android class="text-sf-text/80 truncate select-all">3E7D39E82491BE687A68F33B0135762BACFA0248EBF307A9A972FB4CE0A9E889</span>
+                </div>
+                <button type="button" onclick="copyChecksum('sha256-android-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-emerald-300 text-[10px] font-medium shrink-0 transition-colors">
                   Copy
                 </button>
               </div>
@@ -2994,11 +3019,11 @@
             </div>
             <div class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-billet-ice/15 border border-billet-ice/40 text-billet-ice font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span>Install Billet above for Windows or Linux.</span>
+              <span>Install Billet above for Windows, Linux, or Android.</span>
             </div>
             <div class="flex items-start gap-2.5">
               <span class="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span>Click <strong class="text-billet-ice font-medium">Sign in with Google</strong> &mdash; unlocks 3 PCs, runs 100% offline.</span>
+              <span>Click <strong class="text-billet-ice font-medium">Sign in with Google</strong> &mdash; unlocks 3 devices, runs 100% offline.</span>
             </div>
           </div>
         </div>
@@ -3006,28 +3031,20 @@
         <!-- Collapsible Release Notes & Terminal Verification -->
         <details class="sf-details rounded-xl bg-sf-deep/65 border border-white/[0.08] overflow-hidden">
           <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.025] transition-colors select-none">
-            <span class="font-mono text-xs text-sf-text/90 font-medium">Release notes &amp; SHA-256 verification commands (<span data-billet-version>v4.6.7</span>)</span>
+            <span class="font-mono text-xs text-sf-text/90 font-medium">Release notes &amp; SHA-256 verification commands (<span data-billet-version>v4.7.1</span> &middot; Android <span data-billet-android-version>v4.7.0</span>)</span>
             <svg class="sf-details-chevron w-4 h-4 text-sf-muted transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
           </summary>
           <div class="px-4 pb-4 pt-2 border-t border-white/[0.07] space-y-3 font-mono text-[11px] text-sf-muted leading-relaxed">
-            <p data-billet-release-notes class="text-sf-text/85">Billet v4.6.7: Updated Ed25519 master verification key, 3-device seat activation and self-service deactivation, private Cloudflare R2 auto-updater, Google OAuth token proxy support, full OpenCASCADE geometry kernel, and ProGuard + ASM frame recomputation hardening.</p>
+            <p data-billet-release-notes class="text-sf-text/85">Billet Desktop: Updated Ed25519 master verification key, 3-device seat activation and self-service deactivation, private Cloudflare R2 auto-updater, Google OAuth token proxy support, and full OpenCASCADE geometry kernel.</p>
+            <p data-billet-android-notes class="text-emerald-300/90">Billet Android v4.7.0: Full Desktop v4.7.0 parity (Manifold v2.5.1 + Clipper2 + Lua 5.4.9 + Ed25519 3-device licensing, RevEng, CAM, Routing, multi-provider AI) with native Android touch, stylus &amp; GLES30 support.</p>
             <div class="space-y-1.5 pt-2 border-t border-white/[0.06]">
-              <div>Windows: <code class="text-billet-ice select-all">Get-FileHash .\<span data-billet-win-filename>Billet-4.6.7.exe</span> -Algorithm SHA256</code></div>
-              <div>Linux: <code class="text-billet-ice select-all">chmod +x <span data-billet-linux-filename>Billet-4.6.7-x86_64.AppImage</span> &amp;&amp; sha256sum <span data-billet-linux-filename>Billet-4.6.7-x86_64.AppImage</span></code></div>
-              <p class="text-[11px] text-sf-muted/85 pt-1">New independent builds may trigger a standard Windows SmartScreen prompt until download reputation builds. Confirm the SHA-256 hash matches above before running.</p>
+              <div>Windows: <code class="text-billet-ice select-all">Get-FileHash .\<span data-billet-win-filename>Billet-4.7.1.exe</span> -Algorithm SHA256</code></div>
+              <div>Linux: <code class="text-billet-ice select-all">chmod +x <span data-billet-linux-filename>Billet-4.7.1-x86_64.AppImage</span> &amp;&amp; sha256sum <span data-billet-linux-filename>Billet-4.7.1-x86_64.AppImage</span></code></div>
+              <div>Android: <code class="text-emerald-300 select-all">sha256sum <span data-billet-android-filename>Billet-4.7.0-android.apk</span></code> <span class="text-sf-muted">(allow "Install unknown apps" on Android 11+)</span></div>
+              <p class="text-[11px] text-sf-muted/85 pt-1">New independent builds may trigger a standard Windows SmartScreen or Android sideload prompt. Confirm the SHA-256 hash matches above before installing.</p>
             </div>
           </div>
         </details>
-
-        <!-- Quiet 1-Line Android Legacy Footer -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.07] font-mono text-[11px] text-sf-muted">
-          <div class="flex items-center gap-2">
-            <span class="text-sf-text/85 font-medium">Android</span>
-            <span class="px-1.5 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] text-[10px]">Legacy Preview</span>
-            <span><span data-billet-android-filename>Billet-4.2.0-app-release.apk</span> &middot; <span data-billet-android-version>v4.2.0</span> &middot; <span data-billet-android-size>12.8 MB</span></span>
-          </div>
-          <span class="text-sf-muted/80">Desktop R2 Priority</span>
-        </div>
 
         <div id="dl-status-box" class="hidden rounded-xl bg-sf-deep border border-forge-gold/50 p-3.5 font-mono text-xs text-forge-goldHover leading-relaxed"></div>
       </div>
@@ -3066,6 +3083,7 @@
     const DOWNLOAD_LINKS = {
       'billet-windows': 'https://api.siliconforge.net/api/updates/download?os=windows',
       'billet-linux': 'https://api.siliconforge.net/api/updates/download?os=linux',
+      'billet-android': 'https://api.siliconforge.net/api/updates/download?os=android',
     };
 
     // 2. Live Stripe Payment Links (Card & Google Pay enabled — uniform 3-tier pricing across Billet, Timber & Manifold):
@@ -4249,6 +4267,7 @@
     const BILLET_DOWNLOAD_URLS = {
       windows_x64: `${BILLET_API_BASE}/api/updates/download?os=windows`,
       linux_x64: `${BILLET_API_BASE}/api/updates/download?os=linux`,
+      android_arm64: `${BILLET_API_BASE}/api/updates/download?os=android`,
     };
 
     const originalTriggerProgramDownload = triggerProgramDownload;
@@ -4256,6 +4275,7 @@
       const dynamicUrl =
         targetKey === 'billet-windows' ? BILLET_DOWNLOAD_URLS.windows_x64 :
         targetKey === 'billet-linux' ? BILLET_DOWNLOAD_URLS.linux_x64 :
+        targetKey === 'billet-android' ? BILLET_DOWNLOAD_URLS.android_arm64 :
         DOWNLOAD_LINKS[targetKey];
 
       if (dynamicUrl) {
@@ -4290,26 +4310,32 @@
       if (meta.releaseName) setText('[data-billet-release-name]', meta.releaseName);
       if (meta.releaseDate) setText('[data-billet-release-date]', meta.releaseDate);
       if (meta.releaseNotes) setText('[data-billet-release-notes]', meta.releaseNotes);
+      if (meta.androidNotes) setText('[data-billet-android-notes]', meta.androidNotes);
 
       // Keep download buttons permanently pointed at the non-expiring 302 redirect endpoints
       setHref('[data-billet-windows]', BILLET_DOWNLOAD_URLS.windows_x64);
       setHref('[data-billet-linux]', BILLET_DOWNLOAD_URLS.linux_x64);
+      setHref('[data-billet-android]', BILLET_DOWNLOAD_URLS.android_arm64);
 
       if (meta.winFilename) setText('[data-billet-win-filename]', meta.winFilename);
       if (meta.linuxFilename) setText('[data-billet-linux-filename]', meta.linuxFilename);
+      if (meta.androidFilename) setText('[data-billet-android-filename]', meta.androidFilename);
 
       if (meta.winVersion) setText('[data-billet-win-version]', normalizeVersion(meta.winVersion));
       if (meta.linuxVersion) setText('[data-billet-linux-version]', normalizeVersion(meta.linuxVersion));
+      if (meta.androidVersion) setText('[data-billet-android-version]', normalizeVersion(meta.androidVersion));
 
       if (meta.winSize) setText('[data-billet-win-size]', formatBytes(meta.winSize));
       if (meta.linuxSize) setText('[data-billet-linux-size]', formatBytes(meta.linuxSize));
+      if (meta.androidSize) setText('[data-billet-android-size]', formatBytes(meta.androidSize));
 
       if (meta.winSha256) setText('[data-billet-sha256-win]', String(meta.winSha256).toUpperCase());
       if (meta.linuxSha256) setText('[data-billet-sha256-linux]', String(meta.linuxSha256).toUpperCase());
+      if (meta.androidSha256) setText('[data-billet-sha256-android]', String(meta.androidSha256).toUpperCase());
     }
 
     (async function syncBilletRelease() {
-      // Fetch live Windows & Linux release metadata in parallel from private R2 via api.siliconforge.net
+      // Fetch live Windows, Linux & Android release metadata in parallel from private R2 via api.siliconforge.net
       const fetchOsMeta = async (os) => {
         try {
           const res = await fetch(`${BILLET_API_BASE}/api/updates/latest?os=${os}`, {
@@ -4323,12 +4349,13 @@
         }
       };
 
-      const [winData, linuxData] = await Promise.all([
+      const [winData, linuxData, androidData] = await Promise.all([
         fetchOsMeta('windows'),
-        fetchOsMeta('linux')
+        fetchOsMeta('linux'),
+        fetchOsMeta('android')
       ]);
 
-      const primary = winData || linuxData;
+      const primary = winData || linuxData || androidData;
       if (!primary) return;
 
       const latestVer = primary.version || '';
@@ -4336,9 +4363,10 @@
 
       applyBilletReleaseUI({
         latestVersion: latestVer,
-        releaseName: normVer ? `Billet Desktop ${normVer}` : '',
+        releaseName: normVer ? `Billet ${normVer}` : '',
         releaseDate: (primary.releasedAt || '').slice(0, 10),
         releaseNotes: primary.changelog || '',
+        androidNotes: androidData?.changelog || '',
         winVersion: winData?.version || latestVer,
         winFilename: winData?.filename || (winData?.version ? `Billet-${winData.version}.exe` : ''),
         winSize: winData?.sizeBytes,
@@ -4347,6 +4375,10 @@
         linuxFilename: linuxData?.filename || (linuxData?.version ? `Billet-${linuxData.version}-x86_64.AppImage` : ''),
         linuxSize: linuxData?.sizeBytes,
         linuxSha256: linuxData?.sha256,
+        androidVersion: androidData?.version || '',
+        androidFilename: androidData?.filename || (androidData?.version ? `Billet-${androidData.version}-android.apk` : ''),
+        androidSize: androidData?.sizeBytes,
+        androidSha256: androidData?.sha256,
       });
     })();
   </script>

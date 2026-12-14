@@ -90,8 +90,8 @@ export default {
             'POST /api/auth/google/token',
             'POST /api/licenses/activate',
             'POST /api/licenses/deactivate',
-            'GET /api/updates/latest?os=windows|linux',
-            'GET /api/updates/download?os=windows|linux',
+            'GET /api/updates/latest?os=windows|linux|android',
+            'GET /api/updates/download?os=windows|linux|android',
           ],
         });
       }
@@ -848,11 +848,11 @@ async function verifyOwnLicenseBearer(token, env) {
 
 async function resolveLatestUpdateForOs(url, env) {
   const os = String(url.searchParams.get('os') || 'windows').trim().toLowerCase();
-  if (os !== 'windows' && os !== 'linux') {
+  if (os !== 'windows' && os !== 'linux' && os !== 'android') {
     return {
       errorResponse: jsonResponse(400, {
         error: 'INVALID_OS',
-        message: 'Query parameter "os" must be "windows" or "linux".',
+        message: 'Query parameter "os" must be "windows", "linux", or "android".',
       }),
     };
   }
