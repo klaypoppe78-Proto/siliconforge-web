@@ -1,0 +1,20 @@
+name = "siliconforge-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Bindings can be configured directly in the Cloudflare Dashboard (Workers & Pages -> Settings -> Bindings),
+# or uncommented below with your own D1 database_id if deploying via Wrangler CLI:
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "siliconforge-licenses"
+# database_id = "YOUR_D1_DATABASE_ID"
+#
+# [[r2_buckets]]
+# binding = "BILLET_RELEASES_R2"
+# bucket_name = "billet-releases"
+
+[vars]
+ADMIN_PRO_LIFETIME_EMAILS = "klaypoppe78@gmail.com"
+R2_BUCKET_NAME = "billet-releases"
+R2_PRESIGN_TTL_SECONDS = "900"
