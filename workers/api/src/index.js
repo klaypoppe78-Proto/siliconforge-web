@@ -91,6 +91,7 @@ export default {
             'POST /api/licenses/activate',
             'POST /api/licenses/deactivate',
             'GET /api/updates/latest?os=windows|linux',
+            'GET /api/updates/download?os=windows|linux',
           ],
         });
       }
@@ -109,6 +110,10 @@ export default {
 
       if (request.method === 'GET' && path === '/api/updates/latest') {
         return await handleUpdatesLatest(url, env);
+      }
+
+      if ((request.method === 'GET' || request.method === 'HEAD') && path === '/api/updates/download') {
+        return await handleUpdatesDownload(url, env);
       }
 
       return jsonResponse(404, {
@@ -134,7 +139,7 @@ export default {
 function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, HEAD, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept',
     'Cache-Control': 'no-store',
   };
@@ -838,42 +843,50 @@ async function verifyOwnLicenseBearer(token, env) {
 }
 
 // ============================================================================
-// 3. GET /api/updates/latest?os=windows|linux (Private R2 + Presigned URL)
+// 3. GET /api/updates/latest & GET/HEAD /api/updates/download (Private R2)
 // ============================================================================
 
-async function handleUpdatesLatest(url, env) {
+async function resolveLatestUpdateForOs(url, env) {
   const os = String(url.searchParams.get('os') || 'windows').trim().toLowerCase();
   if (os !== 'windows' && os !== 'linux') {
-    return jsonResponse(400, {
-      error: 'INVALID_OS',
-      message: 'Query parameter "os" must be "windows" or "linux".',
-    });
+    return {
+      errorResponse: jsonResponse(400, {
+        error: 'INVALID_OS',
+        message: 'Query parameter "os" must be "windows" or "linux".',
+      }),
+    };
   }
 
   if (!env.BILLET_RELEASES_R2) {
-    return jsonResponse(500, {
-      error: 'R2_NOT_BOUND',
-      message: 'R2 bucket binding "BILLET_RELEASES_R2" is not configured on this Worker.',
-    });
+    return {
+      errorResponse: jsonResponse(500, {
+        error: 'R2_NOT_BOUND',
+        message: 'R2 bucket binding "BILLET_RELEASES_R2" is not configured on this Worker.',
+      }),
+    };
   }
 
   const manifestKey = `billet/${os}/latest.json`;
   const obj = await env.BILLET_RELEASES_R2.get(manifestKey);
   if (!obj) {
-    return jsonResponse(404, {
-      error: 'MANIFEST_NOT_FOUND',
-      message: `No update manifest found at ${manifestKey} in private R2.`,
-    });
+    return {
+      errorResponse: jsonResponse(404, {
+        error: 'MANIFEST_NOT_FOUND',
+        message: `No update manifest found at ${manifestKey} in private R2.`,
+      }),
+    };
   }
 
   let manifest;
   try {
     manifest = await obj.json();
   } catch {
-    return jsonResponse(500, {
-      error: 'INVALID_MANIFEST_JSON',
-      message: `Manifest at ${manifestKey} is not valid JSON.`,
-    });
+    return {
+      errorResponse: jsonResponse(500, {
+        error: 'INVALID_MANIFEST_JSON',
+        message: `Manifest at ${manifestKey} is not valid JSON.`,
+      }),
+    };
   }
 
   const version = String(manifest.version || manifest.latest_version || '').replace(/^v/i, '').trim();
@@ -889,16 +902,29 @@ async function handleUpdatesLatest(url, env) {
     ''
   ).replace(/^\/+/, '').trim();
 
-  if (!objectKey && manifest.fileName) {
-    objectKey = `billet/${os}/${String(manifest.fileName).replace(/^\/+/, '')}`;
+  if (!objectKey && (manifest.filename || manifest.fileName)) {
+    objectKey = `billet/${os}/${String(manifest.filename || manifest.fileName).replace(/^\/+/, '')}`;
   }
 
   if (!version || !objectKey) {
-    return jsonResponse(500, {
-      error: 'INCOMPLETE_MANIFEST',
-      message: `Manifest ${manifestKey} must include "version" and "objectKey" (or "fileName").`,
-    });
+    return {
+      errorResponse: jsonResponse(500, {
+        error: 'INCOMPLETE_MANIFEST',
+        message: `Manifest ${manifestKey} must include "version" and "objectKey" (or "filename").`,
+      }),
+    };
   }
+
+  const filename = String(
+    manifest.filename ||
+    manifest.fileName ||
+    objectKey.split('/').pop() ||
+    ''
+  ).trim();
+
+  const rawReleasedAt = manifest.releasedAt || manifest.release_date || manifest.releaseDate || '';
+  const uploadedDate = obj.uploaded ? new Date(obj.uploaded).toISOString().slice(0, 10) : '';
+  const releasedAt = String(rawReleasedAt || uploadedDate).trim();
 
   const accountId = String(env.R2_ACCOUNT_ID || '').trim();
   const accessKeyId = String(env.R2_ACCESS_KEY_ID || '').trim();
@@ -906,10 +932,12 @@ async function handleUpdatesLatest(url, env) {
   const bucketName = String(env.R2_BUCKET_NAME || 'billet-releases').trim();
 
   if (!accountId || !accessKeyId || !secretAccessKey || !bucketName) {
-    return jsonResponse(500, {
-      error: 'R2_SIGNING_MISCONFIGURED',
-      message: 'R2_ACCOUNT_ID, R2_BUCKET_NAME, R2_ACCESS_KEY_ID, and R2_SECRET_ACCESS_KEY must be set to mint presigned download URLs.',
-    });
+    return {
+      errorResponse: jsonResponse(500, {
+        error: 'R2_SIGNING_MISCONFIGURED',
+        message: 'R2_ACCOUNT_ID, R2_BUCKET_NAME, R2_ACCESS_KEY_ID, and R2_SECRET_ACCESS_KEY must be set to mint presigned download URLs.',
+      }),
+    };
   }
 
   const rawTtl = Number(env.R2_PRESIGN_TTL_SECONDS || 900);
@@ -924,13 +952,35 @@ async function handleUpdatesLatest(url, env) {
     expiresInSeconds: ttlSeconds,
   });
 
-  return jsonResponse(200, {
-    version,
-    sha256,
-    sizeBytes,
-    changelog,
-    downloadUrl,
-    expiresInSeconds: ttlSeconds,
+  return {
+    data: {
+      version,
+      filename,
+      sha256,
+      sizeBytes,
+      changelog,
+      releasedAt,
+      downloadUrl,
+      expiresInSeconds: ttlSeconds,
+    },
+  };
+}
+
+async function handleUpdatesLatest(url, env) {
+  const result = await resolveLatestUpdateForOs(url, env);
+  if (result.errorResponse) return result.errorResponse;
+  return jsonResponse(200, result.data);
+}
+
+async function handleUpdatesDownload(url, env) {
+  const result = await resolveLatestUpdateForOs(url, env);
+  if (result.errorResponse) return result.errorResponse;
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: result.data.downloadUrl,
+      ...corsHeaders(),
+    },
   });
 }
 

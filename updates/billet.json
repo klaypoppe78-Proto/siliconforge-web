@@ -1,31 +1,26 @@
 {
   "app": "billet",
   "display_name": "Billet",
-  "repository": "https://github.com/klaypoppe78-Proto/siliconforge-releases",
-  "latest_version": "4.6.1",
-  "release_name": "Billet Desktop v4.6.1",
-  "release_url": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/tag/v4.6.1",
-  "version_code": 461,
-  "release_date": "2026-12-10",
-  "notes": "this is the Linux port update and transition from 2.5D CAM to 3D CAM",
+  "distribution": "https://api.siliconforge.net",
+  "latest_version": "4.6.7",
+  "release_name": "Billet Desktop v4.6.7",
+  "version_code": 467,
+  "release_date": "2026-12-14",
+  "notes": "Billet v4.6.7: Updated Ed25519 master verification key, 3-device seat activation and self-service deactivation, private Cloudflare R2 auto-updater, Google OAuth token proxy support, full OpenCASCADE geometry kernel, and ProGuard + ASM frame recomputation hardening.",
   "platform_versions": {
-    "windows_x64": "4.6.1",
-    "linux_x64": "4.6.1",
-    "android_arm64": "4.2.0"
+    "windows_x64": "4.6.7",
+    "linux_x64": "4.6.7"
   },
   "sizes": {
-    "windows_x64": 151763456,
-    "linux_x64": 143063544,
-    "android_arm64": 13380412
+    "windows_x64": 116660224,
+    "linux_x64": 103373304
   },
   "downloads": {
-    "windows_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.6.1/Billet-4.6.1.exe",
-    "linux_x64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.6.1/Billet-4.6.1-x86_64.AppImage",
-    "android_arm64": "https://github.com/klaypoppe78-Proto/siliconforge-releases/releases/download/v4.2.0/Billet-4.2.0-app-release.apk"
+    "windows_x64": "https://api.siliconforge.net/api/updates/download?os=windows",
+    "linux_x64": "https://api.siliconforge.net/api/updates/download?os=linux"
   },
   "sha256": {
-    "windows_x64": "F0B86BEFDCC9D0524161718A628BE5FCE010646E0377B4C9F350CDE45DEFE27E",
-    "linux_x64": "1C06E786443FDD6741D13C290BA9E91FD18EFB3A0F720C67C3B314F5EDCC8BF0",
-    "android_arm64": "6483FFD4937EBC69AE4D240F40A7A20133E3B1CA4FCE388E703E3516915AE384"
+    "windows_x64": "F1E895490683F933EBEFDD0ECA052BFCCC3417B812EE13303708A9025F9ACB25",
+    "linux_x64": "FEBD54EAC1DD7D76DD718749BF2369B38F0B55BF01805D54190B144EB58534B0"
   }
 }

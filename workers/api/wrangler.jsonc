@@ -20,13 +20,12 @@
       "database_id": "ed96550f-1aab-46dd-b680-dc362743b846"
     }
   ],
-  // Enable R2 in Cloudflare Dashboard -> R2 Object Storage, create private bucket "billet-releases", then bind BILLET_RELEASES_R2:
-  // "r2_buckets": [
-  //   {
-  //     "binding": "BILLET_RELEASES_R2",
-  //     "bucket_name": "billet-releases"
-  //   }
-  // ],
+  "r2_buckets": [
+    {
+      "binding": "BILLET_RELEASES_R2",
+      "bucket_name": "billet-releases"
+    }
+  ],
   "vars": {
     "ADMIN_PRO_LIFETIME_EMAILS": "klaypoppe78@gmail.com",
     "R2_BUCKET_NAME": "billet-releases",
