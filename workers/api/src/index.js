@@ -116,7 +116,13 @@ export default {
         message: `Unknown route: ${request.method} ${path}`,
       });
     } catch (err) {
-      console.error('Unhandled worker error:', err);
+      console.error(JSON.stringify({
+        level: 'error',
+        message: 'Unhandled worker error',
+        method: request.method,
+        path,
+        error: err instanceof Error ? err.message : String(err),
+      }));
       return jsonResponse(500, {
         error: 'INTERNAL_ERROR',
         message: err instanceof Error ? err.message : 'Unexpected server error.',
