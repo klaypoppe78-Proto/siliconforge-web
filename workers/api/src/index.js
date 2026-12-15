@@ -39,31 +39,62 @@ const ED25519_PKCS8_PREFIX = new Uint8Array([
   0x03, 0x2b, 0x65, 0x70, 0x04, 0x22, 0x04, 0x20,
 ]);
 
-// Stripe Product ID -> Billet tier mapping (consolidation: legacy Ultimate -> pro)
+function normalizeProduct(raw) {
+  const s = String(raw || '').trim().toLowerCase();
+  if (s === 'timber' || s.startsWith('timber-') || s.startsWith('timber_')) return 'timber';
+  if (s === 'suite' || s === 'siliconforge_suite' || s === 'siliconforge-suite') return 'suite';
+  return 'billet';
+}
+
+// Stripe Product ID -> { product, tier } mapping (consolidation: legacy Ultimate -> pro)
 const STRIPE_PRODUCT_TIER = {
-  prod_VjOFEOz1qMjPHa: 'plus', // Billet Plus
-  prod_VjOF5gbyCQQUhM: 'pro',  // Billet Pro
-  prod_VjOFEshPnvZxfJ: 'pro',  // Legacy Billet Ultimate -> Pro
+  prod_VjOFEOz1qMjPHa: { product: 'billet', tier: 'plus' }, // Billet Plus
+  prod_VjOF5gbyCQQUhM: { product: 'billet', tier: 'pro' },  // Billet Pro
+  prod_VjOFEshPnvZxfJ: { product: 'billet', tier: 'pro' },  // Legacy Billet Ultimate -> Pro
+  prod_VjOFEYGjArmeu1: { product: 'timber', tier: 'plus' }, // Timber Plus
+  prod_VjOFpES6x6nrfz: { product: 'timber', tier: 'pro' },  // Timber Pro
 };
 
-// Known Stripe Price IDs -> { tier, term } fallback alongside dynamic price.type / price.recurring inspection
+// Known Stripe Price IDs -> { product, tier, term } fallback alongside dynamic price inspection
 const STRIPE_PRICE_MAP = {
   // Current live Billet Plus prices
-  price_1Ula1KLJnYZx1rkbDO0lkFdY: { tier: 'plus', term: 'monthly' },
-  price_1Ula1KLJnYZx1rkbP5X6EQZw: { tier: 'plus', term: 'annual' },
-  price_1Ula1LLJnYZx1rkb89ivHNG0: { tier: 'plus', term: 'lifetime' },
+  price_1Ula1KLJnYZx1rkbDO0lkFdY: { product: 'billet', tier: 'plus', term: 'monthly' },
+  price_1Ula1KLJnYZx1rkbP5X6EQZw: { product: 'billet', tier: 'plus', term: 'annual' },
+  price_1Ula1LLJnYZx1rkb89ivHNG0: { product: 'billet', tier: 'plus', term: 'lifetime' },
   // Current live Billet Pro prices
-  price_1UktOXLJnYZx1rkb93LCLl0U: { tier: 'pro', term: 'monthly' },
-  price_1UktOXLJnYZx1rkbNYStTynH: { tier: 'pro', term: 'annual' },
-  price_1Ula1LLJnYZx1rkbx8lJaYwq: { tier: 'pro', term: 'lifetime' },
+  price_1UktOXLJnYZx1rkb93LCLl0U: { product: 'billet', tier: 'pro', term: 'monthly' },
+  price_1UktOXLJnYZx1rkbNYStTynH: { product: 'billet', tier: 'pro', term: 'annual' },
+  price_1Ula1LLJnYZx1rkbx8lJaYwq: { product: 'billet', tier: 'pro', term: 'lifetime' },
   // Previous live Billet Plus / Pro / Ultimate prices (honor existing paid customers)
-  price_1UktOVLJnYZx1rkbS75YgGza: { tier: 'plus', term: 'monthly' },
-  price_1UktOWLJnYZx1rkbKfqKdHKq: { tier: 'plus', term: 'annual' },
-  price_1UktOWLJnYZx1rkbbXCeSnJe: { tier: 'plus', term: 'lifetime' },
-  price_1UktOYLJnYZx1rkby1tTpyXe: { tier: 'pro', term: 'lifetime' },
-  price_1UktOYLJnYZx1rkbLSO9m3LS: { tier: 'pro', term: 'monthly' },
-  price_1UktOZLJnYZx1rkbHnhZPEG9: { tier: 'pro', term: 'annual' },
-  price_1UktOZLJnYZx1rkbvIKJdbTe: { tier: 'pro', term: 'lifetime' },
+  price_1UktOVLJnYZx1rkbS75YgGza: { product: 'billet', tier: 'plus', term: 'monthly' },
+  price_1UktOWLJnYZx1rkbKfqKdHKq: { product: 'billet', tier: 'plus', term: 'annual' },
+  price_1UktOWLJnYZx1rkbbXCeSnJe: { product: 'billet', tier: 'plus', term: 'lifetime' },
+  price_1UktOYLJnYZx1rkby1tTpyXe: { product: 'billet', tier: 'pro', term: 'lifetime' },
+  price_1UktOYLJnYZx1rkbLSO9m3LS: { product: 'billet', tier: 'pro', term: 'monthly' },
+  price_1UktOZLJnYZx1rkbHnhZPEG9: { product: 'billet', tier: 'pro', term: 'annual' },
+  price_1UktOZLJnYZx1rkbvIKJdbTe: { product: 'billet', tier: 'pro', term: 'lifetime' },
+  // Current live Timber Plus prices
+  price_1UmcBlLJnYZx1rkb3YySb7sE: { product: 'timber', tier: 'plus', term: 'monthly' },
+  price_1UmcBlLJnYZx1rkbRItavEc2: { product: 'timber', tier: 'plus', term: 'annual' },
+  price_1UmcBlLJnYZx1rkbeYB70djs: { product: 'timber', tier: 'plus', term: 'lifetime' },
+  // Legacy / Pre-Order Timber Plus prices
+  price_1UktOqLJnYZx1rkb7fTx0sv4: { product: 'timber', tier: 'plus', term: 'annual' },
+  price_1UktOrLJnYZx1rkbuc3GcSAF: { product: 'timber', tier: 'plus', term: 'lifetime' },
+  price_1UiI9FLJnYZx1rkbnvUOf8s9: { product: 'timber', tier: 'plus', term: 'annual' },
+  price_1UiI9FLJnYZx1rkbj7BHE0nk: { product: 'timber', tier: 'plus', term: 'lifetime' },
+  price_1UiI9DLJnYZx1rkbaZWlFj6d: { product: 'timber', tier: 'plus', term: 'annual' },
+  price_1UiI9DLJnYZx1rkbTbaax5yB: { product: 'timber', tier: 'plus', term: 'lifetime' },
+  // Current live Timber Pro prices
+  price_1UmcBmLJnYZx1rkb1goX4n6z: { product: 'timber', tier: 'pro', term: 'monthly' },
+  price_1UmcBmLJnYZx1rkb9DXRSz0b: { product: 'timber', tier: 'pro', term: 'annual' },
+  price_1UmcBnLJnYZx1rkbeW40A4yN: { product: 'timber', tier: 'pro', term: 'lifetime' },
+  // Legacy / Pre-Order Timber Pro prices
+  price_1UktOrLJnYZx1rkbSCKNdoGj: { product: 'timber', tier: 'pro', term: 'annual' },
+  price_1UktOsLJnYZx1rkbuDRZBpgM: { product: 'timber', tier: 'pro', term: 'lifetime' },
+  price_1UiI9FLJnYZx1rkbdI0bUGVQ: { product: 'timber', tier: 'pro', term: 'annual' },
+  price_1UiI9FLJnYZx1rkbTY87YfBf: { product: 'timber', tier: 'pro', term: 'lifetime' },
+  price_1UiI9DLJnYZx1rkbFkb8p3qp: { product: 'timber', tier: 'pro', term: 'annual' },
+  price_1UiI9DLJnYZx1rkbLS6ZtXnw: { product: 'timber', tier: 'pro', term: 'lifetime' },
 };
 
 const TIER_RANK = { free: 0, plus: 1, pro: 2 };
@@ -315,13 +346,15 @@ async function handleLicenseActivate(request, env) {
   const hostname = String(body.hostname || 'Unknown PC').trim().slice(0, 128) || 'Unknown PC';
   const os = String(body.os || 'desktop').trim().slice(0, 64) || 'desktop';
   const appVersion = String(body.appVersion || '').trim().slice(0, 32);
+  const requestedProduct = normalizeProduct(body.product || 'billet');
+  const productLabel = requestedProduct === 'timber' ? 'Timber' : 'Billet';
 
-  const entitlement = await resolveEntitlementForEmail(env, email);
+  const entitlement = await resolveEntitlementForEmail(env, email, requestedProduct);
   if (!entitlement) {
     return jsonResponse(403, {
       error: 'NO_ACTIVE_LICENSE',
       email,
-      message: `No active Billet Plus or Pro license was found for ${email}. Sign in with the email used at Stripe checkout, or purchase a license at https://siliconforge.net/#billet.`,
+      message: `No active ${productLabel} Plus or Pro license was found for ${email}. Sign in with the email used at Stripe checkout, or purchase a license at https://siliconforge.net/#${requestedProduct}.`,
     });
   }
 
@@ -365,7 +398,7 @@ async function handleLicenseActivate(request, env) {
 
   const issued = nowIso.slice(0, 10);
   const licensePayload = {
-    product: 'billet',
+    product: entitlement.product || requestedProduct,
     tier: entitlement.tier,
     term: entitlement.term,
     seats: maxSeats,
@@ -554,12 +587,12 @@ async function verifyGoogleIdToken(idToken, env) {
 // Entitlement Lookup (Owner Allowlist -> D1 Overrides -> Live Stripe API)
 // ============================================================================
 
-async function resolveEntitlementForEmail(env, emailLower) {
+async function resolveEntitlementForEmail(env, emailLower, requestedProduct = 'billet') {
   const configuredAdmins = getCsvList(env.ADMIN_PRO_LIFETIME_EMAILS || '').map((e) => e.toLowerCase());
   const admins = new Set([...DEFAULT_ADMIN_EMAILS, ...configuredAdmins]);
   if (admins.has(emailLower)) {
     return {
-      product: 'billet',
+      product: requestedProduct,
       tier: 'pro',
       term: 'lifetime',
       seats: DEFAULT_SEAT_LIMIT,
@@ -568,17 +601,19 @@ async function resolveEntitlementForEmail(env, emailLower) {
     };
   }
 
-  // Check D1 manual overrides
+  // Check D1 manual overrides matching requested product (or Silicon Forge Suite)
   if (env.DB) {
     const override = await env.DB
       .prepare('SELECT product, tier, term, seats, expires FROM entitlement_overrides WHERE LOWER(email) = ? LIMIT 1')
       .bind(emailLower)
       .first();
     if (override) {
+      const overrideProduct = normalizeProduct(override.product || 'billet');
+      const productMatches = overrideProduct === 'suite' || overrideProduct === requestedProduct;
       const todayYmd = new Date().toISOString().slice(0, 10);
-      if (!override.expires || String(override.expires) >= todayYmd) {
+      if (productMatches && (!override.expires || String(override.expires) >= todayYmd)) {
         return {
-          product: String(override.product || 'billet'),
+          product: overrideProduct,
           tier: normalizeTier(override.tier),
           term: String(override.term || 'lifetime'),
           seats: Number(override.seats || DEFAULT_SEAT_LIMIT),
@@ -595,7 +630,7 @@ async function resolveEntitlementForEmail(env, emailLower) {
     return null;
   }
 
-  return await lookupStripeEntitlement(stripeKey, emailLower);
+  return await lookupStripeEntitlement(stripeKey, emailLower, requestedProduct);
 }
 
 async function stripeGet(stripeKey, pathAndQuery) {
@@ -616,19 +651,31 @@ function classifyStripePrice(priceObj) {
   if (!priceObj) return null;
   if (STRIPE_PRICE_MAP[priceObj.id]) {
     const mapped = STRIPE_PRICE_MAP[priceObj.id];
-    const term = mapped.term;
-    return { tier: mapped.tier, term };
+    return { product: mapped.product, tier: mapped.tier, term: mapped.term };
   }
 
   const productId = typeof priceObj.product === 'string' ? priceObj.product : priceObj.product?.id;
-  let tier = productId ? STRIPE_PRODUCT_TIER[productId] : null;
+  const prodEntry = productId ? STRIPE_PRODUCT_TIER[productId] : null;
+  let product = prodEntry?.product || null;
+  let tier = prodEntry?.tier || null;
+
+  const rawMetaId = String(
+    priceObj.metadata?.product_id ||
+    priceObj.product?.metadata?.product_id ||
+    priceObj.nickname ||
+    ''
+  ).trim().toLowerCase();
+
+  if (!product) {
+    if (rawMetaId.includes('timber')) product = 'timber';
+    else if (rawMetaId.includes('suite')) product = 'suite';
+    else if (rawMetaId.includes('billet')) product = 'billet';
+  }
 
   if (!tier) {
     const metaTier = normalizeTier(
       priceObj.metadata?.tier ||
-      priceObj.metadata?.product_id ||
-      priceObj.product?.metadata?.product_id ||
-      priceObj.nickname ||
+      rawMetaId ||
       ''
     );
     if (metaTier === 'pro' || metaTier === 'plus') tier = metaTier;
@@ -640,7 +687,7 @@ function classifyStripePrice(priceObj) {
   if (priceObj.type === 'recurring' && priceObj.recurring?.interval) {
     term = priceObj.recurring.interval === 'year' ? 'annual' : 'monthly';
   }
-  return { tier, term };
+  return { product: product || 'billet', tier, term };
 }
 
 function pickBestEntitlement(best, candidate) {
@@ -659,8 +706,11 @@ function pickBestEntitlement(best, candidate) {
   return candidate.expires > best.expires ? candidate : best;
 }
 
-async function lookupStripeEntitlement(stripeKey, emailLower) {
+async function lookupStripeEntitlement(stripeKey, emailLower, requestedProduct = 'billet') {
   let best = null;
+
+  const matchesRequestedProduct = (classified) =>
+    classified.product === 'suite' || classified.product === requestedProduct;
 
   // 1. Lookup Stripe Customers matching this email & check their subscriptions + invoices/charges
   const customersRes = await stripeGet(
@@ -678,13 +728,13 @@ async function lookupStripeEntitlement(stripeKey, emailLower) {
       if (sub.status !== 'active' && sub.status !== 'trialing') continue;
       for (const item of sub.items?.data || []) {
         const classified = classifyStripePrice(item.price);
-        if (!classified) continue;
+        if (!classified || !matchesRequestedProduct(classified)) continue;
         const periodEndSec = sub.current_period_end || item.current_period_end;
         const expiresYmd = periodEndSec
           ? new Date(periodEndSec * 1000).toISOString().slice(0, 10)
           : null;
         best = pickBestEntitlement(best, {
-          product: 'billet',
+          product: classified.product === 'suite' ? 'suite' : requestedProduct,
           tier: classified.tier,
           term: classified.term,
           seats: DEFAULT_SEAT_LIMIT,
@@ -715,10 +765,10 @@ async function lookupStripeEntitlement(stripeKey, emailLower) {
 
     for (const li of sess.line_items?.data || []) {
       const classified = classifyStripePrice(li.price);
-      if (!classified) continue;
+      if (!classified || !matchesRequestedProduct(classified)) continue;
       if (sess.mode === 'payment' || classified.term === 'lifetime') {
         best = pickBestEntitlement(best, {
-          product: 'billet',
+          product: classified.product === 'suite' ? 'suite' : requestedProduct,
           tier: classified.tier,
           term: 'lifetime',
           seats: DEFAULT_SEAT_LIMIT,
@@ -734,8 +784,8 @@ async function lookupStripeEntitlement(stripeKey, emailLower) {
 
 function normalizeTier(raw) {
   const s = String(raw || '').trim().toLowerCase();
-  if (s === 'plus' || s.includes('billet-plus')) return 'plus';
-  if (s === 'pro' || s === 'ultimate' || s.includes('billet-pro') || s.includes('billet-ultimate') || s.includes('suite')) {
+  if (s === 'plus' || s.includes('billet-plus') || s.includes('timber-plus')) return 'plus';
+  if (s === 'pro' || s === 'ultimate' || s.includes('billet-pro') || s.includes('billet-ultimate') || s.includes('timber-pro') || s.includes('suite')) {
     return 'pro';
   }
   return 'free';
@@ -848,6 +898,8 @@ async function verifyOwnLicenseBearer(token, env) {
 
 async function resolveLatestUpdateForOs(url, env) {
   const os = String(url.searchParams.get('os') || 'windows').trim().toLowerCase();
+  const rawApp = String(url.searchParams.get('app') || 'billet').trim().toLowerCase();
+  const app = rawApp === 'timber' ? 'timber' : 'billet';
   if (os !== 'windows' && os !== 'linux' && os !== 'android') {
     return {
       errorResponse: jsonResponse(400, {
@@ -866,7 +918,7 @@ async function resolveLatestUpdateForOs(url, env) {
     };
   }
 
-  const manifestKey = `billet/${os}/latest.json`;
+  const manifestKey = `${app}/${os}/latest.json`;
   const obj = await env.BILLET_RELEASES_R2.get(manifestKey);
   if (!obj) {
     return {
@@ -903,7 +955,7 @@ async function resolveLatestUpdateForOs(url, env) {
   ).replace(/^\/+/, '').trim();
 
   if (!objectKey && (manifest.filename || manifest.fileName)) {
-    objectKey = `billet/${os}/${String(manifest.filename || manifest.fileName).replace(/^\/+/, '')}`;
+    objectKey = `${app}/${os}/${String(manifest.filename || manifest.fileName).replace(/^\/+/, '')}`;
   }
 
   if (!version || !objectKey) {
@@ -954,6 +1006,7 @@ async function resolveLatestUpdateForOs(url, env) {
 
   return {
     data: {
+      app,
       version,
       filename,
       sha256,
