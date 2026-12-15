@@ -1,0 +1,22 @@
+{
+  "app": "timber",
+  "display_name": "Timber",
+  "distribution": "https://api.siliconforge.net",
+  "latest_version": "0.1.5",
+  "release_name": "Timber Desktop v0.1.5",
+  "version_code": 6,
+  "release_date": "2026-12-15",
+  "notes": "Timber v0.1.5: Offline-first Architectural & Structural 3D BIM Studio (FT-IN IRC units, 2D Plan Drawing Workbench with multi-story ghost underlay, automated stick & post-frame 3D framing, gable/hip/gambrel/monitor roofs, porches, IRC/NDS span calculator, 1D cutting-stock lumber BOM, Integrated Electrical/Plumbing MEP with IRC R602.6 bore-hole audit, Solar Sun Studies, 7-sheet vector Blueprints PDF export, and timber.* Lua scripting).",
+  "platform_versions": {
+    "windows_x64": "0.1.5"
+  },
+  "sizes": {
+    "windows_x64": 175045120
+  },
+  "downloads": {
+    "windows_x64": "https://api.siliconforge.net/api/updates/download?app=timber&os=windows"
+  },
+  "sha256": {
+    "windows_x64": "37c307bff4c38d90d8e837afaada2c46f99489b57ffdcb5ea4602192943e4279"
+  }
+}

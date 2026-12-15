@@ -946,7 +946,7 @@
       </button>
       <button onclick="navigate('timber'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-timber-cedar flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
-        Timber — Architectural Studio (Founding Pre-Order)
+        Timber — Architectural Studio (Shipping Now)
       </button>
       <button onclick="navigate('manifold'); toggleMobileNav(false)" class="w-full text-left px-4 py-3 rounded-xl bg-sf-bg border border-sf-border text-sm font-semibold text-sf-text hover:border-manifold-cyan flex items-center gap-2.5">
         <svg class="w-5 h-5 shrink-0"><use href="#logo-manifold-octagon"></use></svg>
@@ -1021,11 +1021,11 @@
           </div>
 
           <div class="mb-7 flex justify-center hero-stagger hero-stagger-1">
-            <button type="button" onclick="openDownloadModal()" class="group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.1] hover:border-forge-gold/45 text-sf-text/90 font-mono text-[11px] sm:text-xs tracking-wide transition-colors">
+            <button type="button" onclick="openDownloadModal('billet')" class="group inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.1] hover:border-forge-gold/45 text-sf-text/90 font-mono text-[11px] sm:text-xs tracking-wide transition-colors">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)] shrink-0"></span>
-              <span>Billet <span class="text-billet-ice font-semibold" data-billet-version>v4.6.7</span> Shipping</span>
-              <span class="text-sf-border" aria-hidden="true">|</span>
-              <span class="text-forge-goldHover">Founding Perpetual Licensing Live</span>
+              <span>Billet <span class="text-billet-ice font-semibold" data-billet-version>v4.7.1</span> &amp; Timber <span class="text-timber-brass font-semibold" data-timber-version>v0.1.5</span> Shipping</span>
+              <span class="text-sf-border hidden sm:inline" aria-hidden="true">|</span>
+              <span class="text-forge-goldHover hidden sm:inline">Founding Perpetual Licensing</span>
             </button>
           </div>
 
@@ -1039,14 +1039,13 @@
           </p>
 
           <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <button onclick="openDownloadModal()" class="hero-stagger hero-stagger-4 w-full sm:w-auto px-6 py-3.5 rounded-xl font-sans font-semibold text-sm bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all shadow-lg shadow-billet-ice/20 flex items-center justify-center gap-2.5 whitespace-nowrap">
+            <button onclick="openDownloadModal('billet')" class="hero-stagger hero-stagger-4 w-full sm:w-auto px-6 py-3.5 rounded-xl font-sans font-semibold text-sm bg-billet-ice text-billet-navy hover:bg-billet-iceHover transition-all shadow-lg shadow-billet-ice/20 flex items-center justify-center gap-2.5 whitespace-nowrap">
               <svg class="w-5 h-5 shrink-0"><use href="#logo-billet-hex"></use></svg>
-              <span>Download Billet <span data-billet-version>v4.6.7</span></span>
+              <span>Download Billet <span data-billet-version>v4.7.1</span></span>
             </button>
-            <button onclick="navigate('timber')" class="hero-stagger hero-stagger-5 w-full sm:w-auto px-5 py-3.5 rounded-xl font-sans font-semibold text-sm bg-sf-card/80 text-sf-text border border-white/[0.1] hover:border-timber-cedar/80 hover:bg-timber-forest/40 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+            <button onclick="openDownloadModal('timber')" class="hero-stagger hero-stagger-5 w-full sm:w-auto px-5 py-3.5 rounded-xl font-sans font-semibold text-sm bg-timber-cedar/20 text-sf-text border border-timber-cedar/70 hover:bg-timber-cedar hover:text-sf-deep transition-all flex items-center justify-center gap-2 whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
-              <span>Timber</span>
-              <span class="font-mono text-[11px] text-timber-brass">Founding</span>
+              <span>Download Timber <span data-timber-version>v0.1.5</span></span>
             </button>
             <button onclick="navigate('manifold')" class="hero-stagger hero-stagger-6 w-full sm:w-auto px-5 py-3.5 rounded-xl font-sans font-semibold text-sm bg-sf-card/80 text-sf-text border border-white/[0.1] hover:border-manifold-cyan/70 hover:bg-manifold-cyan/[0.08] transition-all flex items-center justify-center gap-2 whitespace-nowrap">
               <svg class="w-4 h-4 shrink-0"><use href="#logo-manifold-octagon"></use></svg>
@@ -1123,14 +1122,14 @@
           </article>
 
           <!-- TIMBER -->
-          <article onclick="navigate('timber')" data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface group cursor-pointer rounded-2xl bg-gradient-to-b from-sf-card to-sf-deep border border-white/[0.09] hover:border-timber-cedar/80 p-6 sm:p-7 flex flex-col justify-between">
+          <article onclick="navigate('timber')" data-spot="timber" class="sf-reveal sf-card-lift sf-spotlight sf-surface group cursor-pointer rounded-2xl bg-gradient-to-b from-sf-card to-sf-deep border border-timber-cedar/45 hover:border-timber-cedar p-6 sm:p-7 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-white/[0.07]">
-                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-timber-brass">
-                  <span class="w-1.5 h-1.5 rounded-full bg-timber-brass"></span>
-                  Founding Pre-Order
+                <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  Shipping Now
                 </span>
-                <span class="font-mono text-[10px] text-sf-muted">Win &middot; Linux &middot; Android</span>
+                <span class="font-mono text-[10px] text-sf-muted">Win <span data-timber-version>v0.1.5</span> &middot; Linux/Android Soon</span>
               </div>
 
               <div class="flex items-center gap-3.5 mb-4">
@@ -1152,8 +1151,8 @@
                 <span class="text-timber-brass font-semibold">Perpetual $349</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
-                <button onclick="event.stopPropagation(); navigate('timber')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-sf-deep/90 border border-white/[0.12] text-sf-text hover:border-timber-brass hover:text-timber-brass transition-all">
-                  Details
+                <button onclick="event.stopPropagation(); openDownloadModal('timber')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-sf-deep/90 border border-timber-cedar/55 text-timber-brass hover:bg-timber-cedar hover:text-sf-deep transition-all">
+                  Download
                 </button>
                 <button onclick="event.stopPropagation(); addToCart('timber-pro', 'lifetime'); navigate('checkout')" class="py-2.5 rounded-xl font-sans font-semibold text-xs sm:text-sm bg-timber-cedar text-sf-deep hover:bg-timber-brass transition-all">
                   Buy License
@@ -1868,8 +1867,8 @@
             <span class="text-timber-brass font-semibold">Timber</span>
           </div>
 
-          <div class="flex flex-wrap items-start justify-between gap-6">
-            <div class="max-w-3xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-8">
               <div class="inline-flex items-center gap-4 mb-6">
                 <svg class="w-16 h-16 sm:w-20 sm:h-20 shrink-0" aria-hidden="true">
                   <use href="#logo-timber-pentagon"></use>
@@ -1884,17 +1883,61 @@
                 </div>
               </div>
 
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-timber-forest/80 border border-timber-cedar/45 font-mono text-[11px] font-semibold text-timber-brass uppercase tracking-wider mb-4">
-                <span class="w-1.5 h-1.5 rounded-full bg-timber-brass"></span>
-                Active Development &middot; Founding Perpetual Pricing Live
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/35 font-mono text-[11px] font-semibold text-emerald-400 uppercase tracking-wider mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Shipping Now &middot; Timber <span data-timber-version>v0.1.5</span> (Windows x64)
               </span>
 
               <h1 class="font-sans font-bold tracking-[-0.03em] text-3xl sm:text-5xl text-[#F1EFEA] leading-[1.08]">
                 2D/3D Architectural, Structural &amp; <span class="text-timber-brass">Construction Studio</span>
               </h1>
-              <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed">
-                Architectural, post-frame, residential, and commercial building design across Windows, Linux, and Android. Lock in <strong class="text-sf-text font-medium">Founding Perpetual pricing</strong> (up to 42% off) or choose Monthly / Annual plans — backed by our <button onclick="navigate('policies')" class="text-timber-brass hover:underline">100% anytime pre-order refund guarantee</button>.
+              <p class="mt-4 text-base sm:text-lg text-sf-muted leading-relaxed max-w-2xl">
+                Offline-first architectural &amp; structural 3D BIM studio with FT-IN IRC units, automated stick &amp; post-frame framing, MEP routing with IRC R602.6 bore-hole audits, 7-sheet vector Blueprint PDFs, and <code class="text-timber-brass">timber.*</code> Lua scripting.
               </p>
+
+              <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button onclick="openDownloadModal('timber')" class="px-6 py-3.5 rounded-xl font-sans font-semibold text-sm bg-timber-cedar text-sf-deep hover:bg-timber-brass transition-all shadow-lg shadow-timber-cedar/20 inline-flex items-center justify-center gap-2 whitespace-nowrap">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <span>Download Timber <span data-timber-version>v0.1.5</span> (.exe)</span>
+                </button>
+                <button onclick="scrollToElement('timber-pricing-section')" class="px-6 py-3.5 rounded-xl font-sans font-semibold text-sm bg-sf-card/85 text-sf-text border border-white/[0.12] hover:border-timber-brass/70 transition-all text-center whitespace-nowrap">
+                  View Licensing &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4">
+              <div data-spot="timber" class="sf-reveal sf-spotlight sf-surface rounded-2xl bg-sf-card/90 border border-white/[0.09] p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2 border-b border-white/[0.07] pb-3 font-mono text-xs">
+                  <span class="text-timber-brass font-semibold truncate">RELEASE // TIMBER <span data-timber-version>v0.1.5</span></span>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/12 border border-emerald-500/25 text-emerald-400 text-[10px] font-semibold whitespace-nowrap shrink-0">WIN X64 LIVE</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+                  <div class="p-3 rounded-xl bg-sf-deep/90 border border-white/[0.06]">
+                    <div class="text-[10px] text-sf-muted uppercase">Standards</div>
+                    <div class="text-sf-text font-semibold mt-0.5">FT-IN / IRC / NDS</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-sf-deep/90 border border-white/[0.06]">
+                    <div class="text-[10px] text-sf-muted uppercase">Blueprints</div>
+                    <div class="text-sf-text font-semibold mt-0.5">7-Sheet Vector PDF</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-sf-deep/90 border border-white/[0.06]">
+                    <div class="text-[10px] text-sf-muted uppercase">MEP Audit</div>
+                    <div class="text-timber-brass font-semibold mt-0.5">IRC R602.6 Check</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-sf-deep/90 border border-white/[0.06]">
+                    <div class="text-[10px] text-sf-muted uppercase">Automation</div>
+                    <div class="text-forge-goldHover font-semibold mt-0.5">timber.* Lua + BOM</div>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-white/[0.07] font-mono text-[11px] space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sf-muted uppercase">Release (<span data-timber-release-date>2026-12-15</span>)</span>
+                    <button type="button" onclick="openDownloadModal('timber')" class="text-timber-brass hover:underline shrink-0">Installer &amp; SHA-256 &rarr;</button>
+                  </div>
+                  <p data-timber-release-notes class="text-sf-muted leading-relaxed line-clamp-2">Timber v0.1.5: Offline-first Architectural &amp; Structural 3D BIM Studio (FT-IN IRC units, 2D Plan Drawing Workbench, automated stick &amp; post-frame 3D framing, MEP with IRC R602.6 audit, and 7-sheet vector Blueprints PDF export).</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1904,8 +1947,8 @@
         <!-- Full Unconstrained Timber Capabilities -->
         <div class="sf-reveal sf-surface rounded-2xl bg-sf-card/90 border border-white/[0.08] p-7 sm:p-9">
           <div class="mb-6">
-            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-timber-brass mb-1.5">Planned Release Architecture</p>
-            <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-3xl text-sf-text">Everything Planned for Timber</h2>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-timber-brass mb-1.5">Core Architecture</p>
+            <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-3xl text-sf-text">Built Into Timber</h2>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-sf-text/95">
@@ -1959,7 +2002,7 @@
               <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-timber-brass mb-2">Timber Licensing</p>
               <h2 class="font-sans font-bold tracking-tight text-2xl sm:text-4xl text-sf-text">Simple, Offline-First Pricing.</h2>
               <p class="mt-2.5 text-sm sm:text-base text-sf-muted max-w-2xl leading-relaxed">
-                Identical 3-tier pricing to Billet — purchase with your Google email for 3-PC automatic activation and 100% offline use at launch, backed by our <button onclick="navigate('policies')" class="text-timber-brass hover:underline">100% anytime pre-order refund guarantee</button>.
+                Purchase with your Google email, click <strong class="text-sf-text font-medium">Sign in with Google</strong> in Timber to activate up to 3 PCs automatically, and run 100% offline — backed by our <button onclick="navigate('policies')" class="text-timber-brass hover:underline">14-day return policy</button>.
               </p>
             </div>
 
@@ -2014,8 +2057,8 @@
                   </li>
                 </ul>
               </div>
-              <button onclick="navigate('policies')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm border border-white/[0.12] text-sf-text hover:border-timber-brass hover:text-timber-brass transition-all">
-                Included Free at Launch ($0)
+              <button onclick="openDownloadModal('timber')" class="mt-8 w-full py-3 rounded-xl font-sans font-semibold text-sm border border-white/[0.12] text-sf-text hover:border-timber-brass hover:text-timber-brass transition-all">
+                Download Timber Free ($0)
               </button>
             </div>
 
@@ -2637,11 +2680,11 @@
         <!-- 2. Founding Pre-Order Policy -->
         <div data-spot="forge" class="sf-reveal sf-card-lift sf-spotlight sf-surface rounded-2xl bg-sf-card border border-white/[0.08] p-7 sm:p-8">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="font-sans font-bold tracking-tight text-xl sm:text-2xl text-sf-text">2. Founding Pre-Order Guarantee (Timber &amp; Manifold)</h2>
+            <h2 class="font-sans font-bold tracking-tight text-xl sm:text-2xl text-sf-text">2. Founding Pre-Order Guarantee (Manifold)</h2>
             <span class="px-3 py-1 rounded-full bg-forge-gold/12 border border-forge-gold/30 font-mono text-[11px] font-semibold text-forge-goldHover">100% CANCELABLE PRIOR TO RELEASE</span>
           </div>
           <p class="text-sm sm:text-base text-sf-muted leading-relaxed">
-            Timber and Manifold are currently in active development and use the exact same 3-tier pricing as Billet: <strong class="text-sf-text font-medium">Founding Perpetual licenses</strong> at <strong class="text-sf-text font-medium">$349</strong> for Plus (reg. $600, 42% off) and <strong class="text-sf-text font-medium">$899</strong> for Pro (reg. $1,500, 40% off), alongside Monthly ($20/$50) and Annual ($200/$500) options. Because release timelines can shift during active engineering, you may request a <strong class="text-sf-text font-medium">100% full refund at any time before public v1.0 delivery</strong> if a release is delayed beyond your schedule or if you change your mind. Once delivered, your 14-day post-release return window still applies.
+            Manifold is currently in active development and uses the exact same 3-tier pricing as Billet and Timber: <strong class="text-sf-text font-medium">Founding Perpetual licenses</strong> at <strong class="text-sf-text font-medium">$349</strong> for Plus (reg. $600, 42% off) and <strong class="text-sf-text font-medium">$899</strong> for Pro (reg. $1,500, 40% off), alongside Monthly ($20/$50) and Annual ($200/$500) options. Because release timelines can shift during active engineering, you may request a <strong class="text-sf-text font-medium">100% full refund at any time before public v1.0 delivery</strong> if a release is delayed beyond your schedule or if you change your mind. Once delivered, your 14-day post-release return window still applies.
           </p>
         </div>
 
@@ -2731,8 +2774,8 @@
 
               <div>
                 <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                  <h2 class="font-sans font-semibold text-base text-timber-brass">Timber Licenses (Founding Pre-Order)</h2>
-                  <span class="font-mono text-[11px] text-sf-muted">Free ($0) at launch &middot; 100% cancelable pre-release</span>
+                  <h2 class="font-sans font-semibold text-base text-timber-brass">Timber Licenses (Available Now)</h2>
+                  <span class="font-mono text-[11px] text-sf-muted">Free ($0) needs no license &middot; <button type="button" onclick="openDownloadModal('timber')" class="text-timber-brass hover:underline">Download Free</button></span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <button onclick="addToCart('timber-plus')" class="p-3.5 rounded-xl bg-sf-deep border border-white/[0.08] hover:border-timber-cedar text-left transition-colors">
@@ -2891,160 +2934,297 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- DIRECT INSTALLER DOWNLOAD MODAL (WIN .EXE, LINUX .APPIMAGE, APK)      -->
+  <!-- DIRECT INSTALLER DOWNLOAD MODAL (BILLET & TIMBER — R2 VERIFIED)       -->
   <!-- ===================================================================== -->
   <div id="download-modal" class="sf-modal-backdrop fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title">
     <div class="sf-modal-panel relative w-full max-w-4xl rounded-2xl bg-sf-card border border-white/[0.1] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
-      <!-- Clean Header with Live Release Badge -->
-      <div class="flex items-center justify-between gap-4 px-6 py-4 bg-sf-deep border-b border-white/[0.08] shrink-0">
+      <!-- Clean Header with Live Release Badge & App Switcher -->
+      <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 bg-sf-deep border-b border-white/[0.08] shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <svg class="w-7 h-7 shrink-0"><use href="#logo-billet-hex"></use></svg>
+          <svg id="dl-modal-icon" class="w-7 h-7 shrink-0"><use id="dl-modal-icon-use" href="#logo-billet-hex"></use></svg>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <h3 id="dl-modal-title" class="font-sans font-bold text-base sm:text-lg text-sf-text tracking-tight">Download <span data-billet-release-name>Billet v4.7.1</span></h3>
+              <h3 id="dl-modal-title" class="font-sans font-bold text-base sm:text-lg text-sf-text tracking-tight">
+                <span id="dl-title-billet">Download <span data-billet-release-name>Billet v4.7.1</span></span>
+                <span id="dl-title-timber" class="hidden">Download <span data-timber-release-name>Timber v0.1.5</span></span>
+              </h3>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/12 border border-emerald-500/30 font-mono text-[10px] font-semibold text-emerald-400">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                 Verified R2
               </span>
             </div>
-            <p class="font-mono text-[11px] text-sf-muted mt-0.5">Released <span data-billet-release-date>2026-12-14</span> &middot; Signed Cloudflare R2 channel (Windows, Linux &amp; Android)</p>
+            <p id="dl-sub-billet" class="font-mono text-[11px] text-sf-muted mt-0.5">Released <span data-billet-release-date>2026-12-14</span> &middot; Signed Cloudflare R2 channel (Windows, Linux &amp; Android)</p>
+            <p id="dl-sub-timber" class="hidden font-mono text-[11px] text-sf-muted mt-0.5">Released <span data-timber-release-date>2026-12-15</span> &middot; Signed Cloudflare R2 channel (Windows x64)</p>
           </div>
         </div>
-        <button onclick="closeDownloadModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-sf-muted hover:text-sf-text hover:bg-white/[0.06] transition-colors shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <!-- Billet / Timber Switcher -->
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-sf-card border border-white/[0.09]" role="tablist" aria-label="Select Application">
+            <button type="button" id="dl-tab-billet" onclick="setDownloadModalApp('billet')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all bg-billet-ice text-billet-navy">
+              <svg class="w-3.5 h-3.5 shrink-0"><use href="#logo-billet-hex"></use></svg>
+              <span>Billet</span>
+            </button>
+            <button type="button" id="dl-tab-timber" onclick="setDownloadModalApp('timber')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all text-sf-muted hover:text-sf-text">
+              <svg class="w-3.5 h-3.5 shrink-0"><use href="#logo-timber-pentagon"></use></svg>
+              <span>Timber</span>
+            </button>
+          </div>
+
+          <button onclick="closeDownloadModal()" aria-label="Close modal" class="p-1.5 rounded-lg text-sf-muted hover:text-sf-text hover:bg-white/[0.06] transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
       </div>
 
       <div class="p-6 space-y-5 overflow-y-auto">
-        <!-- Primary 3-Platform Native Installers -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Windows x64 -->
-          <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-billet-ice/40 flex flex-col justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-billet-ice/10 border border-billet-ice/25 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-billet-ice" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5 11.2 3.3v8H3v-6.8Zm9.3-1.4L21 1.8v9.5h-8.7V3.1ZM3 12.7h8.2v8L3 19.5v-6.8Zm9.3 0H21v9.5l-8.7-1.3v-8.2Z"/></svg>
+        <!-- ==================== BILLET DOWNLOAD PANEL ==================== -->
+        <div id="dl-panel-billet" class="space-y-5">
+          <!-- Primary 3-Platform Native Installers -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Windows x64 -->
+            <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-billet-ice/40 flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-billet-ice/10 border border-billet-ice/25 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-billet-ice" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5 11.2 3.3v8H3v-6.8Zm9.3-1.4L21 1.8v9.5h-8.7V3.1ZM3 12.7h8.2v8L3 19.5v-6.8Zm9.3 0H21v9.5l-8.7-1.3v-8.2Z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-sans font-semibold text-base text-sf-text">Windows x64</div>
+                  <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-win-version>v4.7.1</span> &middot; <span data-billet-win-size>111 MB</span></div>
+                </div>
               </div>
-              <div class="min-w-0">
-                <div class="font-sans font-semibold text-base text-sf-text">Windows x64</div>
-                <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-win-version>v4.7.1</span> &middot; <span data-billet-win-size>111 MB</span></div>
+
+              <div class="space-y-3">
+                <a data-billet-windows href="https://api.siliconforge.net/api/updates/download?os=windows" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-billet-ice text-billet-navy hover:bg-billet-iceHover font-sans font-semibold text-sm transition-colors shadow-md shadow-billet-ice/15">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <span>Download .exe</span>
+                </a>
+                <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
+                    <span id="sha256-win-val" data-billet-sha256-win class="text-sf-text/80 truncate select-all">F1E895490683F933EBEFDD0ECA052BFCCC3417B812EE13303708A9025F9ACB25</span>
+                  </div>
+                  <button type="button" onclick="copyChecksum('sha256-win-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-billet-iceHover text-[10px] font-medium shrink-0 transition-colors">
+                    Copy
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="space-y-3">
-              <a data-billet-windows href="https://api.siliconforge.net/api/updates/download?os=windows" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-billet-ice text-billet-navy hover:bg-billet-iceHover font-sans font-semibold text-sm transition-colors shadow-md shadow-billet-ice/15">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
-                <span>Download .exe</span>
-              </a>
-              <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
-                <div class="min-w-0 flex items-center gap-1.5">
-                  <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
-                  <span id="sha256-win-val" data-billet-sha256-win class="text-sf-text/80 truncate select-all">F1E895490683F933EBEFDD0ECA052BFCCC3417B812EE13303708A9025F9ACB25</span>
+            <!-- Linux x86_64 -->
+            <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-white/[0.12] hover:border-billet-ice/45 transition-colors flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-forge-gold/10 border border-forge-gold/25 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-forge-goldHover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>
                 </div>
-                <button type="button" onclick="copyChecksum('sha256-win-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-billet-iceHover text-[10px] font-medium shrink-0 transition-colors">
-                  Copy
-                </button>
+                <div class="min-w-0">
+                  <div class="font-sans font-semibold text-base text-sf-text">Linux x86_64</div>
+                  <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-linux-version>v4.7.1</span> &middot; <span data-billet-linux-size>98.7 MB</span></div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <a data-billet-linux href="https://api.siliconforge.net/api/updates/download?os=linux" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-billet-ice text-billet-navy hover:bg-billet-iceHover font-sans font-semibold text-sm transition-colors shadow-md shadow-billet-ice/15">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <span>Download .AppImage</span>
+                </a>
+                <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
+                    <span id="sha256-linux-val" data-billet-sha256-linux class="text-sf-text/80 truncate select-all">FEBD54EAC1DD7D76DD718749BF2369B38F0B55BF01805D54190B144EB58534B0</span>
+                  </div>
+                  <button type="button" onclick="copyChecksum('sha256-linux-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-billet-iceHover text-[10px] font-medium shrink-0 transition-colors">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Android (ARM64) -->
+            <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-emerald-500/35 hover:border-emerald-400/70 transition-colors flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 18h3"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-sans font-semibold text-base text-sf-text">Android 11+</div>
+                  <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-android-version>v4.7.0</span> &middot; <span data-billet-android-size>97.5 MB</span></div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <a data-billet-android href="https://api.siliconforge.net/api/updates/download?os=android" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 text-sf-deep hover:bg-emerald-300 font-sans font-semibold text-sm transition-colors shadow-md shadow-emerald-500/15">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <span>Download .apk</span>
+                </a>
+                <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
+                    <span id="sha256-android-val" data-billet-sha256-android class="text-sf-text/80 truncate select-all">3E7D39E82491BE687A68F33B0135762BACFA0248EBF307A9A972FB4CE0A9E889</span>
+                  </div>
+                  <button type="button" onclick="copyChecksum('sha256-android-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-emerald-300 text-[10px] font-medium shrink-0 transition-colors">
+                    Copy
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Linux x86_64 -->
-          <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-white/[0.12] hover:border-billet-ice/45 transition-colors flex flex-col justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-forge-gold/10 border border-forge-gold/25 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-forge-goldHover" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>
-              </div>
-              <div class="min-w-0">
-                <div class="font-sans font-semibold text-base text-sf-text">Linux x86_64</div>
-                <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-linux-version>v4.7.1</span> &middot; <span data-billet-linux-size>98.7 MB</span></div>
-              </div>
+          <!-- Compact 3-Step Activation Strip -->
+          <div class="rounded-xl bg-sf-deep/75 border border-white/[0.08] p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-forge-goldHover font-semibold">Automated License Activation</span>
+              <span class="font-mono text-[10px] text-sf-muted">No manual key pasting &middot; Free needs no sign-in</span>
             </div>
-
-            <div class="space-y-3">
-              <a data-billet-linux href="https://api.siliconforge.net/api/updates/download?os=linux" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-billet-ice text-billet-navy hover:bg-billet-iceHover font-sans font-semibold text-sm transition-colors shadow-md shadow-billet-ice/15">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
-                <span>Download .AppImage</span>
-              </a>
-              <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
-                <div class="min-w-0 flex items-center gap-1.5">
-                  <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
-                  <span id="sha256-linux-val" data-billet-sha256-linux class="text-sf-text/80 truncate select-all">FEBD54EAC1DD7D76DD718749BF2369B38F0B55BF01805D54190B144EB58534B0</span>
-                </div>
-                <button type="button" onclick="copyChecksum('sha256-linux-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-billet-iceHover text-[10px] font-medium shrink-0 transition-colors">
-                  Copy
-                </button>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-sf-muted">
+              <div class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-forge-gold/15 border border-forge-gold/40 text-forge-goldHover font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Purchase <strong class="text-sf-text font-medium">Plus</strong> or <strong class="text-sf-text font-medium">Pro</strong> using your Google email.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-billet-ice/15 border border-billet-ice/40 text-billet-ice font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>Install Billet above for Windows, Linux, or Android.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Click <strong class="text-billet-ice font-medium">Sign in with Google</strong> &mdash; unlocks 3 devices, runs 100% offline.</span>
               </div>
             </div>
           </div>
 
-          <!-- Android (ARM64) -->
-          <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-emerald-500/35 hover:border-emerald-400/70 transition-colors flex flex-col justify-between gap-4">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 18h3"/></svg>
-              </div>
-              <div class="min-w-0">
-                <div class="font-sans font-semibold text-base text-sf-text">Android 11+</div>
-                <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-billet-android-version>v4.7.0</span> &middot; <span data-billet-android-size>97.5 MB</span></div>
-              </div>
-            </div>
-
-            <div class="space-y-3">
-              <a data-billet-android href="https://api.siliconforge.net/api/updates/download?os=android" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 text-sf-deep hover:bg-emerald-300 font-sans font-semibold text-sm transition-colors shadow-md shadow-emerald-500/15">
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
-                <span>Download .apk</span>
-              </a>
-              <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
-                <div class="min-w-0 flex items-center gap-1.5">
-                  <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
-                  <span id="sha256-android-val" data-billet-sha256-android class="text-sf-text/80 truncate select-all">3E7D39E82491BE687A68F33B0135762BACFA0248EBF307A9A972FB4CE0A9E889</span>
-                </div>
-                <button type="button" onclick="copyChecksum('sha256-android-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-emerald-300 text-[10px] font-medium shrink-0 transition-colors">
-                  Copy
-                </button>
+          <!-- Collapsible Release Notes & Terminal Verification -->
+          <details class="sf-details rounded-xl bg-sf-deep/65 border border-white/[0.08] overflow-hidden">
+            <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.025] transition-colors select-none">
+              <span class="font-mono text-xs text-sf-text/90 font-medium">Release notes &amp; SHA-256 verification commands (<span data-billet-version>v4.7.1</span> &middot; Android <span data-billet-android-version>v4.7.0</span>)</span>
+              <svg class="sf-details-chevron w-4 h-4 text-sf-muted transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-white/[0.07] space-y-3 font-mono text-[11px] text-sf-muted leading-relaxed">
+              <p data-billet-release-notes class="text-sf-text/85">Billet Desktop: Updated Ed25519 master verification key, 3-device seat activation and self-service deactivation, private Cloudflare R2 auto-updater, Google OAuth token proxy support, and full OpenCASCADE geometry kernel.</p>
+              <p data-billet-android-notes class="text-emerald-300/90">Billet Android v4.7.0: Full Desktop v4.7.0 parity (Manifold v2.5.1 + Clipper2 + Lua 5.4.9 + Ed25519 3-device licensing, RevEng, CAM, Routing, multi-provider AI) with native Android touch, stylus &amp; GLES30 support.</p>
+              <div class="space-y-1.5 pt-2 border-t border-white/[0.06]">
+                <div>Windows: <code class="text-billet-ice select-all">Get-FileHash .\<span data-billet-win-filename>Billet-4.7.1.exe</span> -Algorithm SHA256</code></div>
+                <div>Linux: <code class="text-billet-ice select-all">chmod +x <span data-billet-linux-filename>Billet-4.7.1-x86_64.AppImage</span> &amp;&amp; sha256sum <span data-billet-linux-filename>Billet-4.7.1-x86_64.AppImage</span></code></div>
+                <div>Android: <code class="text-emerald-300 select-all">sha256sum <span data-billet-android-filename>Billet-4.7.0-android.apk</span></code> <span class="text-sf-muted">(allow "Install unknown apps" on Android 11+)</span></div>
+                <p class="text-[11px] text-sf-muted/85 pt-1">New independent builds may trigger a standard Windows SmartScreen or Android sideload prompt. Confirm the SHA-256 hash matches above before installing.</p>
               </div>
             </div>
-          </div>
+          </details>
         </div>
 
-        <!-- Compact 3-Step Activation Strip -->
-        <div class="rounded-xl bg-sf-deep/75 border border-white/[0.08] p-4">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-forge-goldHover font-semibold">Automated License Activation</span>
-            <span class="font-mono text-[10px] text-sf-muted">No manual key pasting &middot; Free needs no sign-in</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-sf-muted">
-            <div class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-forge-gold/15 border border-forge-gold/40 text-forge-goldHover font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
-              <span>Purchase <strong class="text-sf-text font-medium">Plus</strong> or <strong class="text-sf-text font-medium">Pro</strong> using your Google email.</span>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-billet-ice/15 border border-billet-ice/40 text-billet-ice font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
-              <span>Install Billet above for Windows, Linux, or Android.</span>
-            </div>
-            <div class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
-              <span>Click <strong class="text-billet-ice font-medium">Sign in with Google</strong> &mdash; unlocks 3 devices, runs 100% offline.</span>
-            </div>
-          </div>
-        </div>
+        <!-- ==================== TIMBER DOWNLOAD PANEL ==================== -->
+        <div id="dl-panel-timber" class="hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Timber Windows x64 -->
+            <div class="sf-surface p-5 rounded-xl bg-sf-deep border border-timber-cedar/65 flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-timber-cedar/15 border border-timber-cedar/35 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-timber-brass" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 4.5 11.2 3.3v8H3v-6.8Zm9.3-1.4L21 1.8v9.5h-8.7V3.1ZM3 12.7h8.2v8L3 19.5v-6.8Zm9.3 0H21v9.5l-8.7-1.3v-8.2Z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-sans font-semibold text-base text-sf-text">Windows x64</div>
+                  <div class="font-mono text-[11px] text-sf-muted whitespace-nowrap"><span data-timber-win-version>v0.1.5</span> &middot; <span data-timber-win-size>167 MB</span></div>
+                </div>
+              </div>
 
-        <!-- Collapsible Release Notes & Terminal Verification -->
-        <details class="sf-details rounded-xl bg-sf-deep/65 border border-white/[0.08] overflow-hidden">
-          <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.025] transition-colors select-none">
-            <span class="font-mono text-xs text-sf-text/90 font-medium">Release notes &amp; SHA-256 verification commands (<span data-billet-version>v4.7.1</span> &middot; Android <span data-billet-android-version>v4.7.0</span>)</span>
-            <svg class="sf-details-chevron w-4 h-4 text-sf-muted transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
-          </summary>
-          <div class="px-4 pb-4 pt-2 border-t border-white/[0.07] space-y-3 font-mono text-[11px] text-sf-muted leading-relaxed">
-            <p data-billet-release-notes class="text-sf-text/85">Billet Desktop: Updated Ed25519 master verification key, 3-device seat activation and self-service deactivation, private Cloudflare R2 auto-updater, Google OAuth token proxy support, and full OpenCASCADE geometry kernel.</p>
-            <p data-billet-android-notes class="text-emerald-300/90">Billet Android v4.7.0: Full Desktop v4.7.0 parity (Manifold v2.5.1 + Clipper2 + Lua 5.4.9 + Ed25519 3-device licensing, RevEng, CAM, Routing, multi-provider AI) with native Android touch, stylus &amp; GLES30 support.</p>
-            <div class="space-y-1.5 pt-2 border-t border-white/[0.06]">
-              <div>Windows: <code class="text-billet-ice select-all">Get-FileHash .\<span data-billet-win-filename>Billet-4.7.1.exe</span> -Algorithm SHA256</code></div>
-              <div>Linux: <code class="text-billet-ice select-all">chmod +x <span data-billet-linux-filename>Billet-4.7.1-x86_64.AppImage</span> &amp;&amp; sha256sum <span data-billet-linux-filename>Billet-4.7.1-x86_64.AppImage</span></code></div>
-              <div>Android: <code class="text-emerald-300 select-all">sha256sum <span data-billet-android-filename>Billet-4.7.0-android.apk</span></code> <span class="text-sf-muted">(allow "Install unknown apps" on Android 11+)</span></div>
-              <p class="text-[11px] text-sf-muted/85 pt-1">New independent builds may trigger a standard Windows SmartScreen or Android sideload prompt. Confirm the SHA-256 hash matches above before installing.</p>
+              <div class="space-y-3">
+                <a data-timber-windows href="https://api.siliconforge.net/api/updates/download?app=timber&amp;os=windows" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-timber-cedar text-sf-deep hover:bg-timber-brass font-sans font-semibold text-sm transition-colors shadow-md shadow-timber-cedar/20">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+                  <span>Download .exe</span>
+                </a>
+                <div class="font-mono text-[11px] text-sf-muted flex items-center justify-between gap-2 pt-2.5 border-t border-white/[0.07]">
+                  <div class="min-w-0 flex items-center gap-1.5">
+                    <span class="text-emerald-400 font-semibold shrink-0">SHA-256</span>
+                    <span id="sha256-timber-win-val" data-timber-sha256-win class="text-sf-text/80 truncate select-all">37C307BFF4C38D90D8E837AFAADA2C46F99489B57FFDCB5EA4602192943E4279</span>
+                  </div>
+                  <button type="button" onclick="copyChecksum('sha256-timber-win-val', this)" class="px-2 py-0.5 rounded-md bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.09] text-timber-brass text-[10px] font-medium shrink-0 transition-colors">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timber Linux x86_64 (Auto-activates when published to R2) -->
+            <div class="sf-surface p-5 rounded-xl bg-sf-deep/80 border border-white/[0.08] flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-sf-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m7.5 9.5 3 2.5-3 2.5M12.5 14.5h4"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-sans font-semibold text-base text-sf-text">Linux x86_64</div>
+                  <div id="timber-linux-meta" class="font-mono text-[11px] text-sf-muted whitespace-nowrap">AppImage &middot; Coming Soon</div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <a id="timber-linux-btn" data-timber-linux href="https://api.siliconforge.net/api/updates/download?app=timber&amp;os=linux" aria-disabled="true" onclick="if(this.getAttribute('aria-disabled')==='true') event.preventDefault();" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.09] text-sf-muted font-sans font-semibold text-sm cursor-not-allowed">
+                  <span>Coming Soon</span>
+                </a>
+                <div class="font-mono text-[11px] text-sf-muted/70 pt-2.5 border-t border-white/[0.07] truncate">
+                  Publishes automatically via R2
+                </div>
+              </div>
+            </div>
+
+            <!-- Timber Android (Auto-activates when published to R2) -->
+            <div class="sf-surface p-5 rounded-xl bg-sf-deep/80 border border-white/[0.08] flex flex-col justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-sf-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path stroke-linecap="round" d="M10.5 18h3"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-sans font-semibold text-base text-sf-text">Android 11+</div>
+                  <div id="timber-android-meta" class="font-mono text-[11px] text-sf-muted whitespace-nowrap">APK &middot; Coming Soon</div>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <a id="timber-android-btn" data-timber-android href="https://api.siliconforge.net/api/updates/download?app=timber&amp;os=android" aria-disabled="true" onclick="if(this.getAttribute('aria-disabled')==='true') event.preventDefault();" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.09] text-sf-muted font-sans font-semibold text-sm cursor-not-allowed">
+                  <span>Coming Soon</span>
+                </a>
+                <div class="font-mono text-[11px] text-sf-muted/70 pt-2.5 border-t border-white/[0.07] truncate">
+                  Publishes automatically via R2
+                </div>
+              </div>
             </div>
           </div>
-        </details>
+
+          <!-- Compact 3-Step Activation Strip -->
+          <div class="rounded-xl bg-sf-deep/75 border border-white/[0.08] p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-timber-brass font-semibold">Automated License Activation</span>
+              <span class="font-mono text-[10px] text-sf-muted">No manual key pasting &middot; Free needs no sign-in</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-sf-muted">
+              <div class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-timber-cedar/20 border border-timber-cedar/50 text-timber-brass font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span>Purchase <strong class="text-sf-text font-medium">Timber Plus</strong> or <strong class="text-sf-text font-medium">Pro</strong> using your Google email.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-forge-gold/15 border border-forge-gold/40 text-forge-goldHover font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span>Install <strong class="text-sf-text font-medium">Timber</strong> above on Windows x64.</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span>Click <strong class="text-timber-brass font-medium">Sign in with Google</strong> &mdash; unlocks 3 devices, runs 100% offline.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Timber Release Notes & Terminal Verification -->
+          <details class="sf-details rounded-xl bg-sf-deep/65 border border-white/[0.08] overflow-hidden">
+            <summary class="flex items-center justify-between gap-3 px-4 py-3 cursor-pointer hover:bg-white/[0.025] transition-colors select-none">
+              <span class="font-mono text-xs text-sf-text/90 font-medium">Timber release notes &amp; SHA-256 verification (<span data-timber-version>v0.1.5</span>)</span>
+              <svg class="sf-details-chevron w-4 h-4 text-sf-muted transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="px-4 pb-4 pt-2 border-t border-white/[0.07] space-y-3 font-mono text-[11px] text-sf-muted leading-relaxed">
+              <p data-timber-release-notes class="text-sf-text/85">Timber v0.1.5: Offline-first Architectural &amp; Structural 3D BIM Studio (FT-IN IRC units, 2D Plan Drawing Workbench with multi-story ghost underlay, automated stick &amp; post-frame 3D framing, gable/hip/gambrel/monitor roofs, porches, IRC/NDS span calculator, 1D cutting-stock lumber BOM, Integrated Electrical/Plumbing MEP with IRC R602.6 bore-hole audit, Solar Sun Studies, 7-sheet vector Blueprints PDF export, and timber.* Lua scripting).</p>
+              <div class="space-y-1.5 pt-2 border-t border-white/[0.06]">
+                <div>Windows: <code class="text-timber-brass select-all">Get-FileHash .\<span data-timber-win-filename>Timber-0.1.5.exe</span> -Algorithm SHA256</code></div>
+                <p class="text-[11px] text-sf-muted/85 pt-1">New independent builds may trigger a standard Windows SmartScreen prompt until download reputation builds. Confirm the SHA-256 hash matches above before installing.</p>
+              </div>
+            </div>
+          </details>
+        </div>
 
         <div id="dl-status-box" class="hidden rounded-xl bg-sf-deep border border-forge-gold/50 p-3.5 font-mono text-xs text-forge-goldHover leading-relaxed"></div>
       </div>
@@ -3084,6 +3264,9 @@
       'billet-windows': 'https://api.siliconforge.net/api/updates/download?os=windows',
       'billet-linux': 'https://api.siliconforge.net/api/updates/download?os=linux',
       'billet-android': 'https://api.siliconforge.net/api/updates/download?os=android',
+      'timber-windows': 'https://api.siliconforge.net/api/updates/download?app=timber&os=windows',
+      'timber-linux': 'https://api.siliconforge.net/api/updates/download?app=timber&os=linux',
+      'timber-android': 'https://api.siliconforge.net/api/updates/download?app=timber&os=android',
     };
 
     // 2. Live Stripe Payment Links (Card & Google Pay enabled — uniform 3-tier pricing across Billet, Timber & Manifold):
@@ -3236,12 +3419,12 @@
         prices: { monthly: 50, annual: 500, lifetime: 899 }
       },
       'timber-plus': {
-        name: 'Timber Plus (Founding Pre-Order)',
+        name: 'Timber Plus',
         preorderOnly: false,
         prices: { monthly: 20, annual: 200, lifetime: 349 }
       },
       'timber-pro': {
-        name: 'Timber Pro (Founding Pre-Order)',
+        name: 'Timber Pro',
         preorderOnly: false,
         prices: { monthly: 50, annual: 500, lifetime: 899 }
       },
@@ -3465,7 +3648,43 @@
     }
 
     // Download Modal & Checksum Copy
-    function openDownloadModal() {
+    function setDownloadModalApp(app) {
+      const target = app === 'timber' ? 'timber' : 'billet';
+      const isTimber = target === 'timber';
+
+      const billetPanel = document.getElementById('dl-panel-billet');
+      const timberPanel = document.getElementById('dl-panel-timber');
+      const billetTitle = document.getElementById('dl-title-billet');
+      const timberTitle = document.getElementById('dl-title-timber');
+      const billetSub = document.getElementById('dl-sub-billet');
+      const timberSub = document.getElementById('dl-sub-timber');
+      const iconUse = document.getElementById('dl-modal-icon-use');
+      const tabBillet = document.getElementById('dl-tab-billet');
+      const tabTimber = document.getElementById('dl-tab-timber');
+
+      if (billetPanel) billetPanel.classList.toggle('hidden', isTimber);
+      if (timberPanel) timberPanel.classList.toggle('hidden', !isTimber);
+      if (billetTitle) billetTitle.classList.toggle('hidden', isTimber);
+      if (timberTitle) timberTitle.classList.toggle('hidden', !isTimber);
+      if (billetSub) billetSub.classList.toggle('hidden', isTimber);
+      if (timberSub) timberSub.classList.toggle('hidden', !isTimber);
+      if (iconUse) iconUse.setAttribute('href', isTimber ? '#logo-timber-pentagon' : '#logo-billet-hex');
+
+      if (tabBillet) {
+        tabBillet.className = !isTimber
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all bg-billet-ice text-billet-navy'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all text-sf-muted hover:text-sf-text';
+      }
+      if (tabTimber) {
+        tabTimber.className = isTimber
+          ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all bg-timber-cedar text-sf-deep'
+          : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-sans text-xs font-semibold transition-all text-sf-muted hover:text-sf-text';
+      }
+    }
+
+    function openDownloadModal(app) {
+      const selectedApp = app || (state.route === 'timber' ? 'timber' : 'billet');
+      setDownloadModalApp(selectedApp);
       const modal = document.getElementById('download-modal');
       const statusBox = document.getElementById('dl-status-box');
       if (statusBox) statusBox.classList.add('hidden');
@@ -4379,6 +4598,108 @@
         androidFilename: androidData?.filename || (androidData?.version ? `Billet-${androidData.version}-android.apk` : ''),
         androidSize: androidData?.sizeBytes,
         androidSha256: androidData?.sha256,
+      });
+    })();
+
+    const TIMBER_DOWNLOAD_URLS = {
+      windows_x64: `${BILLET_API_BASE}/api/updates/download?app=timber&os=windows`,
+      linux_x64: `${BILLET_API_BASE}/api/updates/download?app=timber&os=linux`,
+      android_arm64: `${BILLET_API_BASE}/api/updates/download?app=timber&os=android`,
+    };
+
+    function applyTimberReleaseUI(meta) {
+      const setText = (selector, value) => {
+        if (!value) return;
+        document.querySelectorAll(selector).forEach((el) => { el.textContent = value; });
+      };
+      const setHref = (selector, value) => {
+        if (!value) return;
+        document.querySelectorAll(selector).forEach((el) => { el.setAttribute('href', value); });
+      };
+      const normalizeVersion = (v) => v ? (String(v).startsWith('v') ? String(v) : `v${v}`) : '';
+      const formatBytes = (bytes) => {
+        if (!bytes || isNaN(bytes)) return '';
+        const mb = bytes / (1024 * 1024);
+        return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+      };
+
+      if (meta.latestVersion) {
+        setText('[data-timber-version]', normalizeVersion(meta.latestVersion));
+      }
+      if (meta.releaseName) setText('[data-timber-release-name]', meta.releaseName);
+      if (meta.releaseDate) setText('[data-timber-release-date]', meta.releaseDate);
+      if (meta.releaseNotes) setText('[data-timber-release-notes]', meta.releaseNotes);
+
+      setHref('[data-timber-windows]', TIMBER_DOWNLOAD_URLS.windows_x64);
+      if (meta.winFilename) setText('[data-timber-win-filename]', meta.winFilename);
+      if (meta.winVersion) setText('[data-timber-win-version]', normalizeVersion(meta.winVersion));
+      if (meta.winSize) setText('[data-timber-win-size]', formatBytes(meta.winSize));
+      if (meta.winSha256) setText('[data-timber-sha256-win]', String(meta.winSha256).toUpperCase());
+
+      // Auto-enable Linux / Android Timber cards once manifests are published to R2
+      if (meta.linuxVersion) {
+        const metaEl = document.getElementById('timber-linux-meta');
+        const btnEl = document.getElementById('timber-linux-btn');
+        if (metaEl) metaEl.textContent = `${normalizeVersion(meta.linuxVersion)}${meta.linuxSize ? ` · ${formatBytes(meta.linuxSize)}` : ''}`;
+        if (btnEl) {
+          btnEl.removeAttribute('aria-disabled');
+          btnEl.setAttribute('href', TIMBER_DOWNLOAD_URLS.linux_x64);
+          btnEl.className = 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-timber-cedar text-sf-deep hover:bg-timber-brass font-sans font-semibold text-sm transition-colors shadow-md shadow-timber-cedar/20';
+          btnEl.innerHTML = '<span>Download .AppImage</span>';
+        }
+      }
+      if (meta.androidVersion) {
+        const metaEl = document.getElementById('timber-android-meta');
+        const btnEl = document.getElementById('timber-android-btn');
+        if (metaEl) metaEl.textContent = `${normalizeVersion(meta.androidVersion)}${meta.androidSize ? ` · ${formatBytes(meta.androidSize)}` : ''}`;
+        if (btnEl) {
+          btnEl.removeAttribute('aria-disabled');
+          btnEl.setAttribute('href', TIMBER_DOWNLOAD_URLS.android_arm64);
+          btnEl.className = 'w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-400 text-sf-deep hover:bg-emerald-300 font-sans font-semibold text-sm transition-colors shadow-md shadow-emerald-500/15';
+          btnEl.innerHTML = '<span>Download .apk</span>';
+        }
+      }
+    }
+
+    (async function syncTimberRelease() {
+      const fetchTimberOs = async (os) => {
+        try {
+          const res = await fetch(`${BILLET_API_BASE}/api/updates/latest?app=timber&os=${os}`, {
+            headers: { Accept: 'application/json' },
+            cache: 'no-store'
+          });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch (_) {
+          return null;
+        }
+      };
+
+      const [winData, linuxData, androidData] = await Promise.all([
+        fetchTimberOs('windows'),
+        fetchTimberOs('linux'),
+        fetchTimberOs('android')
+      ]);
+
+      const primary = winData || linuxData || androidData;
+      if (!primary) return;
+
+      const latestVer = primary.version || '';
+      const normVer = latestVer ? (latestVer.startsWith('v') ? latestVer : `v${latestVer}`) : '';
+
+      applyTimberReleaseUI({
+        latestVersion: latestVer,
+        releaseName: normVer ? `Timber ${normVer}` : '',
+        releaseDate: (primary.releasedAt || '').slice(0, 10),
+        releaseNotes: primary.changelog || '',
+        winVersion: winData?.version || latestVer,
+        winFilename: winData?.filename || (winData?.version ? `Timber-${winData.version}.exe` : ''),
+        winSize: winData?.sizeBytes,
+        winSha256: winData?.sha256,
+        linuxVersion: linuxData?.version || '',
+        linuxSize: linuxData?.sizeBytes,
+        androidVersion: androidData?.version || '',
+        androidSize: androidData?.sizeBytes,
       });
     })();
   </script>
